@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/img/banner.png" alt="TRÁE · Rápido y seguro, hasta tu puerta" width="100%">
+  <img src="/image.png" alt="TRÁE · Rápido y seguro, hasta tu puerta" width="100%">
 </p>
 
 <h1 align="center">¡llegó TRÁE! 🛵</h1>
