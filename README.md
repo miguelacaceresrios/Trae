@@ -2,7 +2,7 @@
   <img src="docs/img/banner.png" alt="TRÁE · Rápido y seguro, hasta tu puerta" width="100%">
 </p>
 
-<h1 align="center">¡Saravena, llegó TRÁE! 🛵</h1>
+<h1 align="center">¡llegó TRÁE! 🛵</h1>
 
 <p align="center"><b>Todo el comercio de tu pueblo, en un solo lugar y hasta tu puerta.</b></p>
 
