@@ -9,7 +9,7 @@
 ---
 
 ### 🛍️ ¿Quieres pedir?
-Encuentra los negocios de Saravena, escoge lo que se te antoja y te lo llevamos a la casa. Fácil, rápido y con promociones.
+Encuentra los negocios, escoge lo que se te antoja y te lo llevamos a la casa. Fácil, rápido y con promociones.
 
 ### 🏪 ¿Tienes un negocio?
 Muestra tus productos, llega a más clientes y vende más, sin necesidad de tener tu propia app.
@@ -23,4 +23,4 @@ Genera ingresos haciendo entregas cerca de ti.
 
 <p align="center"><b>Pides · Te lo preparan · Te lo TRÁEmos</b></p>
 
-<p align="center"><sub>Hecho con 💛 en Saravena, Arauca</sub></p>
+
