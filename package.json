@@ -1,0 +1,28 @@
+{
+  "name": "trae",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "servidor": "node --no-warnings server/index.js",
+    "admin": "node --no-warnings server/herramientas.js admin",
+    "sembrar": "node --no-warnings server/herramientas.js sembrar",
+    "respaldo": "node --no-warnings server/herramientas.js respaldo"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.50.0",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.10",
+    "@vitejs/plugin-react": "^4.5.2",
+    "tailwindcss": "^4.1.10",
+    "vite": "^6.3.5"
+  }
+}

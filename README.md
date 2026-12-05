@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="/image.png" alt="TRÁE · Rápido y seguro, hasta tu puerta" width="20%">
+  <img src="assets/banner.png" alt="TRÁE" width="100%">
 </p>
 
 <h1 align="center">¡llegó TRÁE! 🛵</h1>
@@ -22,5 +22,3 @@ Genera ingresos haciendo entregas cerca de ti.
 <p align="center"><b>Impulsamos el comercio local y conectamos a Saravena en una sola plataforma.</b></p>
 
 <p align="center"><b>Pides · Te lo preparan · Te lo TRÁEmos</b></p>
-
-

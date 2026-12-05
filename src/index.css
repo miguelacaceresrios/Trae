@@ -1,0 +1,187 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Marca */
+  --color-trae-amarillo: #fed40e;
+  --color-trae-amarillo-claro: #fff7cc;
+  --color-trae-amarillo-oscuro: #e9bf00;
+  --color-trae-verde: #1ba548;
+  --color-trae-verde-claro: #e7f7ec;
+  --color-trae-verde-oscuro: #13853a;
+  --color-trae-azul: #1b2a7a;
+  --color-trae-azul-claro: #eef0fa;
+
+  /* Neutros cálidos */
+  --color-fondo: #f6f5f1;
+  --color-tinta: #1b2a7a;
+  --color-suave: #5d6488;
+  --color-linea: #e7e5dd;
+
+  --font-sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
+
+  --animate-andar: andar 0.6s ease-in-out infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+  --animate-flotar: flotar 3s ease-in-out infinite;
+  --animate-viento: viento 0.9s linear infinite;
+
+  @keyframes andar {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-3px) rotate(-1deg); }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.22); }
+    100% { transform: scale(1); }
+  }
+  @keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes viento {
+    from { transform: translateX(6px); opacity: 0.2; }
+    50% { opacity: 1; }
+    to { transform: translateX(-10px); opacity: 0.2; }
+  }
+
+  --shadow-suave: 0 1px 2px rgb(27 42 122 / 0.04), 0 4px 16px rgb(27 42 122 / 0.06);
+  --shadow-elevada: 0 2px 6px rgb(27 42 122 / 0.06), 0 12px 32px rgb(27 42 122 / 0.12);
+
+  --animate-entrar: entrar 0.25s ease-out;
+  --animate-subir: subir 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  --animate-brillo: brillo 1.4s ease-in-out infinite;
+
+  @keyframes entrar {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes subir {
+    from { opacity: 0; transform: translateY(24px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes brillo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--color-fondo);
+  color: var(--color-tinta);
+  font-feature-settings: 'tnum' 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+h1, h2 {
+  font-weight: 800;
+}
+
+/* Confeti */
+@keyframes caer {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate3d(var(--deriva), 105vh, 0) rotate(var(--giro)); opacity: 0.9; }
+}
+.confeti {
+  position: fixed;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+  animation: caer var(--dur) cubic-bezier(0.2, 0.6, 0.4, 1) var(--retraso) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .confeti { display: none; }
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-trae-verde) 45%, transparent);
+  outline-offset: 2px;
+}
+
+/* ---------- Botones ----------
+   Todo lo que se toca es un rectángulo redondeado (mismo radio).
+   La forma de pastilla (.chip) queda SOLO para etiquetas que no se tocan.
+
+   Principal (con relieve): btn-verde · btn-azul · btn-amarillo · btn-whatsapp
+   Secundario: btn-borde · Suave: btn-suave · Peligro: btn-rojo
+   Tamaño pequeño: añadir btn-sm */
+@utility btn {
+  @apply inline-flex select-none items-center justify-center gap-2 rounded-2xl px-4 py-2.5 font-bold leading-tight transition-[transform,box-shadow,background-color,filter] duration-150 active:translate-y-[2px] disabled:pointer-events-none disabled:opacity-50;
+}
+@utility btn-sm {
+  @apply gap-1.5 rounded-xl px-3 py-1.5 text-sm;
+}
+/* Relieve: brillo arriba + canto inferior oscuro + sombra suave. Al presionar, "se hunde". */
+@utility btn-verde {
+  @apply btn bg-trae-verde text-white hover:brightness-105;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 3px 0 var(--color-trae-verde-oscuro), 0 6px 14px -6px rgb(27 165 72 / 0.55);
+  &:active { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 0 var(--color-trae-verde-oscuro); }
+}
+@utility btn-azul {
+  @apply btn bg-trae-azul text-white hover:brightness-110;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), 0 3px 0 #111a52, 0 6px 14px -6px rgb(27 42 122 / 0.5);
+  &:active { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 1px 0 #111a52; }
+}
+@utility btn-amarillo {
+  @apply btn bg-trae-amarillo text-trae-azul hover:brightness-[1.03];
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 3px 0 var(--color-trae-amarillo-oscuro), 0 6px 14px -6px rgb(233 191 0 / 0.6);
+  &:active { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 1px 0 var(--color-trae-amarillo-oscuro); }
+}
+@utility btn-whatsapp {
+  @apply btn bg-[#25d366] text-white hover:brightness-105;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 3px 0 #179c4b, 0 6px 14px -6px rgb(37 211 102 / 0.55);
+  &:active { box-shadow: 0 1px 0 #179c4b; }
+}
+/* Secundario: blanco con borde y canto suave */
+@utility btn-borde {
+  @apply btn border border-linea bg-white text-trae-azul hover:bg-fondo;
+  box-shadow: 0 2px 0 var(--color-linea);
+  &:active { box-shadow: none; }
+}
+/* Suave: acciones de apoyo, fondo tenue sin borde */
+@utility btn-suave {
+  @apply btn bg-trae-azul-claro text-trae-azul hover:bg-[#e2e6f6];
+}
+/* Peligro */
+@utility btn-rojo {
+  @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+  box-shadow: 0 2px 0 #fecaca;
+  &:active { box-shadow: none; }
+}
+@utility btn-icono {
+  @apply grid size-10 shrink-0 place-items-center rounded-full transition active:scale-90 disabled:opacity-40;
+}
+@utility input {
+  @apply w-full rounded-2xl border border-linea bg-white px-4 py-3 text-tinta outline-none transition placeholder:text-suave/60 focus:border-trae-verde focus:ring-4 focus:ring-trae-verde/15;
+}
+@utility card {
+  @apply rounded-3xl bg-white shadow-suave;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-bold;
+}
+/* Etiqueta (no se toca): estados, datos, sellos */
+@utility chip {
+  @apply inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-bold;
+}
+@utility esqueleto {
+  @apply animate-brillo rounded-2xl bg-linea;
+}
+@utility sin-scroll {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
