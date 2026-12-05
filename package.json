@@ -10,7 +10,8 @@
     "servidor": "node --no-warnings server/index.js",
     "admin": "node --no-warnings server/herramientas.js admin",
     "sembrar": "node --no-warnings server/herramientas.js sembrar",
-    "respaldo": "node --no-warnings server/herramientas.js respaldo"
+    "respaldo": "node --no-warnings server/herramientas.js respaldo",
+    "test": "node --no-warnings --test \"tests/*.test.js\""
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.50.0",
