@@ -221,7 +221,7 @@ export function Progreso({ estado }) {
           </div>
         ))}
       </div>
-      <div className="mt-1.5 flex text-[11px] font-bold text-suave">
+      <div className="mt-1.5 flex text-mini font-bold text-suave">
         {ETAPAS.map((e, i) => <span key={e} className={`flex-1 ${i < etapa ? 'text-trae-verde-oscuro' : ''}`}>{e}</span>)}
       </div>
     </div>

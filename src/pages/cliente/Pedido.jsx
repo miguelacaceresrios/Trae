@@ -102,7 +102,7 @@ export default function Pedido() {
     <div className="mx-auto max-w-2xl space-y-4">
       {/* Estado actual: tarjeta de seguimiento */}
       <section
-        className={`relative overflow-hidden rounded-[2rem] p-5 shadow-elevada sm:p-6 ${
+        className={`relative overflow-hidden rounded-4xl p-5 shadow-elevada sm:p-6 ${
           cancelado ? 'bg-red-50 text-red-900' : entregado ? 'bg-trae-verde text-white' : 'bg-trae-azul text-white'
         }`}
       >
@@ -152,7 +152,7 @@ export default function Pedido() {
               <div className={`h-full rounded-full transition-[width] duration-700 ease-out ${entregado ? 'bg-white' : 'bg-trae-verde'}`} style={{ width: `${Math.max(avance, 4)}%` }} />
               <span className="absolute right-1 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-white/50" />
             </div>
-            <div className="mt-2 flex justify-between text-[11px] font-bold text-white/60">
+            <div className="mt-2 flex justify-between text-mini font-bold text-white/60">
               <span>Confirmado</span><span>Preparando</span><span>En camino</span><span>Entregado</span>
             </div>
           </div>

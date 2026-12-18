@@ -28,7 +28,7 @@ export function EtiquetaDescuento({ producto, className = '' }) {
   const pct = descuentoPct(producto)
   if (!pct) return null
   return (
-    <span className={`inline-flex items-center gap-0.5 rounded-full bg-red-600 px-2 py-0.5 text-[11px] font-black text-white ${className}`}>
+    <span className={`inline-flex items-center gap-0.5 rounded-full bg-red-600 px-2 py-0.5 text-mini font-black text-white ${className}`}>
       <Flame className="size-3" /> -{pct}%
     </span>
   )
@@ -56,7 +56,7 @@ export function ProductoMini({ producto, comercio }) {
       </div>
       <div className="flex flex-1 flex-col px-1 pb-1 pt-2">
         <p className="line-clamp-2 text-sm font-extrabold leading-tight">{producto.nombre}</p>
-        <p className="mt-0.5 truncate text-[11px] font-semibold text-suave">{comercio.emoji} {comercio.nombre}</p>
+        <p className="mt-0.5 truncate text-mini font-semibold text-suave">{comercio.emoji} {comercio.nombre}</p>
         <Precio producto={producto} className="mt-auto pt-1 text-sm" />
       </div>
     </Link>
@@ -83,13 +83,13 @@ export function PromoBanner({ promo, comercio, className = '' }) {
       <span className="pointer-events-none absolute bottom-3 right-4 rotate-12 text-6xl opacity-90 drop-shadow">{comercio?.emoji || '🛵'}</span>
 
       <div className="relative flex max-w-[72%] flex-col">
-        <p className="mb-1 flex items-center gap-1 text-[11px] font-extrabold opacity-80">
+        <p className="mb-1 flex items-center gap-1 text-mini font-extrabold opacity-80">
           {comercio ? <><Store className="size-3" /> {comercio.nombre}</> : 'Promo TRÁE'}
         </p>
         {promo.etiqueta && <p className="text-3xl font-black leading-none tracking-tight">{promo.etiqueta}</p>}
         <p className="mt-1 text-lg font-black leading-tight">{promo.titulo}</p>
         {promo.descripcion && <p className="mt-0.5 line-clamp-2 text-sm font-semibold opacity-85">{promo.descripcion}</p>}
-        {promo.hasta && <p className="mt-2 text-[11px] font-bold opacity-75">Hasta el {fechaCorta(promo.hasta)}</p>}
+        {promo.hasta && <p className="mt-2 text-mini font-bold opacity-75">Hasta el {fechaCorta(promo.hasta)}</p>}
       </div>
     </div>
   )
@@ -119,7 +119,7 @@ export function CuponTicket({ cupon, comercio, accion, compacto, apagado }) {
         <span className="text-2xl font-black leading-none">
           {cupon.tipo === 'porcentaje' ? `${cupon.valor}%` : cupon.tipo === 'valor' ? `$${Math.round(cupon.valor / 1000)}k` : <Bike className="inline size-7" />}
         </span>
-        <span className="mt-1 text-[10px] font-extrabold">{cupon.tipo === 'domicilio' ? 'Envío gratis' : 'Dcto.'}</span>
+        <span className="mt-1 text-mini font-extrabold">{cupon.tipo === 'domicilio' ? 'Envío gratis' : 'Dcto.'}</span>
       </div>
       {/* Muescas del ticket */}
       <span className={`absolute -top-2.5 size-5 rounded-full bg-fondo ${compacto ? 'left-[4.4rem]' : 'left-[5.4rem]'}`} />

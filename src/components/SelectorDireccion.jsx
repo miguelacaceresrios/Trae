@@ -13,7 +13,7 @@ export default function SelectorDireccion({ ciudad, variante = 'barra' }) {
     <button onClick={() => setAbierto(true)} className="flex max-w-[15rem] items-center gap-2 rounded-full bg-fondo py-1.5 pl-2.5 pr-3 text-left text-sm transition hover:bg-linea/60">
       <MapPin className="size-4 shrink-0 text-trae-verde-oscuro" strokeWidth={2.5} />
       <span className="min-w-0 leading-tight">
-        <span className="block text-[11px] font-semibold text-suave">Entregar en</span>
+        <span className="block text-mini font-semibold text-suave">Entregar en</span>
         <span className="block truncate font-extrabold">{texto}</span>
       </span>
       <ChevronDown className="size-4 shrink-0 text-suave" />
@@ -79,7 +79,7 @@ function HojaDireccion({ ciudad, onCerrar }) {
         role="dialog"
         aria-modal="true"
         aria-label="¿A dónde lo llevamos?"
-        className="relative w-full max-w-md animate-entrar rounded-t-[1.75rem] bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-elevada sm:rounded-[1.75rem]"
+        className="relative w-full max-w-md animate-entrar rounded-t-4xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-elevada sm:rounded-4xl"
       >
         <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-linea sm:hidden" />
         <div className="mb-4 flex items-start justify-between gap-3">

@@ -96,7 +96,8 @@ export default function Header({ pedidoActivo }) {
         </div>
       </div>
 
-      {!panel && pedidoActivo && !pathname.startsWith('/pedido/') && <FranjaPedido pedido={pedidoActivo} />}
+      {/* Arriba: franja completa. Al bajar: una burbuja flotante que no tapa el contenido. */}
+      {!panel && pedidoActivo && !pathname.startsWith('/pedido/') && (scroll > 160 ? <BurbujaPedido pedido={pedidoActivo} /> : <FranjaPedido pedido={pedidoActivo} />)}
       <MenuLateral abierto={menu} onCerrar={() => setMenu(false)} pedidoActivo={pedidoActivo} />
     </header>
   )
@@ -174,6 +175,26 @@ function MenuLateral({ abierto, onCerrar, pedidoActivo }) {
   )
 }
 
+function BurbujaPedido({ pedido }) {
+  const Icono = ICONO_ESTADO[pedido.estado]
+  return createPortal(
+    <Link
+      to={`/pedido/${pedido.id}`}
+      className="fixed left-1/2 z-30 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 animate-subir items-center gap-2.5 rounded-full bg-trae-azul py-2 pl-2 pr-4 text-white shadow-elevada transition hover:bg-[#15215f] bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5.5rem)] md:bottom-6 md:left-auto md:right-6 md:translate-x-0"
+      aria-label={`Tu pedido ${pedido.codigo}: ${ESTADOS[pedido.estado].label}`}
+    >
+      <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-white/15">
+        <Icono className="size-4" />
+        <span className="absolute -right-0.5 -top-0.5 size-2.5 animate-ping rounded-full bg-trae-verde" />
+        <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-trae-verde ring-2 ring-trae-azul" />
+      </span>
+      <span className="truncate text-sm"><b>{pedido.codigo}</b><span className="text-white/75"> · {ESTADOS[pedido.estado].corto}</span></span>
+      <ChevronRight className="size-4 shrink-0 text-trae-amarillo" />
+    </Link>,
+    document.body,
+  )
+}
+
 function FranjaPedido({ pedido }) {
   const Icono = ICONO_ESTADO[pedido.estado]
   return (
@@ -209,7 +230,7 @@ export function BottomNav({ pedidoActivo }) {
       style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
       aria-label="Navegación principal"
     >
-      <div className="mx-auto flex max-w-md items-end justify-around rounded-[1.75rem] bg-white/95 px-1.5 pt-1.5 min-[380px]:px-3 shadow-elevada ring-1 ring-black/5 backdrop-blur">
+      <div className="mx-auto flex max-w-md items-end justify-around rounded-4xl bg-white/95 px-1.5 pt-1.5 min-[380px]:px-3 shadow-elevada ring-1 ring-black/5 backdrop-blur">
         <Item to="/" end icono={House} label="Inicio" />
         <Item to="/promos" icono={Flame} label="Promos" />
 
@@ -230,7 +251,7 @@ export function BottomNav({ pedidoActivo }) {
                   </span>
                 )}
               </span>
-              <span className="mt-1 text-[11px] font-extrabold text-trae-verde-oscuro">Carrito</span>
+              <span className="mt-1 text-mini font-extrabold text-trae-verde-oscuro">Carrito</span>
             </>
           )}
         </NavLink>
@@ -251,7 +272,7 @@ function Item({ to, end, icono: Icono, label, punto }) {
             <Icono className="size-[22px]" strokeWidth={isActive ? 2.6 : 2.1} />
             {punto && <span className="absolute right-2.5 top-0.5 size-2.5 rounded-full bg-trae-verde ring-2 ring-white" />}
           </span>
-          <span className={`text-[11px] ${isActive ? 'font-black text-trae-azul' : 'font-bold text-suave'}`}>{label}</span>
+          <span className={`text-mini ${isActive ? 'font-black text-trae-azul' : 'font-bold text-suave'}`}>{label}</span>
         </>
       )}
     </NavLink>

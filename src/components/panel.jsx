@@ -225,7 +225,7 @@ export function Tablero({ columnas, pedidos, render, zonas = [], validar, onSolt
               key={c.id}
               data-columna={c.id}
               onClick={() => setMovil(c.id)}
-              className={`flex flex-col items-center rounded-xl py-1.5 text-[11px] font-extrabold leading-tight transition ${movil === c.id ? 'bg-trae-azul text-white' : 'text-suave'} ${estiloDestino(c.id)}`}
+              className={`flex flex-col items-center rounded-xl py-1.5 text-mini font-extrabold leading-tight transition ${movil === c.id ? 'bg-trae-azul text-white' : 'text-suave'} ${estiloDestino(c.id)}`}
             >
               <span className="text-lg font-black">{n}</span>
               {c.corto || c.titulo}
@@ -233,7 +233,7 @@ export function Tablero({ columnas, pedidos, render, zonas = [], validar, onSolt
           )
         })}
       </div>
-      {activo && <p className="-mt-1 mb-3 text-center text-[11px] font-semibold text-suave md:hidden">Mantén presionada una tarjeta y suéltala en otra columna.</p>}
+      {activo && <p className="-mt-1 mb-3 text-center text-mini font-semibold text-suave md:hidden">Mantén presionada una tarjeta y suéltala en otra columna.</p>}
 
       <div className={`grid gap-4 ${columnas.length === 4 ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-3'}`}>
         {columnas.map((c) => {

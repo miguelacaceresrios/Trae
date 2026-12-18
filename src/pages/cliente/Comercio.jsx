@@ -120,7 +120,7 @@ export default function Comercio() {
           </button>
         </div>
         <div className="relative mt-14 flex items-end gap-4">
-          <span className="rounded-[1.6rem] bg-white p-1.5 shadow-elevada"><Avatar comercio={comercio} tam="lg" /></span>
+          <span className="rounded-3xl bg-white p-1.5 shadow-elevada"><Avatar comercio={comercio} tam="lg" /></span>
           <div className="min-w-0 pb-1">
             <p className="flex items-center gap-1 text-xs font-extrabold text-suave">
               <IconoCategoria nombre={comercio.categoria} className="size-3.5" /> {comercio.categoria}
@@ -276,7 +276,7 @@ function Dato({ icono: Icono, titulo, tono = 'text-trae-azul', children }) {
       <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-trae-amarillo-claro sm:size-10"><Icono className="size-4 sm:size-5" /></span>
       <div className="min-w-0">
         <p className={`truncate font-display text-base font-extrabold leading-tight ${tono}`}>{titulo}</p>
-        <p className="text-[11px] font-bold leading-tight text-suave">{children}</p>
+        <p className="text-mini font-bold leading-tight text-suave">{children}</p>
       </div>
     </div>
   )

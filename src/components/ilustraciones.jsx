@@ -321,7 +321,7 @@ export function RutaPedido({ estado }) {
           style={{ left: `${POS[actual]}%` }}
         />
       </div>
-      <div className="relative mt-2 h-4 text-[11px] font-extrabold">
+      <div className="relative mt-2 h-4 text-mini font-extrabold">
         {PARADAS.map((p, i) => (
           <span
             key={p.label}

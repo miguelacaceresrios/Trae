@@ -17,6 +17,10 @@
   --color-suave: #5d6488;
   --color-linea: #e7e5dd;
 
+  /* Texto más pequeño permitido (notas, etiquetas de gráficos) */
+  --text-mini: 0.6875rem;
+  --text-mini--line-height: 1rem;
+
   --font-sans: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Baloo 2', 'Nunito', system-ui, sans-serif;
 
@@ -111,44 +115,34 @@ h1, h2 {
 }
 
 /* ---------- Botones ----------
+   Planos y sobrios: color sólido, sombra fina y un leve hundimiento al tocar.
    Todo lo que se toca es un rectángulo redondeado (mismo radio).
    La forma de pastilla (.chip) queda SOLO para etiquetas que no se tocan.
 
-   Principal (con relieve): btn-verde · btn-azul · btn-amarillo · btn-whatsapp
+   Principal: btn-verde · btn-azul · btn-amarillo · btn-whatsapp
    Secundario: btn-borde · Suave: btn-suave · Peligro: btn-rojo
    Tamaño pequeño: añadir btn-sm */
 @utility btn {
-  @apply inline-flex select-none items-center justify-center gap-2 rounded-2xl px-4 py-2.5 font-bold leading-tight transition-[transform,box-shadow,background-color,filter] duration-150 active:translate-y-[2px] disabled:pointer-events-none disabled:opacity-50;
+  @apply inline-flex select-none items-center justify-center gap-2 rounded-2xl px-4 py-2.5 font-bold leading-tight transition-[transform,box-shadow,background-color,filter] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
 }
 @utility btn-sm {
   @apply gap-1.5 rounded-xl px-3 py-1.5 text-sm;
 }
-/* Relieve: brillo arriba + canto inferior oscuro + sombra suave. Al presionar, "se hunde". */
 @utility btn-verde {
-  @apply btn bg-trae-verde text-white hover:brightness-105;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 3px 0 var(--color-trae-verde-oscuro), 0 6px 14px -6px rgb(27 165 72 / 0.55);
-  &:active { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 0 var(--color-trae-verde-oscuro); }
+  @apply btn bg-trae-verde text-white shadow-[0_1px_2px_rgb(19_133_58/0.25),0_4px_12px_-4px_rgb(27_165_72/0.45)] hover:bg-trae-verde-oscuro;
 }
 @utility btn-azul {
-  @apply btn bg-trae-azul text-white hover:brightness-110;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), 0 3px 0 #111a52, 0 6px 14px -6px rgb(27 42 122 / 0.5);
-  &:active { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 1px 0 #111a52; }
+  @apply btn bg-trae-azul text-white shadow-[0_1px_2px_rgb(17_26_82/0.25),0_4px_12px_-4px_rgb(27_42_122/0.4)] hover:bg-[#15215f];
 }
 @utility btn-amarillo {
-  @apply btn bg-trae-amarillo text-trae-azul hover:brightness-[1.03];
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 3px 0 var(--color-trae-amarillo-oscuro), 0 6px 14px -6px rgb(233 191 0 / 0.6);
-  &:active { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 1px 0 var(--color-trae-amarillo-oscuro); }
+  @apply btn bg-trae-amarillo text-trae-azul shadow-[0_1px_2px_rgb(233_191_0/0.3),0_4px_12px_-4px_rgb(233_191_0/0.5)] hover:bg-trae-amarillo-oscuro;
 }
 @utility btn-whatsapp {
-  @apply btn bg-[#25d366] text-white hover:brightness-105;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 3px 0 #179c4b, 0 6px 14px -6px rgb(37 211 102 / 0.55);
-  &:active { box-shadow: 0 1px 0 #179c4b; }
+  @apply btn bg-[#25d366] text-white shadow-[0_1px_2px_rgb(23_156_75/0.25),0_4px_12px_-4px_rgb(37_211_102/0.45)] hover:bg-[#1fbe5b];
 }
-/* Secundario: blanco con borde y canto suave */
+/* Secundario: blanco con borde */
 @utility btn-borde {
-  @apply btn border border-linea bg-white text-trae-azul hover:bg-fondo;
-  box-shadow: 0 2px 0 var(--color-linea);
-  &:active { box-shadow: none; }
+  @apply btn border border-linea bg-white text-trae-azul shadow-[0_1px_2px_rgb(27_42_122/0.05)] hover:border-trae-azul/25 hover:bg-fondo;
 }
 /* Suave: acciones de apoyo, fondo tenue sin borde */
 @utility btn-suave {
@@ -157,8 +151,6 @@ h1, h2 {
 /* Peligro */
 @utility btn-rojo {
   @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
-  box-shadow: 0 2px 0 #fecaca;
-  &:active { box-shadow: none; }
 }
 @utility btn-icono {
   @apply grid size-10 shrink-0 place-items-center rounded-full transition active:scale-90 disabled:opacity-40;
@@ -167,7 +159,7 @@ h1, h2 {
   @apply w-full rounded-2xl border border-linea bg-white px-4 py-3 text-tinta outline-none transition placeholder:text-suave/60 focus:border-trae-verde focus:ring-4 focus:ring-trae-verde/15;
 }
 @utility card {
-  @apply rounded-3xl bg-white shadow-suave;
+  @apply rounded-3xl border border-linea/70 bg-white shadow-suave;
 }
 @utility label {
   @apply mb-1.5 block text-sm font-bold;

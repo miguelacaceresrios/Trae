@@ -72,7 +72,7 @@ export default function Home() {
                 <span className="font-display text-xl font-extrabold text-trae-verde-oscuro">12 min</span>
               </div>
               <div className="mt-4 h-2 rounded-full bg-fondo"><div className="h-full w-3/4 rounded-full bg-trae-verde" /></div>
-              <div className="mt-2 flex justify-between text-[11px] font-semibold text-suave"><span>Preparado</span><span>En camino</span><span>Entregado</span></div>
+              <div className="mt-2 flex justify-between text-mini font-semibold text-suave"><span>Preparado</span><span>En camino</span><span>Entregado</span></div>
             </div>
             <span className="absolute left-0 top-0 flex items-center gap-2 rounded-2xl bg-trae-azul px-3.5 py-2 text-sm font-extrabold text-white shadow-elevada">
               <Clock className="size-4 text-trae-amarillo" /> {tiempoPromedio}
@@ -247,7 +247,7 @@ function Categoria({ icono: Icono, label, activo, onClick }) {
   return (
     <button onClick={onClick} aria-pressed={activo} className="group flex w-[4.6rem] shrink-0 flex-col items-center gap-1.5">
       <span
-        className={`grid size-16 place-items-center rounded-[1.25rem] border transition duration-200 group-active:scale-95 ${
+        className={`grid size-16 place-items-center rounded-2xl border transition duration-200 group-active:scale-95 ${
           activo ? 'border-trae-azul bg-trae-azul text-trae-amarillo shadow-elevada' : 'border-linea bg-white text-trae-azul group-hover:border-trae-azul/30'
         }`}
       >
@@ -269,8 +269,8 @@ function TarjetaNegocio({ comercio: c, productos, promo, tarifa, retraso }) {
       <div className={`relative h-28 overflow-hidden ${tonoDe(c.id)}`}>
         <DetalleFondo id={c.id} className="transition duration-500 group-hover:scale-105" />
         <div className="absolute left-3 top-3 flex gap-1.5">
-          {promo && <span className="chip -rotate-3 bg-red-600 px-2.5 py-1 text-[11px] text-white shadow-suave"><Flame className="size-3" /> Promo</span>}
-          {!c.abierto && <span className="chip rotate-2 bg-trae-azul px-2.5 py-1 text-[11px] text-white">Cerrado</span>}
+          {promo && <span className="chip -rotate-3 bg-red-600 px-2.5 py-1 text-mini text-white shadow-suave"><Flame className="size-3" /> Promo</span>}
+          {!c.abierto && <span className="chip rotate-2 bg-trae-azul px-2.5 py-1 text-mini text-white">Cerrado</span>}
         </div>
       </div>
 

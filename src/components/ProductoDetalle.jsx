@@ -26,7 +26,7 @@ export default function ProductoDetalle({ producto: p, comercio, tarifa, enCarri
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6" role="dialog" aria-modal="true" aria-label={p.nombre}>
       <div className="absolute inset-0 animate-entrar bg-trae-azul/45 backdrop-blur-[2px]" onClick={onCerrar} />
-      <article className="relative flex max-h-[92dvh] w-full max-w-lg animate-subir flex-col overflow-hidden rounded-t-[2rem] bg-white shadow-elevada sm:rounded-[2rem]">
+      <article className="relative flex max-h-[92dvh] w-full max-w-lg animate-subir flex-col overflow-hidden rounded-t-[2rem] bg-white shadow-elevada sm:rounded-4xl">
         {/* Asa para cerrar (celular) */}
         <span className="absolute left-1/2 top-2 z-10 h-1.5 w-12 -translate-x-1/2 rounded-full bg-white/80 sm:hidden" />
         <button onClick={onCerrar} className="btn-icono absolute right-3 top-3 z-10 bg-white/90 shadow-suave" aria-label="Cerrar">
