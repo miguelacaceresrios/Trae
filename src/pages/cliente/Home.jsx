@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Bike, ChevronRight, Clock, Flame, Package, Search, Store, X } from 'lucide-react'
+import { Bike, ChevronRight, Clock, Flame, Package, Search, Store, X, MapPin } from 'lucide-react'
 import { useDB } from '../../lib/db'
 import { emojiProducto, enPromo, pesos, tiempoTexto, vigente, whatsapp } from '../../lib/constants'
 import { Avatar, Franja, IconoCategoria, Interruptor, Vacio, tonoDe } from '../../components/ui'
@@ -57,7 +57,8 @@ export default function Home() {
     <>
       {/* Portada */}
       {/* Portada sobria: franja plana y el buscador montado sobre su borde */}
-      <Franja className="!mb-0 bg-trae-amarillo pb-14 pt-6 sm:pb-16 sm:pt-10">
+      <Franja className="!mb-0 bg-trae-amarillo pb-14 pt-5 sm:pb-16 sm:pt-8">
+        <img src={`${import.meta.env.BASE_URL}logo-marca.svg`} alt="TRÁE" className="-ml-1 mb-5 h-16 w-auto sm:mb-7 sm:h-24" />
         <p className="text-sm font-bold text-trae-azul/65">{saludo()}{nombre ? `, ${nombre}` : ''}</p>
         <h1 className="mt-1 max-w-2xl text-[2rem] leading-[1.08] tracking-tight sm:text-5xl">¿Qué se te antoja hoy?</h1>
         <p className="mt-2 text-sm font-semibold text-trae-azul/70 sm:text-base">Los negocios de {db.config.ciudad}, hasta tu puerta.</p>
@@ -80,6 +81,7 @@ export default function Home() {
           )}
         </div>
         <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-xs font-bold text-suave">
+          <span className="flex items-center gap-1.5"><MapPin className="size-3.5 text-trae-verde" /> Entregamos en <b className="text-trae-azul">{db.config.ciudad}</b></span>
           <span className="flex items-center gap-1.5"><Bike className="size-3.5 text-trae-verde" /> Domicilio {pesos(db.config.tarifaDomicilio)}</span>
           <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-trae-verde" /> {abiertos} negocios abiertos</span>
         </p>
@@ -198,7 +200,7 @@ export function Pie({ ciudad }) {
   const enlace = 'rounded-full px-3 py-2 transition hover:bg-white hover:text-trae-azul'
   return (
     <footer className="mt-14 border-t border-linea pt-8 pb-4 text-center">
-      <img src="/logo-marca.svg" alt="TRÁE" className="mx-auto h-8 w-auto" />
+      <img src={`${import.meta.env.BASE_URL}logo-marca.svg`} alt="TRÁE" className="mx-auto h-8 w-auto" />
       <p className="mx-auto mt-2 max-w-xs text-sm font-semibold text-suave">Todo el comercio de {ciudad}, hasta tu puerta.</p>
       <nav className="mt-4 flex flex-wrap justify-center gap-1 text-sm font-bold text-suave">
         <Link to="/comercio" className={enlace}>Tengo un negocio</Link>

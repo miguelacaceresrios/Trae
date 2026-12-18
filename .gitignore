@@ -8,3 +8,4 @@ server/datos/
 # Documentos internos (no van al repositorio público)
 docs/
 PRIORIDADES.md
+dist-demo

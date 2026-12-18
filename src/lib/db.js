@@ -12,6 +12,7 @@ import { crearAccionesServidor } from './servidor'
 // Vista previa con datos de ejemplo: solo en desarrollo y con ?demo en la URL.
 // (o en una compilación de vista previa hecha con VITE_PERMITIR_DEMO=1).
 export const DEMO =
+  import.meta.env.VITE_SOLO_DEMO === '1' ||
   (import.meta.env.DEV || import.meta.env.VITE_PERMITIR_DEMO === '1') && new URLSearchParams(location.search).has('demo')
 export const MODO = DEMO ? 'demo' : 'servidor'
 

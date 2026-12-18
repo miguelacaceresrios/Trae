@@ -22,7 +22,7 @@ export function usePedidoActivo(habilitado) {
 function useConScroll() {
   const [scroll, setScroll] = useState(false)
   useEffect(() => {
-    const alMover = () => setScroll(window.scrollY > 8)
+    const alMover = () => setScroll(window.scrollY)
     alMover()
     window.addEventListener('scroll', alMover, { passive: true })
     return () => window.removeEventListener('scroll', alMover)
@@ -44,26 +44,34 @@ export default function Header({ pedidoActivo }) {
   const db = useDB()
   const scroll = useConScroll()
   const panel = esRutaPanel(pathname)
+  // En el inicio el logo grande vive en la portada; el de la barra aparece al bajar.
+  const logoEnBarra = pathname !== '/' || scroll > 140
 
   const [menu, setMenu] = useState(false)
 
   return (
     <header
-      className={`sticky top-0 z-30 bg-trae-amarillo transition-shadow duration-300 ${
-        scroll ? 'shadow-[0_8px_24px_-10px_rgb(27_42_122/0.35)]' : ''
+      className={`sticky top-0 z-30 border-b bg-white/90 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${
+        scroll > 8 ? 'border-linea shadow-[0_6px_20px_-12px_rgb(27_42_122/0.25)]' : 'border-transparent'
       }`}
     >
       {/* Alto fijo: al bajar solo gana sombra (si cambiara de alto, el contenido brincaría) */}
       <div className={`mx-auto flex h-16 items-center gap-2 px-4 ${panel ? 'max-w-[90rem]' : 'max-w-5xl'}`}>
-        <Link to="/" className="shrink-0 transition active:scale-95" aria-label="TRÁE, ir al inicio">
-          <img src="/logo-marca.svg" alt="TRÁE" className="h-12 w-auto sm:h-14" />
+        <Link
+          to="/"
+          className={`shrink-0 transition duration-300 active:scale-95 ${logoEnBarra ? 'opacity-100' : 'pointer-events-none -translate-y-1 opacity-0'}`}
+          aria-label="TRÁE, ir al inicio"
+          tabIndex={logoEnBarra ? 0 : -1}
+        >
+          <img src={`${import.meta.env.BASE_URL}logo-marca.svg`} alt="TRÁE" className="h-9 w-auto sm:h-10" />
         </Link>
 
         <div className="ml-auto flex items-center gap-2">
           {!panel && (
-            <span className="flex items-center gap-1.5 rounded-full bg-white/55 p-2 text-sm font-black min-[360px]:py-1.5 min-[360px]:pl-2 min-[360px]:pr-3" title={db.config.ciudad}>
+            <span className="hidden items-center gap-1.5 rounded-full bg-fondo py-1.5 pl-2 pr-3 text-sm md:flex" title={`Entregamos en ${db.config.ciudad}`}>
               <MapPin className="size-4 text-trae-verde-oscuro" strokeWidth={2.5} />
-              <span className="hidden min-[360px]:inline">{db.config.ciudad}</span>
+              <span className="font-semibold text-suave">Entregamos en</span>
+              <span className="font-black">{db.config.ciudad}</span>
             </span>
           )}
           {!panel && (
@@ -86,7 +94,7 @@ export default function Header({ pedidoActivo }) {
             aria-expanded={menu}
           >
             <Menu className="size-7" strokeWidth={2.6} />
-            {pedidoActivo && <span className="absolute right-1 top-1.5 size-2.5 rounded-full bg-trae-verde ring-2 ring-trae-amarillo" />}
+            {pedidoActivo && <span className="absolute right-1 top-1.5 size-2.5 rounded-full bg-trae-verde ring-2 ring-white" />}
           </button>
         </div>
       </div>
@@ -132,7 +140,7 @@ function MenuLateral({ abierto, onCerrar, pedidoActivo }) {
         className={`absolute inset-y-0 right-0 flex w-[min(21rem,86vw)] flex-col bg-white shadow-elevada transition-transform duration-300 ease-out ${abierto ? 'translate-x-0' : 'translate-x-full'}`}
       >
         <div className="flex items-center justify-between bg-trae-amarillo px-4 py-3">
-          <img src="/logo-marca.svg" alt="TRÁE" className="h-9 w-auto" />
+          <img src={`${import.meta.env.BASE_URL}logo-marca.svg`} alt="TRÁE" className="h-9 w-auto" />
           <button onClick={onCerrar} className="grid size-10 place-items-center text-trae-azul transition hover:opacity-70 active:scale-90" aria-label="Cerrar menú"><X className="size-6" strokeWidth={2.6} /></button>
         </div>
 
@@ -172,18 +180,18 @@ function MenuLateral({ abierto, onCerrar, pedidoActivo }) {
 function FranjaPedido({ pedido }) {
   const Icono = ICONO_ESTADO[pedido.estado]
   return (
-    <Link to={`/pedido/${pedido.id}`} className="block bg-trae-azul text-white transition hover:bg-trae-azul/95">
+    <Link to={`/pedido/${pedido.id}`} className="block border-t border-linea bg-trae-verde-claro text-trae-verde-oscuro transition hover:brightness-[0.98]">
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-2">
-        <span className="relative grid size-7 shrink-0 place-items-center rounded-full bg-white/15">
+        <span className="relative grid size-7 shrink-0 place-items-center rounded-full bg-white">
           <Icono className="size-4" />
-          <span className="absolute -right-0.5 -top-0.5 size-2.5 animate-ping rounded-full bg-trae-amarillo" />
-          <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-trae-amarillo" />
+          <span className="absolute -right-0.5 -top-0.5 size-2.5 animate-ping rounded-full bg-trae-verde" />
+          <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-trae-verde" />
         </span>
         <p className="min-w-0 flex-1 truncate text-sm">
           <span className="font-black">Tu pedido {pedido.codigo}</span>
-          <span className="text-white/80"> · {ESTADOS[pedido.estado].label}</span>
+          <span className="font-semibold text-trae-azul/75"> · {ESTADOS[pedido.estado].label}</span>
         </p>
-        <span className="flex shrink-0 items-center text-xs font-extrabold text-trae-amarillo">
+        <span className="flex shrink-0 items-center text-xs font-extrabold">
           Ver <ChevronRight className="size-4" />
         </span>
       </div>

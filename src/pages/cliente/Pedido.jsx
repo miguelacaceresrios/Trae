@@ -2,11 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ChevronDown, MapPin, MessageCircle, Phone, Receipt, Smartphone } from 'lucide-react'
 import { cancelarPedidoCliente, intentar, useDB, usePedidosCliente } from '../../lib/db'
-import { ESTADOS, celularBonito, emojiProducto, pesos, whatsapp } from '../../lib/constants'
+import { ESTADOS, FLUJO, celularBonito, emojiProducto, pesos, whatsapp } from '../../lib/constants'
 import { BotonCopiar } from '../../components/promo'
 import { confirmar } from '../../lib/avisos'
-import { Esqueleto, ICONO_ESTADO, Linea, Timeline, Vacio } from '../../components/ui'
-import { Confeti, RutaPedido } from '../../components/ilustraciones'
+import { Esqueleto, Linea, Timeline, Vacio } from '../../components/ui'
+import { Confeti } from '../../components/ilustraciones'
 
 const MENSAJE = {
   realizado: 'El negocio ya lo está mirando. ¡Ahorita lo confirman!',
@@ -61,7 +61,11 @@ export default function Pedido() {
   const cuentaPago = /nequi/i.test(pedido.pago) ? comercio.nequi : /daviplata/i.test(pedido.pago) ? comercio.daviplata : null
   const cancelado = pedido.estado === 'cancelado'
   const entregado = pedido.estado === 'entregado'
-  const Icono = ICONO_ESTADO[pedido.estado]
+  // Avance de 0 a 100 según el paso del flujo, y minutos que faltan según el tiempo del negocio.
+  const avance = Math.round((Math.max(FLUJO.indexOf(pedido.estado), 0) / (FLUJO.length - 1)) * 100)
+  const tiempoMax = db.comercios.find((c) => c.id === pedido.comercioId)?.tiempoMax || 40
+  const faltan = Math.round((new Date(pedido.creado).getTime() + tiempoMax * 60000 - Date.now()) / 60000)
+  const eta = faltan > 1 ? `${faltan} min` : 'Ya casi'
   const resumen =
     `Hola, hice el pedido *${pedido.codigo}* en TRÁE a ${comercio.nombre}:\n` +
     pedido.items.map((i) => `• ${i.cantidad} × ${i.nombre}`).join('\n') +
@@ -94,28 +98,59 @@ export default function Pedido() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      {/* Estado actual */}
+      {/* Estado actual: tarjeta de seguimiento */}
       <section
-        className={`relative overflow-hidden rounded-3xl p-5 shadow-suave ${
-          cancelado ? 'bg-red-50' : entregado ? 'bg-trae-verde text-white' : 'bg-trae-amarillo'
+        className={`relative overflow-hidden rounded-[2rem] p-5 shadow-elevada sm:p-6 ${
+          cancelado ? 'bg-red-50 text-red-900' : entregado ? 'bg-trae-verde text-white' : 'bg-trae-azul text-white'
         }`}
       >
         {params.get('nuevo') && pedido.estado === 'realizado' && (
-          <p className="mb-3 inline-block rounded-full bg-white/70 px-3 py-1 text-xs font-extrabold">🎉 ¡Pedido enviado!</p>
+          <p className="mb-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-extrabold">🎉 ¡Pedido enviado!</p>
         )}
-        <div className="flex items-start gap-4">
-          <span className={`grid size-14 shrink-0 place-items-center rounded-2xl ${cancelado ? 'bg-red-100 text-red-700' : 'bg-white/80 text-trae-azul'} ${!entregado && !cancelado ? 'animate-brillo' : ''}`}>
-            <Icono className="size-8" />
-          </span>
-          <div className="flex-1">
-            <p className={`text-xs font-extrabold uppercase tracking-wide ${entregado ? 'text-white/80' : 'text-trae-azul/60'}`}>
-              Pedido {pedido.codigo}
-            </p>
-            <h1 className="text-2xl font-black leading-tight">{ESTADOS[pedido.estado].label}</h1>
-            <p className={`mt-0.5 text-sm font-semibold ${entregado ? 'text-white/90' : 'text-trae-azul/80'}`}>{MENSAJE[pedido.estado]}</p>
+        <p className={`text-xs font-extrabold uppercase tracking-wider ${cancelado ? 'text-red-700/70' : 'text-white/60'}`}>Pedido {pedido.codigo}</p>
+        <h1 className="mt-1 text-[1.9rem] font-black leading-[1.05] sm:text-4xl">{ESTADOS[pedido.estado].label}</h1>
+        <p className={`mt-1.5 text-sm font-semibold ${cancelado ? '' : 'text-white/80'}`}>{MENSAJE[pedido.estado]}</p>
+
+        {!cancelado && !entregado && (
+          <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-4">
+            <div className="flex items-center gap-3">
+              <p className="font-display text-4xl font-extrabold leading-none text-trae-amarillo">{eta}</p>
+              <p className="text-sm font-semibold leading-tight text-white/75">Tiempo<br />estimado</p>
+            </div>
+            <div className="flex w-full min-w-0 items-center gap-3 rounded-2xl bg-white/5 p-2.5 sm:w-auto sm:flex-1 sm:justify-end sm:bg-transparent sm:p-0">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-2xl">{dom ? '🛵' : comercio.emoji}</span>
+              <div className="min-w-0 flex-1 sm:flex-none sm:text-right">
+                <p className="truncate font-extrabold">{dom ? dom.nombre : comercio.nombre}</p>
+                <p className="text-xs font-semibold text-white/65">{dom ? 'Tu domiciliario' : 'Preparando tu pedido'}</p>
+              </div>
+              {dom ? (
+                <>
+                  <a href={`tel:${dom.telefono}`} className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/10 transition hover:bg-white/20" aria-label={`Llamar a ${dom.nombre}`}><Phone className="size-5" /></a>
+                  <a href={whatsapp(dom.telefono, `Hola ${dom.nombre}, soy ${pedido.cliente.nombre}, del pedido ${pedido.codigo} de TRÁE.`)} target="_blank" rel="noreferrer" className="grid size-11 shrink-0 place-items-center rounded-2xl bg-trae-verde transition hover:brightness-110" aria-label={`Escribir a ${dom.nombre}`}><MessageCircle className="size-5" /></a>
+                </>
+              ) : comercio.telefono && (
+                <a href={whatsapp(comercio.telefono, `Hola, pregunto por mi pedido ${pedido.codigo} de TRÁE.`)} target="_blank" rel="noreferrer" className="grid size-11 shrink-0 place-items-center rounded-2xl bg-trae-verde transition hover:brightness-110" aria-label={`Escribir a ${comercio.nombre}`}><MessageCircle className="size-5" /></a>
+              )}
+            </div>
           </div>
-        </div>
-        {!cancelado && <div className="mt-2"><RutaPedido estado={pedido.estado} /></div>}
+        )}
+
+        {!cancelado && (
+          <div className="mt-6" role="progressbar" aria-label="Avance del pedido" aria-valuemin={0} aria-valuemax={100} aria-valuenow={avance}>
+            <div className="relative h-9">
+              <span className="absolute bottom-0 -translate-x-1/2 text-3xl transition-[left] duration-700 ease-out" style={{ left: `clamp(1rem, ${avance}%, calc(100% - 1rem))` }}>
+                <span className="inline-block -scale-x-100">🛵</span>
+              </span>
+            </div>
+            <div className={`relative mt-1 h-3 rounded-full ${entregado ? 'bg-white/30' : 'bg-white/10'}`}>
+              <div className={`h-full rounded-full transition-[width] duration-700 ease-out ${entregado ? 'bg-white' : 'bg-trae-verde'}`} style={{ width: `${Math.max(avance, 4)}%` }} />
+              <span className="absolute right-1 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-white/50" />
+            </div>
+            <div className="mt-2 flex justify-between text-[11px] font-bold text-white/60">
+              <span>Confirmado</span><span>Preparando</span><span>En camino</span><span>Entregado</span>
+            </div>
+          </div>
+        )}
         {celebrar && <Confeti />}
       </section>
 
@@ -164,20 +199,6 @@ export default function Pedido() {
             className="btn-borde mt-2 w-full"
           >
             <MessageCircle className="size-4" /> Enviar comprobante por WhatsApp
-          </a>
-        </section>
-      )}
-
-      {/* Domiciliario */}
-      {dom && ['asignado', 'recogido', 'en_camino'].includes(pedido.estado) && (
-        <section className="card flex items-center gap-3 p-4">
-          <span className="grid size-12 place-items-center rounded-full bg-trae-verde-claro text-2xl">🛵</span>
-          <div className="flex-1">
-            <p className="text-xs font-bold text-suave">Tu domiciliario</p>
-            <p className="font-extrabold">{dom.nombre}</p>
-          </div>
-          <a href={`tel:${dom.telefono}`} className="btn-icono bg-trae-verde text-white" aria-label={`Llamar a ${dom.nombre}`}>
-            <Phone className="size-5" />
           </a>
         </section>
       )}
