@@ -109,7 +109,7 @@ function Registro({ onVolver }) {
   if (estado.confirmar) {
     return (
       <div className="card mx-auto mt-6 max-w-md space-y-3 p-6">
-        <h1 className="text-lg font-black">Revisa tu correo 📬</h1>
+        <h1 className="text-lg font-black">Revisa tu correo</h1>
         <p className="text-sm">Te enviamos un enlace a <b>{f.email}</b> para confirmar tu cuenta. Después entra aquí con tu correo y contraseña.</p>
         <button className="btn-borde" onClick={onVolver}>Volver a entrar</button>
       </div>
@@ -123,7 +123,7 @@ function Registro({ onVolver }) {
       <p className="text-sm text-suave">Es gratis. El equipo de TRÁE revisa y aprueba cada negocio.</p>
       <p className="pt-2 text-xs font-extrabold text-suave">Tu negocio</p>
       <input className="input" placeholder="Nombre del negocio" required value={f.negocio} onChange={set('negocio')} />
-      <input className="input" placeholder="Tipo (Restaurante, Tienda, Droguería…)" required value={f.categoria} onChange={set('categoria')} />
+      <input list="lista-categorias" className="input" placeholder="Categoría (elige o escribe)" required value={f.categoria} onChange={set('categoria')} />
       <input className="input" placeholder="Dirección del negocio" required value={f.direccion} onChange={set('direccion')} />
       <input className="input" placeholder="WhatsApp del negocio" inputMode="tel" required value={f.telefono} onChange={set('telefono')} />
       <p className="pt-2 text-xs font-extrabold text-suave">Tu cuenta</p>
@@ -266,13 +266,13 @@ function Pedidos({ db, comercio, pedidos, esAdmin }) {
               <button className="btn-azul flex-1" onClick={() => estado(p, 'preparando')}><ChefHat className="size-4" /> Empezar a preparar</button>
             )}
             {p.estado === 'preparando' && (
-              <button className="btn-verde flex-1" onClick={() => estado(p, 'listo', '¡Listo! Avisamos al domiciliario')}>
+              <button className="btn-verde flex-1" onClick={() => estado(p, 'listo', 'Listo. Avisamos al domiciliario')}>
                 <PackageCheck className="size-4" /> Marcar listo
               </button>
             )}
             {['listo', 'asignado'].includes(p.estado) && (
               <p className="w-full rounded-xl bg-fondo px-3 py-2 text-center text-xs font-bold text-suave">
-                {p.domiciliarioId ? '🛵 Domiciliario en camino a recogerlo' : 'TRÁE está asignando domiciliario'}
+                {p.domiciliarioId ? 'Domiciliario en camino a recogerlo' : 'TRÁE está asignando domiciliario'}
               </p>
             )}
           </PedidoTarjeta>
@@ -483,7 +483,7 @@ function Perfil({ comercio }) {
         </div>
         <div className="sm:col-span-2">
           <label className="label" htmlFor="cat">Categoría</label>
-          <input id="cat" className="input" required value={f.categoria} onChange={set('categoria')} />
+          <input list="lista-categorias" id="cat" className="input" required value={f.categoria} onChange={set('categoria')} />
         </div>
         <div className="sm:col-span-2">
           <label className="label" htmlFor="desc">Descripción</label>

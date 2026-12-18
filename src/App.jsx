@@ -17,6 +17,7 @@ import { FantasmaArrastre } from './components/arrastre'
 import PanelComercio from './pages/comercio/PanelComercio'
 import Admin from './pages/admin/Admin'
 import { DEMO, refrescar, useDB } from './lib/db'
+import { CATEGORIAS } from './lib/constants'
 
 export default function App() {
   const { pathname } = useLocation()
@@ -32,6 +33,7 @@ export default function App() {
           Vista previa con datos de ejemplo · los cambios no se guardan
         </p>
       )}
+      <datalist id="lista-categorias">{CATEGORIAS.map((c) => <option key={c} value={c} />)}</datalist>
       <Header pedidoActivo={pedidoActivo} />
       <main className={`mx-auto px-4 pb-32 pt-4 md:pb-16 ${esRutaPanel(pathname) ? 'max-w-[90rem]' : 'max-w-5xl'}`}>
         <ErrorBoundary clave={pathname}>
@@ -80,7 +82,7 @@ function Contenido() {
         element={
           <div className="flex flex-col items-center py-16 text-center">
             <MascotaTrae className="w-48" />
-            <h1 className="mt-3 text-3xl">¡Uy, nos perdimos!</h1>
+            <h1 className="mt-3 text-3xl">Página no encontrada</h1>
             <p className="mt-1 text-suave">Esta página no existe, pero la tienda sí.</p>
             <a href="#/" className="btn-verde mt-5">Volver al inicio</a>
           </div>

@@ -184,7 +184,7 @@ function TarjetaAdmin({ db, pedido: p, ahora }) {
           onChange={(e) => intentar(() => asignarDomiciliario(p.id, e.target.value), e.target.value ? 'Domiciliario asignado' : undefined)}
           aria-label="Asignar domiciliario"
         >
-          <option value="">🛵 Asignar domiciliario…</option>
+          <option value="">Asignar domiciliario…</option>
           {disponibles.map((d) => (
             <option key={d.id} value={d.id}>{d.nombre}{d.disponible ? '' : ' (no disponible)'}</option>
           ))}
@@ -333,7 +333,7 @@ function Comercios({ db }) {
           <p className="font-black sm:col-span-2">Nuevo comercio (sin cuenta propia)</p>
           <p className="-mt-1 text-xs text-suave sm:col-span-2">Para negocios que tú administras. Si el dueño quiere manejar su panel, que se registre en /comercio.</p>
           <input className="input" placeholder="Nombre" required value={nuevo.nombre} onChange={set('nombre')} />
-          <input className="input" placeholder="Categoría (Restaurantes, Mercado…)" required value={nuevo.categoria} onChange={set('categoria')} />
+          <input list="lista-categorias" className="input" placeholder="Categoría (elige o escribe)" required value={nuevo.categoria} onChange={set('categoria')} />
           <input className="input" placeholder="Descripción" value={nuevo.descripcion} onChange={set('descripcion')} />
           <input className="input" placeholder="Emoji / ícono" value={nuevo.emoji} onChange={set('emoji')} />
           <input className="input" placeholder="WhatsApp" inputMode="tel" required value={nuevo.telefono} onChange={set('telefono')} />
@@ -417,7 +417,7 @@ function Domiciliarios({ db }) {
           const enCurso = db.pedidos.filter((p) => p.domiciliarioId === d.id && ACTIVOS.includes(p.estado)).length
           return (
             <div key={d.id} className={`card flex items-center gap-3 p-3 ${d.activo ? '' : 'opacity-60'}`}>
-              <span className="grid size-11 place-items-center rounded-full bg-trae-verde-claro text-xl">🛵</span>
+              <span className="grid size-11 place-items-center rounded-full bg-trae-verde-claro text-trae-verde-oscuro"><Bike className="size-5" /></span>
               <div className="min-w-0 flex-1">
                 <p className="truncate font-extrabold">{d.nombre}</p>
                 <p className="text-xs text-suave">{d.telefono} · {enCurso ? `${enCurso} en curso` : 'Sin pedidos'}</p>

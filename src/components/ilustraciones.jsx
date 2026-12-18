@@ -263,7 +263,7 @@ export function Confeti({ cantidad = 70 }) {
 }
 
 // Pantalla de carga con la moto y frases rotando.
-const FRASES = ['Arreando los pedidos…', 'Buscando lo mejor de aquí…', 'Prendiendo el fogón…', 'Ya casi, compa…']
+const FRASES = ['Arreando los pedidos…', 'Cargando…', 'Prendiendo el fogón…', 'Ya casi, compa…']
 export function CargandoTrae() {
   const [i, setI] = useState(0)
   useEffect(() => {

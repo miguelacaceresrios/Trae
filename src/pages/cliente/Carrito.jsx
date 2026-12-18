@@ -41,7 +41,7 @@ export default function Carrito() {
 
   if (!comercio || !lineas.length) {
     return (
-      <Vacio ilustracion={<BolsaVacia />} titulo="Tu bolsa está vacía" accion={<Link to="/" className="btn-verde">Llenarla de antojos</Link>}>
+      <Vacio ilustracion={<BolsaVacia />} titulo="Tu bolsa está vacía" accion={<Link to="/" className="btn-verde">Ver negocios</Link>}>
         Agrega productos de cualquier negocio de {db.config.ciudad} y te los llevamos hasta la puerta.
       </Vacio>
     )

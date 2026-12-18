@@ -1,6 +1,6 @@
 // Piezas visuales de productos, promociones y cupones.
 import { Link } from 'react-router-dom'
-import { ChevronRight, Copy, Flame, Plus, Scissors, Store } from 'lucide-react'
+import { ChevronRight, Copy, Flame, Plus, Scissors, Store, Bike } from 'lucide-react'
 import { beneficioCupon, descuentoPct, emojiProducto, enPromo, fechaCorta, pesos } from '../lib/constants'
 import { tonoDe } from './ui'
 import Carrusel from './Carrusel'
@@ -117,7 +117,7 @@ export function CuponTicket({ cupon, comercio, accion, compacto, apagado }) {
       {/* Talón */}
       <div className={`relative flex shrink-0 flex-col items-center justify-center bg-trae-amarillo px-4 text-trae-azul ${compacto ? 'w-20' : 'w-24'}`}>
         <span className="text-2xl font-black leading-none">
-          {cupon.tipo === 'porcentaje' ? `${cupon.valor}%` : cupon.tipo === 'valor' ? `$${Math.round(cupon.valor / 1000)}k` : '🛵'}
+          {cupon.tipo === 'porcentaje' ? `${cupon.valor}%` : cupon.tipo === 'valor' ? `$${Math.round(cupon.valor / 1000)}k` : <Bike className="inline size-7" />}
         </span>
         <span className="mt-1 text-[10px] font-extrabold">{cupon.tipo === 'domicilio' ? 'Envío gratis' : 'Dcto.'}</span>
       </div>

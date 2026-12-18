@@ -200,7 +200,7 @@ export default function Comercio() {
       {pista && comercio.abierto && todos.length > 0 && (
         <p className="mb-4 flex items-center gap-2 rounded-2xl bg-trae-azul px-4 py-3 text-sm font-bold text-white">
           <Hand className="size-5 shrink-0 animate-bounce text-trae-amarillo" />
-          <span className="flex-1">Truco: mantén presionado un producto y arrástralo al carrito.</span>
+          <span className="flex-1">También puedes mantener presionado un producto y arrastrarlo al carrito.</span>
           <button onClick={quitarPista} className="btn-icono size-8 hover:bg-white/10" aria-label="Entendido"><X className="size-4" /></button>
         </p>
       )}

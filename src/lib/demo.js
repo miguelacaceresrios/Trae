@@ -8,6 +8,7 @@ const comercios = [
   { id: 'c3', duenoId: null, nombre: 'Comidas Rápidas La Esquina', categoria: 'Comidas rápidas', emoji: '🍔', descripcion: 'Hamburguesas, perros y salchipapas.', telefono: '3000000003', direccion: 'Calle 30 # 16-05', abierto: true, activo: true, comision: 8, tiempoMin: 25, tiempoMax: 35, pedidoMinimo: 10000, nequi: '3000000003', daviplata: '' },
   { id: 'c4', duenoId: null, nombre: 'Minimercado Don Pacho', categoria: 'Mercado', emoji: '🛒', descripcion: 'Víveres, aseo y bebidas.', telefono: '3000000004', direccion: 'Carrera 18 # 27-40', abierto: true, activo: true, comision: 6, tiempoMin: 20, tiempoMax: 30, pedidoMinimo: 20000, nequi: '', daviplata: '3000000004' },
   { id: 'c5', duenoId: null, nombre: 'Droguería Central', categoria: 'Droguerías', emoji: '💊', descripcion: 'Medicamentos de venta libre y cuidado personal.', telefono: '3000000005', direccion: 'Calle 26 # 15-12', abierto: false, activo: true, comision: 6, tiempoMin: 15, tiempoMax: 25, pedidoMinimo: 0, nequi: '', daviplata: '' },
+  { id: 'c6', duenoId: null, nombre: 'Licorera La Bodega', categoria: 'Licores', emoji: '🍾', descripcion: 'Cerveza fría, licores y pasabocas. Solo mayores de edad.', telefono: '3000000006', direccion: 'Calle 24 # 17-30', abierto: true, activo: true, comision: 8, tiempoMin: 20, tiempoMax: 30, pedidoMinimo: 20000, nequi: '3000000006', daviplata: '' },
 ]
 
 let i = 0
@@ -33,6 +34,11 @@ const productos = [
   p('c4', 'Leche 1 L', 4200),
   p('c5', 'Acetaminofén 500 mg x10', 3500),
   p('c5', 'Suero oral', 4000),
+  p('c6', 'Cerveza six pack', 21000),
+  p('c6', 'Aguardiente media', 32000),
+  p('c6', 'Ron botella', 58000),
+  p('c6', 'Hielo bolsa 2 kg', 4000),
+  p('c6', 'Papas de paquete grandes', 6500),
 ]
 
 const domiciliarios = [

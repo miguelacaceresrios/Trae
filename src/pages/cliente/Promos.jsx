@@ -25,7 +25,7 @@ export default function Promos() {
         <BordeOnda className="pointer-events-none absolute -bottom-12 left-1/2 w-screen -translate-x-1/2" />
       </Franja>
 
-      {nada && <Vacio icono={Megaphone} titulo="Pronto habrá promociones">Estamos cuadrando ofertas con los negocios. ¡Vuelve en unos días!</Vacio>}
+      {nada && <Vacio icono={Megaphone} titulo="Pronto habrá promociones">Pronto habrá nuevas ofertas de los negocios aliados.</Vacio>}
 
       {cupones.length > 0 && (
         <section className="mb-7">

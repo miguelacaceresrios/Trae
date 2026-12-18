@@ -1,7 +1,7 @@
 // Piezas compartidas de los paneles de comercio y administración.
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Bell, BellOff, ChevronDown, Clock, FlaskConical, GripVertical, MapPin, Phone, StickyNote } from 'lucide-react'
+import { Bell, BellOff, ChevronDown, Clock, FlaskConical, GripVertical, MapPin, Phone, StickyNote, Bike } from 'lucide-react'
 import { ESTADOS, FLUJO, emojiProducto, enlaceMapa, pesos } from '../lib/constants'
 import { toast } from '../lib/avisos'
 import { activarAudio, sonar, useAudioListo, useSonido } from '../lib/alertas'
@@ -478,7 +478,7 @@ export function PedidoTarjeta({ pedido: p, comercio, domiciliario, ahora, mostra
             {mostrarComision && <Linea etiqueta={`Comisión TRÁE (${p.comisionPct}%)`} valor={pesos(p.comision)} />}
             <Linea etiqueta="Pago" valor={p.pago} />
           </div>
-          {domiciliario && <p className="font-bold text-trae-verde-oscuro">🛵 {domiciliario.nombre}</p>}
+          {domiciliario && <p className="flex items-center gap-1.5 font-bold text-trae-verde-oscuro"><Bike className="size-4" /> {domiciliario.nombre}</p>}
           {extra}
           <p className="pb-2 text-xs text-suave">{ESTADOS[p.estado].label}</p>
         </div>

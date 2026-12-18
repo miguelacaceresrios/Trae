@@ -20,7 +20,7 @@ export function FantasmaArrastre() {
         className="absolute -translate-x-1/2 whitespace-nowrap rounded-full bg-trae-azul px-3 py-1 text-xs font-extrabold text-white shadow-elevada"
         style={{ left: x, top: y + 52 }}
       >
-        {sobreDestino ? '¡Suéltalo!' : `Llévalo al carrito`}
+        {sobreDestino ? 'Suelta para agregar' : `Llévalo al carrito`}
       </p>
     </div>,
     document.body,

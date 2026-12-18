@@ -44,6 +44,9 @@ export const whatsapp = (telefono, texto) => {
 // Enlace para abrir el pin del cliente en el mapa del celular.
 export const enlaceMapa = (u) => (u?.lat != null ? `https://www.google.com/maps/search/?api=1&query=${u.lat},${u.lng}` : null)
 
+// Categorías sugeridas: así no aparecen "Licor", "Licorera" y "Licores" por separado.
+export const CATEGORIAS = ['Restaurantes', 'Comidas rápidas', 'Panaderías', 'Mercado', 'Droguerías', 'Licores', 'Frutas y verduras', 'Otros']
+
 // ---------- Productos y promociones ----------
 
 // Emoji según el nombre del producto (mientras no haya fotos). El orden importa.

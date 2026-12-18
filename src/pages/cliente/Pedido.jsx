@@ -9,14 +9,14 @@ import { Esqueleto, Linea, Timeline, Vacio } from '../../components/ui'
 import { Confeti, MotoTrae } from '../../components/ilustraciones'
 
 const MENSAJE = {
-  realizado: 'El negocio ya lo está mirando. ¡Ahorita lo confirman!',
-  aceptado: '¡Confirmado! Ya le van a meter la mano.',
-  preparando: 'Lo están preparando con cariño.',
+  realizado: 'El negocio está revisando tu pedido y lo confirmará en breve.',
+  aceptado: 'El negocio confirmó tu pedido.',
+  preparando: 'Tu pedido se está preparando.',
   listo: 'Está listo. Ya le avisamos a un domiciliario.',
   asignado: 'El domiciliario va por tu pedido.',
   recogido: 'El domiciliario ya recogió tu pedido.',
-  en_camino: 'Va rumbo a tu casa. ¡Pendiente de la puerta!',
-  entregado: '¡Que lo disfrutes! Gracias por pedir con TRÁE 💛',
+  en_camino: 'El domiciliario va hacia tu dirección.',
+  entregado: 'Pedido entregado. Gracias por usar TRÁE.',
   cancelado: 'Este pedido fue cancelado.',
 }
 
@@ -107,7 +107,7 @@ export default function Pedido() {
         }`}
       >
         {params.get('nuevo') && pedido.estado === 'realizado' && (
-          <p className="mb-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-extrabold">🎉 ¡Pedido enviado!</p>
+          <p className="mb-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-extrabold">Pedido enviado</p>
         )}
         <p className={`text-xs font-extrabold ${cancelado ? 'text-red-700/70' : 'text-white/60'}`}>Pedido {pedido.codigo}</p>
         <h1 className="mt-1 text-[1.9rem] font-black leading-[1.05] sm:text-4xl">{ESTADOS[pedido.estado].label}</h1>

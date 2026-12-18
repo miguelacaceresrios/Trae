@@ -94,7 +94,7 @@ async function entrar(page, email, password) {
 describe('Tienda', () => {
   test('el inicio carga con los negocios', async () => {
     const page = await abrir('/')
-    await ver(page.getByRole('heading', { name: '¿Qué se te antoja hoy?' }))
+    await ver(page.getByRole('heading', { name: '¿Qué necesitas hoy?' }))
     await ver(page.getByText('Panadería La Espiga'))
     await ver(page.getByText('Asadero El Fogón'))
   })
@@ -114,9 +114,9 @@ describe('Tienda', () => {
     await ver(page.getByRole('button', { name: `Agregar ${pan.nombre}` }))
   })
 
-  test('una ruta inexistente muestra la página de "nos perdimos"', async () => {
+  test('una ruta inexistente muestra la página de "no encontrada"', async () => {
     const page = await abrir('/no-existe')
-    await ver(page.getByText('¡Uy, nos perdimos!'))
+    await ver(page.getByText('Página no encontrada'))
   })
 
   test('el carrito vacío invita a comprar', async () => {
@@ -272,7 +272,7 @@ describe('Panel del negocio', () => {
     const page = await abrir('/comercio')
     await page.getByRole('button', { name: 'Regístralo aquí' }).click()
     await page.getByPlaceholder('Nombre del negocio').fill('Fritanga Navegador')
-    await page.getByPlaceholder('Tipo (Restaurante, Tienda, Droguería…)').fill('Restaurante')
+    await page.getByPlaceholder('Categoría (elige o escribe)').fill('Restaurante')
     await page.getByPlaceholder('Dirección del negocio').fill('Calle 10')
     await page.getByPlaceholder('WhatsApp del negocio').fill('3005556677')
     await page.getByPlaceholder('Tu nombre').fill('Doña Prueba')

@@ -1,7 +1,6 @@
 import {
   Bell, Bike, ChefHat, CircleAlert, CircleCheck, Clock, Croissant, MapPin, Minus, PackageCheck, PartyPopper, Phone, Pill, Plus,
-  Sandwich, ShoppingBasket, Store, UtensilsCrossed, X,
-} from 'lucide-react'
+  Sandwich, ShoppingBasket, Store, UtensilsCrossed, X, StickyNote } from 'lucide-react'
 import { ESTADOS, FLUJO, enlaceMapa, hora, pesos } from '../lib/constants'
 import { useAvisos } from '../lib/avisos'
 
@@ -268,7 +267,7 @@ export function PedidoCard({ pedido, comercio, domiciliario, children, mostrarCo
           </li>
         ))}
       </ul>
-      {pedido.notas && <p className="mb-3 rounded-2xl bg-trae-amarillo-claro px-3 py-2 text-sm font-semibold">📝 {pedido.notas}</p>}
+      {pedido.notas && <p className="mb-3 rounded-2xl bg-trae-amarillo-claro px-3 py-2 text-sm font-semibold"><StickyNote className="mr-1.5 inline size-4 align-[-2px]" />{pedido.notas}</p>}
       <div className="space-y-0.5">
         <Linea etiqueta="Productos" valor={pesos(pedido.subtotal)} />
         <Linea etiqueta="Domicilio" valor={pesos(pedido.domicilio)} />
