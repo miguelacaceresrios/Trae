@@ -47,14 +47,16 @@ export default function Header({ pedidoActivo }) {
   const panel = esRutaPanel(pathname)
   // En el inicio el logo grande vive en la portada; el de la barra aparece al bajar.
   const logoEnBarra = pathname !== '/' || scroll > 140
+  // Arriba del inicio la barra se funde con la portada amarilla.
+  const enPortada = pathname === '/' && !logoEnBarra
 
   const [menu, setMenu] = useState(false)
 
   return (
     <header
-      className={`sticky top-0 z-30 border-b bg-white/90 backdrop-blur-md transition-[box-shadow,border-color] duration-300 ${
-        scroll > 8 ? 'border-linea shadow-[0_6px_20px_-12px_rgb(27_42_122/0.25)]' : 'border-transparent'
-      }`}
+      className={`sticky top-0 z-30 border-b backdrop-blur-md transition-[box-shadow,border-color,background-color] duration-300 ${
+        enPortada ? 'border-transparent bg-trae-amarillo' : 'bg-white/90'
+      } ${scroll > 8 ? 'border-linea shadow-[0_6px_20px_-12px_rgb(27_42_122/0.25)]' : 'border-transparent'}`}
     >
       {/* Alto fijo: al bajar solo gana sombra (si cambiara de alto, el contenido brincaría) */}
       <div className={`mx-auto flex h-16 items-center gap-2 px-4 ${panel ? 'max-w-[90rem]' : 'max-w-5xl'}`}>
@@ -91,13 +93,13 @@ export default function Header({ pedidoActivo }) {
             aria-expanded={menu}
           >
             <Menu className="size-7" strokeWidth={2.6} />
-            {pedidoActivo && <span className="absolute right-1 top-1.5 size-2.5 rounded-full bg-trae-verde ring-2 ring-white" />}
+            {pedidoActivo && <span className={`absolute right-1 top-1.5 size-2.5 rounded-full bg-trae-verde ring-2 ${enPortada ? 'ring-trae-amarillo' : 'ring-white'}`} />}
           </button>
         </div>
       </div>
 
       {/* Arriba: franja completa. Al bajar: una burbuja flotante que no tapa el contenido. */}
-      {!panel && pedidoActivo && !pathname.startsWith('/pedido/') && (scroll > 160 ? <BurbujaPedido pedido={pedidoActivo} /> : <FranjaPedido pedido={pedidoActivo} />)}
+      {!panel && pedidoActivo && !pathname.startsWith('/pedido/') && (scroll > 160 || pathname === '/' ? <BurbujaPedido pedido={pedidoActivo} /> : <FranjaPedido pedido={pedidoActivo} />)}
       <MenuLateral abierto={menu} onCerrar={() => setMenu(false)} pedidoActivo={pedidoActivo} />
     </header>
   )

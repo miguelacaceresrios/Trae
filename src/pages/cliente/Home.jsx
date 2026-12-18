@@ -47,7 +47,7 @@ export default function Home() {
     <>
       {/* Portada */}
       {/* Portada sobria: franja plana y el buscador montado sobre su borde */}
-      <Franja className="!mb-0 overflow-hidden bg-trae-amarillo pb-14 pt-5 sm:pb-16 sm:pt-8">
+      <Franja className="!mb-0 overflow-hidden bg-trae-amarillo pb-14 pt-1 sm:pb-16 sm:pt-6">
         {/* Círculos suaves de fondo */}
         <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-white/20" />
         <span aria-hidden className="pointer-events-none absolute -bottom-40 right-1/4 hidden size-96 rounded-full bg-trae-amarillo-oscuro/25 md:block" />
