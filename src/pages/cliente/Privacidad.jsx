@@ -34,7 +34,7 @@ export default function Privacidad() {
 
         <section>
           <h2>1. Quién es el responsable</h2>
-          <p>{EMPRESA.nombre} ({EMPRESA.identificacion}), con operación en {db.config.ciudad}, Arauca. Contacto: {contacto}.</p>
+          <p>{EMPRESA.nombre} ({EMPRESA.identificacion}), con operación en {db.config.ciudad}. Contacto: {contacto}.</p>
         </section>
 
         <section>

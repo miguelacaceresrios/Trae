@@ -47,13 +47,13 @@ export function MotoTrae({ className = '', lineas = true, animada = false, style
   )
 }
 
-// ---------- El llano ----------
+// ---------- Paisaje ----------
 
 const CAFE = '#9A6534'
 const CAFE_OSC = '#6E4520'
 
-// Chigüiro de perfil (mirando a la derecha). (x, y) = punto donde pisa.
-function Chiguiro({ x, y, s = 1, pastando = false, voltear = false }) {
+// Animalito de perfil (mirando a la derecha). (x, y) = punto donde pisa.
+function Animalito({ x, y, s = 1, pastando = false, voltear = false }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${voltear ? -s : s} ${s})`}>
       {[-20, -10, 8, 17].map((px) => <rect key={px} x={px} y="-7" width="5" height="9" rx="2" fill={CAFE_OSC} />)}
@@ -80,37 +80,37 @@ function Vaca({ x, y }) {
   )
 }
 
-// Borde inferior de la portada: llano abierto y plano (horizonte bajo con neblina),
-// sabana con ganado, estero con reflejos y chigüiros en la orilla.
+// Borde inferior de la portada: campo abierto y plano (horizonte bajo con neblina),
+// pradera con ganado, agua con reflejos y animalitos en la orilla.
 // Se funde con el fondo de la página.
-export function Llano({ className = '' }) {
+export function Paisaje({ className = '' }) {
   return (
     <svg viewBox="0 0 1200 140" preserveAspectRatio="xMidYMax slice" className={className} aria-hidden="true">
       <defs>
-        <linearGradient id="llano-sabana" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="paisaje-pradera" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#A9D46A" />
           <stop offset=".45" stopColor="#7CC157" />
           <stop offset="1" stopColor="#52AC47" />
         </linearGradient>
-        <linearGradient id="llano-agua" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="paisaje-agua" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#BFE6F7" />
           <stop offset="1" stopColor="#86CBEB" />
         </linearGradient>
-        <linearGradient id="llano-orilla" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="paisaje-orilla" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#3EAA4C" />
           <stop offset="1" stopColor={VERDE} />
         </linearGradient>
-        <linearGradient id="llano-neblina" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="paisaje-neblina" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
           <stop offset="1" stopColor="#fff" stopOpacity=".55" />
         </linearGradient>
       </defs>
 
-      {/* Neblina sobre el horizonte, como el calor del llano */}
-      <rect x="0" y="60" width="1200" height="22" fill="url(#llano-neblina)" />
+      {/* Neblina sobre el horizonte, como el calor de la tarde */}
+      <rect x="0" y="60" width="1200" height="22" fill="url(#paisaje-neblina)" />
 
-      {/* Sabana plana: el horizonte es una línea casi recta */}
-      <path d="M0 81 C200 80 400 81.5 600 80.5 S1000 81.5 1200 80.6 V104 H0 Z" fill="url(#llano-sabana)" />
+      {/* Pradera plana: el horizonte es una línea casi recta */}
+      <path d="M0 81 C200 80 400 81.5 600 80.5 S1000 81.5 1200 80.6 V104 H0 Z" fill="url(#paisaje-pradera)" />
       {/* Monte lejano, muy bajo y difuso */}
       <path d="M0 81 C80 79.6 140 79.8 220 80.6 S420 79.4 520 80.4 S760 79.5 880 80.3 S1100 79.6 1200 80.4 V82.5 H0 Z" fill={VERDE_OSC} opacity=".35" />
       {/* Parches de pasto para dar textura */}
@@ -128,38 +128,38 @@ export function Llano({ className = '' }) {
       <Vaca x={860} y={85} /><Vaca x={884} y={87} />
 
       {/* Estero */}
-      <path d="M0 99 C120 95 260 103 400 99.5 S700 94 860 100 S1100 103 1200 98.5 V120 H0 Z" fill="url(#llano-agua)" />
+      <path d="M0 99 C120 95 260 103 400 99.5 S700 94 860 100 S1100 103 1200 98.5 V120 H0 Z" fill="url(#paisaje-agua)" />
       <g stroke="#fff" strokeWidth="1.6" strokeLinecap="round" opacity=".7">
         <path d="M90 107 h36" /><path d="M300 111 h22" /><path d="M620 105 h40" /><path d="M820 112 h26" /><path d="M1060 107 h38" />
       </g>
       <ellipse cx="510" cy="103" rx="62" ry="5.5" fill="#46A84C" />
       <ellipse cx="990" cy="108" rx="42" ry="4.5" fill="#46A84C" />
-      <Chiguiro x={500} y={102} s={0.42} pastando />
-      <Chiguiro x={1000} y={107} s={0.36} voltear />
+      <Animalito x={500} y={102} s={0.42} pastando />
+      <Animalito x={1000} y={107} s={0.36} voltear />
       {/* Orilla */}
-      <path d="M0 116 C150 111 300 118 450 114 S800 109 950 115 S1150 118 1200 113 V140 H0 Z" fill="url(#llano-orilla)" />
+      <path d="M0 116 C150 111 300 118 450 114 S800 109 950 115 S1150 118 1200 113 V140 H0 Z" fill="url(#paisaje-orilla)" />
       <g stroke={VERDE_OSC} strokeWidth="2" strokeLinecap="round">
         <path d="M120 116 l-3 -7 M124 116 l1 -8 M128 116 l4 -6" />
         <path d="M410 115 l-3 -7 M414 115 l1 -8" />
         <path d="M860 113 l-2 -7 M864 113 l2 -8 M868 113 l4 -6" />
       </g>
-      {/* Familia de chigüiros */}
-      <Chiguiro x={640} y={122} s={0.95} />
-      <Chiguiro x={700} y={124} s={0.6} pastando />
-      <Chiguiro x={742} y={125} s={0.52} />
+      {/* Familia de animalitos */}
+      <Animalito x={640} y={122} s={0.95} />
+      <Animalito x={700} y={124} s={0.6} pastando />
+      <Animalito x={742} y={125} s={0.52} />
       {/* Se funde con el fondo de la página */}
       <path d="M0 130 C200 126 400 134 600 130 S1000 126 1200 131 V140 H0 Z" fill="var(--color-fondo)" />
     </svg>
   )
 }
 
-// Mascota: chigüiro con la bolsita de TRÁE.
-export function ChiguiroTrae({ className = '', animado = false }) {
+// Mascota: animalito con la bolsita de TRÁE.
+export function MascotaTrae({ className = '', animado = false }) {
   return (
-    <svg viewBox="0 0 130 92" className={className} role="img" aria-label="Chigüiro de TRÁE">
+    <svg viewBox="0 0 130 92" className={className} role="img" aria-label="Mascota de TRÁE">
       <ellipse cx="62" cy="84" rx="44" ry="6" fill={VERDE} opacity=".25" />
       <g className={animado ? 'animate-andar' : ''} style={{ transformOrigin: '62px 84px' }}>
-        <Chiguiro x={58} y={80} s={1.75} />
+        <Animalito x={58} y={80} s={1.75} />
         {/* Bolsita de TRÁE en el lomo */}
         <path d="M40 22 q8 -10 16 0" stroke={AZUL} strokeWidth="3.5" fill="none" strokeLinecap="round" />
         <rect x="34" y="20" width="28" height="22" rx="6" fill={AMARILLO} stroke={AZUL} strokeWidth="3" />
@@ -171,7 +171,7 @@ export function ChiguiroTrae({ className = '', animado = false }) {
   )
 }
 
-// Borde ondulado suave (lomas de la sabana) para las portadas secundarias.
+// Borde ondulado suave (lomas suaves) para las portadas secundarias.
 export function BordeOnda({ className = '' }) {
   return (
     // Una sola curva suave de lado a lado: la portada "cae" un poco en el centro.
@@ -263,7 +263,7 @@ export function Confeti({ cantidad = 70 }) {
 }
 
 // Pantalla de carga con la moto y frases rotando.
-const FRASES = ['Arreando los pedidos…', 'Buscando lo mejor del llano…', 'Prendiendo el fogón…', 'Ya casi, compa…']
+const FRASES = ['Arreando los pedidos…', 'Buscando lo mejor de aquí…', 'Prendiendo el fogón…', 'Ya casi, compa…']
 export function CargandoTrae() {
   const [i, setI] = useState(0)
   useEffect(() => {
@@ -272,7 +272,7 @@ export function CargandoTrae() {
   }, [])
   return (
     <div className="flex flex-col items-center py-20" role="status">
-      <ChiguiroTrae className="w-44" animado />
+      <MascotaTrae className="w-44" animado />
       <div className="mt-2 h-1.5 w-40 overflow-hidden rounded-full bg-linea">
         <div className="h-full w-1/3 animate-[viento_1.1s_linear_infinite] rounded-full bg-trae-verde" />
       </div>

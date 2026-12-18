@@ -3,7 +3,7 @@
 // Nunca se incluyen en la versión publicada.
 
 const comercios = [
-  { id: 'c1', duenoId: null, nombre: 'Asadero El Llanero', categoria: 'Restaurantes', emoji: '🍗', descripcion: 'Pollo asado, carne a la llanera y almuerzos.', telefono: '3000000001', direccion: 'Calle 28 # 14-20', abierto: true, activo: true, comision: 8, tiempoMin: 30, tiempoMax: 45, pedidoMinimo: 15000, nequi: '3000000001', daviplata: '' },
+  { id: 'c1', duenoId: null, nombre: 'Asadero El Fogón', categoria: 'Restaurantes', emoji: '🍗', descripcion: 'Pollo asado, carne asada y almuerzos.', telefono: '3000000001', direccion: 'Calle 28 # 14-20', abierto: true, activo: true, comision: 8, tiempoMin: 30, tiempoMax: 45, pedidoMinimo: 15000, nequi: '3000000001', daviplata: '' },
   { id: 'c2', duenoId: null, nombre: 'Panadería La Espiga', categoria: 'Panaderías', emoji: '🥖', descripcion: 'Pan fresco, pasteles y tortas por encargo.', telefono: '3000000002', direccion: 'Carrera 15 # 25-10', abierto: true, activo: true, comision: 8, tiempoMin: 15, tiempoMax: 25, pedidoMinimo: 0, nequi: '3000000002', daviplata: '3000000002' },
   { id: 'c3', duenoId: null, nombre: 'Comidas Rápidas La Esquina', categoria: 'Comidas rápidas', emoji: '🍔', descripcion: 'Hamburguesas, perros y salchipapas.', telefono: '3000000003', direccion: 'Calle 30 # 16-05', abierto: true, activo: true, comision: 8, tiempoMin: 25, tiempoMax: 35, pedidoMinimo: 10000, nequi: '3000000003', daviplata: '' },
   { id: 'c4', duenoId: null, nombre: 'Minimercado Don Pacho', categoria: 'Mercado', emoji: '🛒', descripcion: 'Víveres, aseo y bebidas.', telefono: '3000000004', direccion: 'Carrera 18 # 27-40', abierto: true, activo: true, comision: 6, tiempoMin: 20, tiempoMax: 30, pedidoMinimo: 20000, nequi: '', daviplata: '3000000004' },
@@ -16,7 +16,7 @@ const productos = [
   p('c1', 'Pollo asado entero', 38000, 'Con papa salada, arepa y ensalada.', 42000),
   p('c1', 'Medio pollo asado', 21000, 'Con papa salada y arepa.'),
   p('c1', 'Almuerzo ejecutivo', 15000, 'Sopa del día, seco y jugo natural.'),
-  p('c1', 'Carne a la llanera (porción)', 28000, 'Con yuca y guacamole.'),
+  p('c1', 'Carne asada (porción)', 28000, 'Con yuca y guacamole.'),
   p('c1', 'Jugo natural en agua', 4000),
   p('c2', 'Pan francés x5', 5000),
   p('c2', 'Pan de queso x5', 6000, 'Recién horneado.', 7500),
@@ -100,7 +100,7 @@ export const demoEstado = {
   error: null,
   sesion: { user: { id: 'demo-admin' } },
   perfil: { rol: 'admin', nombre: 'Admin demo' },
-  config: { tarifaDomicilio: 4000, whatsappTrae: '3000000000', ciudad: 'Saravena' },
+  config: { tarifaDomicilio: 4000, whatsappTrae: '3000000000', ciudad: 'tu ciudad' },
   comercios,
   productos,
   domiciliarios,

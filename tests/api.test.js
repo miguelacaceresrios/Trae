@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { ADMIN, celularNuevo, diaCO, ipNueva, levantarServidor } from './ayuda.js'
 
 let srv, api, admin
-let espiga, llanero, drogueria // negocios sembrados
+let espiga, fogon, drogueria // negocios sembrados
 let pan, jugo, pollo // productos sembrados
 const TARIFA = 4000
 
@@ -20,7 +20,7 @@ before(async () => {
   const negocio = (n) => datos.comercios.find((c) => c.nombre === n)
   const producto = (n) => datos.productos.find((p) => p.nombre === n)
   espiga = negocio('Panadería La Espiga')
-  llanero = negocio('Asadero El Llanero')
+  fogon = negocio('Asadero El Fogón')
   drogueria = negocio('Droguería Central')
   pan = producto('Pan francés x5')
   jugo = producto('Jugo natural en agua')
@@ -255,11 +255,11 @@ describe('Crear pedido', () => {
   })
 
   test('respeta el pedido mínimo del negocio', async () => {
-    assert.ok(llanero.pedidoMinimo > jugo.precio)
-    const r = await pedir({ comercioId: llanero.id, items: { [jugo.id]: 1 } })
+    assert.ok(fogon.pedidoMinimo > jugo.precio)
+    const r = await pedir({ comercioId: fogon.id, items: { [jugo.id]: 1 } })
     assert.equal(r.estado, 400)
     assert.match(r.datos.error, /pedido mínimo/)
-    const ok = await pedir({ comercioId: llanero.id, items: { [pollo.id]: 1 } })
+    const ok = await pedir({ comercioId: fogon.id, items: { [pollo.id]: 1 } })
     assert.equal(ok.estado, 201)
   })
 
@@ -364,9 +364,9 @@ describe('Cupones', () => {
   }
 
   test('cupón de un negocio no sirve en otro', async () => {
-    await crearCupon({ codigo: 'SOLOLLANO', comercioId: llanero.id })
-    assert.match((await validar('SOLOLLANO')).datos.error, /otro negocio/)
-    assert.equal((await validar('SOLOLLANO', { comercioId: llanero.id })).estado, 200)
+    await crearCupon({ codigo: 'SOLOFOGON', comercioId: fogon.id })
+    assert.match((await validar('SOLOFOGON')).datos.error, /otro negocio/)
+    assert.equal((await validar('SOLOFOGON', { comercioId: fogon.id })).estado, 200)
   })
 
   test('el pedido aplica el descuento y guarda quién lo asume', async () => {

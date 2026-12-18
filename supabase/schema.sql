@@ -24,7 +24,7 @@ create table config (
   id int primary key default 1 check (id = 1),
   tarifa_domicilio int not null default 4000 check (tarifa_domicilio >= 0),
   whatsapp_trae text not null default '',
-  ciudad text not null default 'Saravena'
+  ciudad text not null default 'tu ciudad'
 );
 insert into config default values;
 

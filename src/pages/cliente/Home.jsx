@@ -195,16 +195,17 @@ export default function Home() {
 }
 
 export function Pie({ ciudad }) {
+  const enlace = 'rounded-full px-3 py-2 transition hover:bg-white hover:text-trae-azul'
   return (
-    // Pie sobrio: sin ilustraciones (el paisaje ya vive en la portada).
-    <footer className="mt-14 border-t border-linea pb-6 pt-6 text-center">
-      <img src="/logo-marca.svg" alt="TRÁE" className="mx-auto h-7 w-auto opacity-90" />
-      <p className="mt-2 text-sm font-bold text-suave">Hecho con 💛 en {ciudad}, Arauca</p>
-      <nav className="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs font-bold text-suave">
-        <Link to="/comercio" className="hover:text-trae-azul">Tengo un negocio</Link>
-        <Link to="/promos" className="hover:text-trae-azul">Promociones</Link>
-        <Link to="/privacidad" className="hover:text-trae-azul">Privacidad y términos</Link>
+    <footer className="mt-14 border-t border-linea pt-8 pb-4 text-center">
+      <img src="/logo-marca.svg" alt="TRÁE" className="mx-auto h-8 w-auto" />
+      <p className="mx-auto mt-2 max-w-xs text-sm font-semibold text-suave">Todo el comercio de {ciudad}, hasta tu puerta.</p>
+      <nav className="mt-4 flex flex-wrap justify-center gap-1 text-sm font-bold text-suave">
+        <Link to="/comercio" className={enlace}>Tengo un negocio</Link>
+        <Link to="/promos" className={enlace}>Promociones</Link>
+        <Link to="/privacidad" className={enlace}>Privacidad y términos</Link>
       </nav>
+      <p className="mt-3 text-xs text-suave/80">© {new Date().getFullYear()} TRÁE</p>
     </footer>
   )
 }
@@ -271,15 +272,15 @@ function TarjetaNegocio({ comercio: c, productos, promo, tarifa, retraso }) {
         </div>
         <h3 className="truncate text-xl font-extrabold leading-tight">{c.nombre}</h3>
         <p className="truncate text-sm text-suave">{c.descripcion || c.categoria}</p>
-        <div className="mt-3 flex items-center gap-3 border-t border-dashed border-linea pt-3 text-xs font-bold text-suave">
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 whitespace-nowrap border-t border-dashed border-linea pt-3 text-xs font-bold text-suave [&_svg]:shrink-0">
           <span className={`flex items-center gap-1 ${c.abierto ? 'text-trae-verde-oscuro' : 'text-red-600'}`}>
             <span className={`size-2 rounded-full ${c.abierto ? 'animate-pulse bg-trae-verde' : 'bg-red-500'}`} />
             {c.abierto ? 'Abierto' : 'Cerrado'}
           </span>
           <span className="flex items-center gap-1"><Bike className="size-3.5" /> {pesos(tarifa)}</span>
           {c.tiempoMin ? <span className="flex items-center gap-1"><Clock className="size-3.5" /> {tiempoTexto(c)}</span> : <span className="flex items-center gap-1"><Package className="size-3.5" /> {productos.length}</span>}
-          <span className="ml-auto flex items-center gap-1 text-trae-azul">
-            <IconoCategoria nombre={c.categoria} className="size-3.5" /> {c.categoria}
+          <span className="ml-auto flex min-w-0 items-center gap-1 text-trae-azul">
+            <IconoCategoria nombre={c.categoria} className="size-3.5" /> <span className="truncate">{c.categoria}</span>
           </span>
         </div>
       </div>

@@ -36,7 +36,7 @@ export function Avatar({ comercio, tam = 'md' }) {
 
 export function EstadoBadge({ estado }) {
   const e = ESTADOS[estado]
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-extrabold ${e.clase}`}>{e.corto}</span>
+  return <span className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-extrabold ${e.clase}`}>{e.corto}</span>
 }
 
 export function Tabs({ tabs, actual, onChange }) {

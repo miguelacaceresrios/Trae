@@ -121,7 +121,7 @@ export function useAlertaPedidos(pedidos, sonidoActivo) {
   }, [nuevos.length, sonidoActivo])
 
   useEffect(() => {
-    const original = 'TRÁE · Saravena'
+    const original = 'TRÁE'
     document.title = nuevos.length ? `(${nuevos.length}) Nuevo pedido · TRÁE` : 'TRÁE · Panel'
     return () => {
       document.title = original

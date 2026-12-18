@@ -2,7 +2,7 @@
   <img src="assets/banner.png" alt="TRÁE" width="100%">
 </p>
 
-<h3 align="center">Todo el comercio de Saravena, en un solo lugar y hasta tu puerta.</h3>
+<h3 align="center">Todo el comercio de tu ciudad, en un solo lugar y hasta tu puerta.</h3>
 
 <p align="center">Pides &nbsp;·&nbsp; Te lo preparan &nbsp;·&nbsp; Te lo TRÁEmos</p>
 
@@ -39,4 +39,4 @@ TRÁE reúne a los restaurantes, panaderías, tiendas y droguerías del pueblo e
 
 ---
 
-<p align="center"><b>Impulsamos el comercio local y conectamos a Saravena en una sola plataforma.</b></p>
+<p align="center"><b>Impulsamos el comercio local y conectamos a tu ciudad en una sola plataforma.</b></p>

@@ -3,7 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { WifiOff } from 'lucide-react'
 import Header, { BottomNav, esRutaPanel, usePedidoActivo } from './components/Header'
 import { Avisos } from './components/ui'
-import { CargandoTrae, ChiguiroTrae } from './components/ilustraciones'
+import { CargandoTrae, MascotaTrae } from './components/ilustraciones'
 import Home from './pages/cliente/Home'
 import Comercio from './pages/cliente/Comercio'
 import Carrito from './pages/cliente/Carrito'
@@ -91,8 +91,8 @@ function Contenido() {
         path="*"
         element={
           <div className="flex flex-col items-center py-16 text-center">
-            <ChiguiroTrae className="w-48" />
-            <h1 className="mt-3 text-3xl">¡Uy, nos perdimos en la sabana!</h1>
+            <MascotaTrae className="w-48" />
+            <h1 className="mt-3 text-3xl">¡Uy, nos perdimos!</h1>
             <p className="mt-1 text-suave">Esta página no existe, pero la tienda sí.</p>
             <a href="#/" className="btn-verde mt-5">Volver al inicio</a>
           </div>

@@ -29,7 +29,7 @@ let state = {
   error: null,
   sesion: null,
   perfil: null,
-  config: { tarifaDomicilio: 0, whatsappTrae: '', ciudad: 'Saravena' },
+  config: { tarifaDomicilio: 0, whatsappTrae: '', ciudad: 'tu ciudad' },
   comercios: [],
   productos: [],
   domiciliarios: [],

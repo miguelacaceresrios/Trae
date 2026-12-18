@@ -3,7 +3,7 @@ import { ChevronRight, Receipt } from 'lucide-react'
 import { usePedidosCliente } from '../../lib/db'
 import { ACTIVOS, ESTADOS, hora, pesos } from '../../lib/constants'
 import { EstadoBadge, Esqueleto, Progreso, Vacio } from '../../components/ui'
-import { ChiguiroTrae } from '../../components/ilustraciones'
+import { MascotaTrae } from '../../components/ilustraciones'
 
 // Sin registro: el historial del cliente se recuerda en este dispositivo.
 const KEY = 'trae_mis_pedidos'
@@ -31,7 +31,7 @@ export default function MisPedidos() {
       {error && <p className="mb-3 rounded-2xl bg-red-50 p-3 text-sm font-semibold text-red-800">{error}</p>}
       {cargando && <div className="space-y-3">{[1, 2].map((k) => <Esqueleto key={k} className="h-24 rounded-3xl" />)}</div>}
       {!cargando && !pedidos.length && (
-        <Vacio ilustracion={<ChiguiroTrae />} titulo="Todo tranquilo por aquí" accion={<Link to="/" className="btn-verde">Hacer mi primer pedido</Link>}>
+        <Vacio ilustracion={<MascotaTrae />} titulo="Todo tranquilo por aquí" accion={<Link to="/" className="btn-verde">Hacer mi primer pedido</Link>}>
           Aún no tienes pedidos. Los que hagas desde este celular aparecerán aquí.
         </Vacio>
       )}

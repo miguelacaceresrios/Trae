@@ -160,8 +160,8 @@ function MenuLateral({ abierto, onCerrar, pedidoActivo }) {
         </div>
 
         <div className="border-t border-linea px-4 py-4 text-center">
-          <p className="flex items-center justify-center gap-1.5 text-sm font-extrabold"><MapPin className="size-4 text-trae-verde" /> {db.config.ciudad}, Arauca</p>
-          <p className="text-xs text-suave">Hecho con 💛 en el llano</p>
+          <p className="flex items-center justify-center gap-1.5 text-sm font-extrabold"><MapPin className="size-4 text-trae-verde" /> {db.config.ciudad}</p>
+          <p className="text-xs text-suave">Hecho con 💛 para el comercio local</p>
         </div>
       </nav>
     </div>,

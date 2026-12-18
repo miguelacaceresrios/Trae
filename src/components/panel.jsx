@@ -106,10 +106,10 @@ export function Titulo({ children, extra }) {
 
 export function Stat({ titulo, valor, icono: Icono, tono = 'bg-trae-amarillo-claro' }) {
   return (
-    <div className="card flex items-center gap-3 p-4">
-      {Icono && <span className={`grid size-11 shrink-0 place-items-center rounded-2xl ${tono}`}><Icono className="size-5" /></span>}
+    <div className="card flex items-center gap-2.5 p-3 sm:gap-3 sm:p-4">
+      {Icono && <span className={`grid size-9 shrink-0 place-items-center rounded-2xl sm:size-11 ${tono}`}><Icono className="size-5" /></span>}
       <div className="min-w-0">
-        <p className="truncate text-xs font-bold text-suave">{titulo}</p>
+        <p className="text-xs font-bold leading-tight text-suave">{titulo}</p>
         <p className="truncate text-xl font-black">{valor}</p>
       </div>
     </div>
@@ -415,10 +415,10 @@ export function PedidoTarjeta({ pedido: p, comercio, domiciliario, ahora, mostra
       className={`card animate-entrar overflow-hidden ${p.estado === 'realizado' ? 'ring-2 ring-trae-amarillo' : ''} ${atrasado ? 'ring-2 ring-red-400' : ''}`}
     >
       <button onClick={() => setAbierto(!abierto)} className="block w-full p-4 text-left" aria-expanded={abierto}>
-        <div className="mb-1.5 flex items-center gap-2">
+        <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap">
           <span className="font-black">{p.codigo}</span>
           <EstadoBadge estado={p.estado} />
-          <span className={`ml-auto flex items-center gap-1 text-xs font-bold ${atrasado ? 'text-red-600' : 'text-suave'}`}>
+          <span className={`ml-auto flex shrink-0 items-center gap-1 text-xs font-bold ${atrasado ? 'text-red-600' : 'text-suave'}`}>
             <Clock className="size-3.5" /> {haceCuanto(desdeUltimoCambio(p), ahora)}
           </span>
         </div>

@@ -277,11 +277,11 @@ function Seccion({ titulo, children }) {
 
 function Dato({ icono: Icono, titulo, tono = 'text-trae-azul', children }) {
   return (
-    <div className="flex items-center gap-3 border-b border-linea p-3 sm:border-b-0">
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-trae-amarillo-claro"><Icono className="size-5" /></span>
+    <div className="flex items-center gap-2.5 border-b border-linea p-3 sm:gap-3 sm:border-b-0">
+      <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-trae-amarillo-claro sm:size-10"><Icono className="size-4 sm:size-5" /></span>
       <div className="min-w-0">
         <p className={`truncate font-display text-base font-extrabold leading-tight ${tono}`}>{titulo}</p>
-        <p className="truncate text-[11px] font-bold text-suave">{children}</p>
+        <p className="text-[11px] font-bold leading-tight text-suave">{children}</p>
       </div>
     </div>
   )

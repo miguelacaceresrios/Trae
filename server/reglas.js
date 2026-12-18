@@ -398,7 +398,7 @@ export function guardarConfig(usuario, cambios = {}) {
   const v = {}
   if (cambios.tarifaDomicilio !== undefined) v.tarifa_domicilio = entero({ max: 100000 })(cambios.tarifaDomicilio)
   if (cambios.whatsappTrae !== undefined) v.whatsapp_trae = texto(30)(cambios.whatsappTrae)
-  if (cambios.ciudad !== undefined) v.ciudad = texto(60)(cambios.ciudad) || 'Saravena'
+  if (cambios.ciudad !== undefined) v.ciudad = texto(60)(cambios.ciudad) || 'tu ciudad'
   if (!Object.keys(v).length) return
   db.prepare(`UPDATE config SET ${Object.keys(v).map((c) => `${c} = ?`).join(', ')} WHERE id = 1`).run(...Object.values(v))
 }

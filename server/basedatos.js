@@ -22,7 +22,7 @@ db.exec(`
     id INTEGER PRIMARY KEY CHECK (id = 1),
     tarifa_domicilio INTEGER NOT NULL DEFAULT 4000,
     whatsapp_trae TEXT NOT NULL DEFAULT '',
-    ciudad TEXT NOT NULL DEFAULT 'Saravena',
+    ciudad TEXT NOT NULL DEFAULT 'tu ciudad',
     consecutivo INTEGER NOT NULL DEFAULT 1000
   );
   INSERT OR IGNORE INTO config (id) VALUES (1);

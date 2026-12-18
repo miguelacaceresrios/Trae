@@ -6,7 +6,7 @@
 -- =============================================================
 
 insert into comercios (nombre, categoria, emoji, descripcion, telefono, direccion, abierto, activo, comision) values
-  ('Asadero El Llanero', 'Restaurantes', '🍗', 'Pollo asado, carne a la llanera y almuerzos.', '3000000001', 'Calle 28 # 14-20', true, true, 8),
+  ('Asadero El Fogón', 'Restaurantes', '🍗', 'Pollo asado, carne asada y almuerzos.', '3000000001', 'Calle 28 # 14-20', true, true, 8),
   ('Panadería La Espiga', 'Panaderías', '🥖', 'Pan fresco, pasteles y tortas por encargo.', '3000000002', 'Carrera 15 # 25-10', true, true, 8),
   ('Comidas Rápidas La Esquina', 'Comidas rápidas', '🍔', 'Hamburguesas, perros y salchipapas.', '3000000003', 'Calle 30 # 16-05', true, true, 8),
   ('Minimercado Don Pacho', 'Mercado', '🛒', 'Víveres, aseo y bebidas.', '3000000004', 'Carrera 18 # 27-40', true, true, 6),
@@ -15,10 +15,10 @@ insert into comercios (nombre, categoria, emoji, descripcion, telefono, direccio
 insert into productos (comercio_id, nombre, precio, descripcion)
 select c.id, v.nombre, v.precio, v.descripcion
 from (values
-  ('Asadero El Llanero', 'Pollo asado entero', 38000, 'Con papa salada, arepa y ensalada.'),
-  ('Asadero El Llanero', 'Medio pollo asado', 21000, 'Con papa salada y arepa.'),
-  ('Asadero El Llanero', 'Almuerzo ejecutivo', 15000, 'Sopa, seco, jugo.'),
-  ('Asadero El Llanero', 'Carne a la llanera (porción)', 28000, 'Con yuca y guacamole.'),
+  ('Asadero El Fogón', 'Pollo asado entero', 38000, 'Con papa salada, arepa y ensalada.'),
+  ('Asadero El Fogón', 'Medio pollo asado', 21000, 'Con papa salada y arepa.'),
+  ('Asadero El Fogón', 'Almuerzo ejecutivo', 15000, 'Sopa, seco, jugo.'),
+  ('Asadero El Fogón', 'Carne asada (porción)', 28000, 'Con yuca y guacamole.'),
   ('Panadería La Espiga', 'Pan francés x5', 5000, null),
   ('Panadería La Espiga', 'Pan de queso x5', 6000, null),
   ('Panadería La Espiga', 'Torta de chocolate (porción)', 6500, null),
@@ -47,7 +47,7 @@ insert into promociones (comercio_id, titulo, descripcion, etiqueta, color, orde
 select c.id, v.titulo, v.descripcion, v.etiqueta, v.color, v.orden
 from (values
   ('Comidas Rápidas La Esquina', 'Martes de hamburguesa', 'La sencilla a precio especial todo el día.', '-22%', 'rojo', 1),
-  ('Asadero El Llanero', 'Pollo familiar', 'Pollo entero con papa, arepa y ensalada.', '$38.000', 'amarillo', 2),
+  ('Asadero El Fogón', 'Pollo familiar', 'Pollo entero con papa, arepa y ensalada.', '$38.000', 'amarillo', 2),
   ('Panadería La Espiga', 'Pan de queso calientico', 'Recién salido del horno, de 4 a 6 p. m.', '-20%', 'morado', 3)
 ) as v(comercio, titulo, descripcion, etiqueta, color, orden)
 join comercios c on c.nombre = v.comercio;

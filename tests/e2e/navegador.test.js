@@ -12,7 +12,7 @@ const ESCRITORIO = { width: 1280, height: 860 }
 const CELULAR = { width: 390, height: 844 }
 
 let srv, api, admin, navegador
-let espiga, llanero, pan, jugo
+let espiga, fogon, pan, jugo
 
 before(async () => {
   srv = await levantarServidor()
@@ -20,7 +20,7 @@ before(async () => {
   admin = (await api('/auth/login', { cuerpo: ADMIN })).datos.token
   const { datos } = await api('/estado')
   espiga = datos.comercios.find((c) => c.nombre === 'Panadería La Espiga')
-  llanero = datos.comercios.find((c) => c.nombre === 'Asadero El Llanero')
+  fogon = datos.comercios.find((c) => c.nombre === 'Asadero El Fogón')
   pan = datos.productos.find((p) => p.nombre === 'Pan francés x5')
   jugo = datos.productos.find((p) => p.nombre === 'Jugo natural en agua')
   navegador = await chromium.launch({ channel: process.env.TRAE_NAVEGADOR || 'msedge' })
@@ -93,7 +93,7 @@ describe('Tienda', () => {
     const page = await abrir('/')
     await ver(page.getByRole('heading', { name: '¿Qué se te antoja hoy?' }))
     await ver(page.getByText('Panadería La Espiga'))
-    await ver(page.getByText('Asadero El Llanero'))
+    await ver(page.getByText('Asadero El Fogón'))
   })
 
   test('el buscador filtra negocios', async () => {
@@ -113,7 +113,7 @@ describe('Tienda', () => {
 
   test('una ruta inexistente muestra la página de "nos perdimos"', async () => {
     const page = await abrir('/no-existe')
-    await ver(page.getByText('¡Uy, nos perdimos en la sabana!'))
+    await ver(page.getByText('¡Uy, nos perdimos!'))
   })
 
   test('el carrito vacío invita a comprar', async () => {
@@ -185,7 +185,7 @@ describe('Pedido del cliente', () => {
   })
 
   test('bloquea el pedido si no llega al mínimo del negocio', async () => {
-    const page = await abrir(`/c/${llanero.id}`)
+    const page = await abrir(`/c/${fogon.id}`)
     await page.getByRole('button', { name: `Agregar ${jugo.nombre}` }).first().click()
     await page.goto(`${srv.base}/#/carrito`)
     await ver(page.getByText(/Te faltan .* para el pedido mínimo/))
