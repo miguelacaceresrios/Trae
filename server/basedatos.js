@@ -148,6 +148,8 @@ asegurarColumna('comercios', 'tiempo_max', 'INTEGER NOT NULL DEFAULT 40')
 asegurarColumna('comercios', 'pedido_minimo', 'INTEGER NOT NULL DEFAULT 0')
 asegurarColumna('comercios', 'nequi', "TEXT NOT NULL DEFAULT ''")
 asegurarColumna('comercios', 'daviplata', "TEXT NOT NULL DEFAULT ''")
+asegurarColumna('pedidos', 'lat', 'REAL')
+asegurarColumna('pedidos', 'lng', 'REAL')
 
 export const ahora = () => new Date().toISOString()
 export const nuevoId = () => crypto.randomUUID()

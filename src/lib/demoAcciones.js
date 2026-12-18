@@ -54,7 +54,7 @@ export function crearAccionesDemo(get, set) {
       return { id: k.id, codigo: k.codigo, descuento, descripcion: k.descripcion, asume: k.asume }
     },
 
-    crearPedido({ comercioId, items, cliente, direccion, referencia, pago, notas, cupon, acepta }) {
+    crearPedido({ comercioId, items, cliente, direccion, referencia, ubicacion = null, pago, notas, cupon, acepta }) {
       return mutar((d) => {
         // Mismas reglas que crear_pedido en la base de datos.
         if (!acepta) throw new Error('Debes aceptar la política de tratamiento de datos')
@@ -80,7 +80,7 @@ export function crearAccionesDemo(get, set) {
         const k = cupon ? acciones.validarCupon(cupon, comercioId, subtotal, cliente.telefono) : null
         const descuento = k?.descuento || 0
         const pedido = {
-          id: uid('o'), codigo: 'TR-' + ++consecutivo, comercioId, cliente, direccion, referencia, pago, notas,
+          id: uid('o'), codigo: 'TR-' + ++consecutivo, comercioId, cliente, direccion, referencia, ubicacion, pago, notas,
           descuento, cuponCodigo: k?.codigo || null, cuponAsume: k?.asume || null,
           items: lineas, subtotal, domicilio, total: subtotal + domicilio - descuento, comisionPct: c.comision,
           comision: Math.round((subtotal * c.comision) / 100), domiciliarioId: null, estado: 'realizado',

@@ -2,7 +2,7 @@ import {
   Bell, Bike, ChefHat, CircleAlert, CircleCheck, Clock, Croissant, MapPin, Minus, PackageCheck, PartyPopper, Phone, Pill, Plus,
   Sandwich, ShoppingBasket, Store, UtensilsCrossed, X,
 } from 'lucide-react'
-import { ESTADOS, FLUJO, hora, pesos } from '../lib/constants'
+import { ESTADOS, FLUJO, enlaceMapa, hora, pesos } from '../lib/constants'
 import { useAvisos } from '../lib/avisos'
 
 // ---------- Íconos por categoría y estado ----------
@@ -254,7 +254,11 @@ export function PedidoCard({ pedido, comercio, domiciliario, children, mostrarCo
       </p>
       <p className="flex items-start gap-2 text-sm">
         <MapPin className="mt-0.5 size-4 shrink-0 text-suave" />
-        <span>{pedido.direccion}{pedido.referencia ? <span className="text-suave"> · {pedido.referencia}</span> : ''}</span>
+        <span>{pedido.direccion}{pedido.referencia ? <span className="text-suave"> · {pedido.referencia}</span> : ''}
+          {enlaceMapa(pedido.ubicacion) && (
+              <a className="ml-1 inline-flex items-center gap-1 whitespace-nowrap font-bold text-trae-azul underline decoration-dotted" href={enlaceMapa(pedido.ubicacion)} target="_blank" rel="noreferrer">Abrir en el mapa</a>
+            )}
+        </span>
       </p>
       <ul className="my-3 space-y-1 rounded-2xl bg-fondo p-3 text-sm">
         {pedido.items.map((it) => (

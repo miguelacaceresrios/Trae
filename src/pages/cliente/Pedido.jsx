@@ -213,7 +213,9 @@ export default function Pedido() {
         </div>
         <p className="mt-3 flex items-start gap-2 rounded-2xl bg-fondo p-3 text-sm">
           <MapPin className="mt-0.5 size-4 shrink-0 text-suave" />
-          <span>{pedido.direccion}{pedido.referencia && <span className="text-suave"> · {pedido.referencia}</span>}</span>
+          <span>{pedido.direccion}{pedido.referencia && <span className="text-suave"> · {pedido.referencia}</span>}
+            {pedido.ubicacion && <span className="block text-xs font-semibold text-trae-verde-oscuro">Compartiste tu ubicación con el domiciliario</span>}
+          </span>
         </p>
       </section>
 

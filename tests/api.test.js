@@ -233,6 +233,8 @@ describe('Crear pedido', () => {
     ['cantidad cero', { items: { x: 0 } }, /Cantidad/],
     ['cantidad 100', { items: { x: 100 } }, /Cantidad/],
     ['producto inexistente', { items: { 'no-existe': 1 } }, /ya no está disponible/],
+    ['ubicación con texto', { ubicacion: { lat: 'aquí', lng: 2 } }, /ubicación/],
+    ['ubicación fuera del planeta', { ubicacion: { lat: 120, lng: -72 } }, /ubicación/],
   ]
   for (const [nombre, extra, error] of rechazos) {
     test(`rechaza: ${nombre}`, async () => {
@@ -288,6 +290,24 @@ describe('Crear pedido', () => {
     const ip = ipNueva()
     for (let i = 0; i < 12; i++) await pedir({ items: {} }, { ip })
     assert.equal((await pedir({}, { ip })).estado, 429)
+  })
+})
+
+describe('Pin en el mapa', () => {
+  test('guarda la ubicación del GPS redondeada', async () => {
+    const r = await pedir({ ubicacion: { lat: 4.6097102345, lng: -74.0817500987 } })
+    assert.equal(r.estado, 201)
+    assert.deepEqual((await pedidoAdmin(r.datos.id)).ubicacion, { lat: 4.60971, lng: -74.08175 })
+  })
+
+  test('sin pin el pedido sale igual', async () => {
+    const r = await pedir()
+    assert.equal((await pedidoAdmin(r.datos.id)).ubicacion, null)
+  })
+
+  test('el enlace de seguimiento no muestra las coordenadas', async () => {
+    const { datos } = await pedir({ ubicacion: { lat: 4.6, lng: -74.1 } })
+    assert.equal((await verPedido(datos.id)).ubicacion, true)
   })
 })
 

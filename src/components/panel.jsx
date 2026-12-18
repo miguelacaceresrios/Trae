@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Bell, BellOff, ChevronDown, Clock, FlaskConical, GripVertical, MapPin, Phone, StickyNote } from 'lucide-react'
-import { ESTADOS, FLUJO, emojiProducto, pesos } from '../lib/constants'
+import { ESTADOS, FLUJO, emojiProducto, enlaceMapa, pesos } from '../lib/constants'
 import { toast } from '../lib/avisos'
 import { activarAudio, sonar, useAudioListo, useSonido } from '../lib/alertas'
 import { DEMO, simularPedidoDemo } from '../lib/db'
@@ -452,7 +452,11 @@ export function PedidoTarjeta({ pedido: p, comercio, domiciliario, ahora, mostra
           </p>
           <p className="flex items-start gap-2">
             <MapPin className="mt-0.5 size-4 shrink-0 text-suave" />
-            <span>{p.direccion}{p.referencia && <span className="text-suave"> · {p.referencia}</span>}</span>
+            <span>{p.direccion}{p.referencia && <span className="text-suave"> · {p.referencia}</span>}
+            {enlaceMapa(p.ubicacion) && (
+              <a className="ml-1 inline-flex items-center gap-1 whitespace-nowrap font-bold text-trae-azul underline decoration-dotted" href={enlaceMapa(p.ubicacion)} target="_blank" rel="noreferrer">Abrir en el mapa</a>
+            )}
+          </span>
           </p>
           {p.notas && (
             <p className="flex items-start gap-2 rounded-xl bg-trae-amarillo-claro px-2 py-1.5 font-semibold">

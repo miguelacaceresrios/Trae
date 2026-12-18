@@ -39,8 +39,11 @@ afterEach(async () => {
   assert.deepEqual(errores, [], 'la página lanzó errores de JavaScript')
 })
 
-async function abrir(ruta = '/', { movil = false } = {}) {
-  contexto = await navegador.newContext({ viewport: movil ? CELULAR : ESCRITORIO, locale: 'es-CO', isMobile: movil, hasTouch: movil })
+async function abrir(ruta = '/', { movil = false, gps = null } = {}) {
+  contexto = await navegador.newContext({
+    viewport: movil ? CELULAR : ESCRITORIO, locale: 'es-CO', isMobile: movil, hasTouch: movil,
+    ...(gps && { geolocation: gps, permissions: ['geolocation'] }),
+  })
   // Sin internet: lo externo (Google Fonts) se bloquea para que la carga no dependa de la red.
   await contexto.route((url) => !url.href.startsWith(srv.base), (ruta) => ruta.abort())
   const page = await contexto.newPage()
@@ -147,6 +150,20 @@ describe('Pedido del cliente', () => {
     await ver(page.getByRole('heading', { name: 'Mis pedidos' }))
     await ver(page.getByText('En curso'))
     await ver(page.locator('main').getByText('Panadería La Espiga'))
+  })
+
+  test('comparte el pin del GPS y el admin lo abre en el mapa', async () => {
+    const page = await abrir(`/c/${espiga.id}`, { gps: { latitude: 4.60971, longitude: -74.08175, accuracy: 12 } })
+    await page.getByRole('button', { name: `Agregar ${pan.nombre}` }).first().click()
+    await page.goto(`${srv.base}/#/carrito`)
+    await llenarDatos(page)
+    await page.getByRole('button', { name: 'Usar mi ubicación actual' }).click()
+    await ver(page.getByText('Ubicación lista'))
+    await page.getByRole('button', { name: 'Hacer pedido' }).click()
+    await page.waitForURL(/#\/pedido\//)
+    await ver(page.getByText('Compartiste tu ubicación'))
+    const p = await pedidoAdmin(idDeUrl(page))
+    assert.deepEqual(p.ubicacion, { lat: 4.60971, lng: -74.08175 })
   })
 
   test('recuerda los datos del cliente para el siguiente pedido', async () => {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Banknote, Check, ChevronRight, Clock, MapPin, NotebookPen, ShoppingBag, Smartphone, TicketPercent, Trash2, User, X } from 'lucide-react'
+import { Banknote, Check, ChevronRight, Clock, LocateFixed, MapPin, NotebookPen, ShoppingBag, Smartphone, TicketPercent, Trash2, User, X } from 'lucide-react'
 import { crearPedido, useDB, validarCupon } from '../../lib/db'
 import { useCart } from '../../lib/cart'
 import { METODOS_PAGO, beneficioCupon, celularBonito, normalizarCelular, pagosDe, pesos, tiempoTexto, vigente } from '../../lib/constants'
@@ -31,6 +31,8 @@ export default function Carrito() {
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [cupon, setCupon] = useState(null)
+  const [pin, setPin] = useState(null) // { lat, lng, precision } del GPS
+  const [buscandoPin, setBuscandoPin] = useState(false)
 
   const comercio = db.comercios.find((c) => c.id === cart.comercioId)
   const lineas = Object.entries(cart.items)
@@ -56,6 +58,25 @@ export default function Carrito() {
   const cuentaPago = pago === 'nequi' ? comercio.nequi : pago === 'daviplata' ? comercio.daviplata : null
   const faltaMinimo = comercio.pedidoMinimo > subtotal ? comercio.pedidoMinimo - subtotal : 0
 
+  const marcarPin = () => {
+    if (!navigator.geolocation) return setError('Tu navegador no permite compartir la ubicación.')
+    setError('')
+    setBuscandoPin(true)
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        setPin({ lat: coords.latitude, lng: coords.longitude, precision: Math.round(coords.accuracy) })
+        setBuscandoPin(false)
+      },
+      (err) => {
+        setBuscandoPin(false)
+        setError(err.code === 1
+          ? 'No diste permiso para ver tu ubicación. Puedes activarlo en el navegador o escribir bien la dirección.'
+          : 'No pudimos encontrar tu ubicación. Intenta de nuevo al aire libre o escribe bien la dirección.')
+      },
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 },
+    )
+  }
+
   const enviar = async (e) => {
     e.preventDefault()
     setError('')
@@ -71,6 +92,7 @@ export default function Carrito() {
         cliente: { nombre: form.nombre.trim(), telefono: form.telefono.trim() },
         direccion: form.direccion.trim(),
         referencia: form.referencia.trim(),
+        ubicacion: pin ? { lat: pin.lat, lng: pin.lng } : null,
         pago: METODOS_PAGO.find((m) => m.id === pago)?.label,
         notas: form.notas.trim(),
         cupon: cupon?.codigo,
@@ -137,6 +159,25 @@ export default function Carrito() {
               <Campo id="ref" label="Punto de referencia" opcional className="sm:col-span-2">
                 <input id="ref" className="input" value={form.referencia} onChange={set('referencia')} placeholder="Casa de rejas verdes, frente al parque…" />
               </Campo>
+              <div className="sm:col-span-2">
+                {pin ? (
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-trae-verde-claro px-3 py-2.5 text-sm text-trae-verde-oscuro">
+                    <span className="flex items-center gap-2 font-semibold">
+                      <Check className="size-4 shrink-0" /> Ubicación lista
+                      {pin.precision > 0 && <span className="font-normal">(±{pin.precision} m)</span>}
+                    </span>
+                    <span className="flex gap-1">
+                      <button type="button" className="btn-suave btn-sm" onClick={marcarPin} disabled={buscandoPin}>Actualizar</button>
+                      <button type="button" className="btn-suave btn-sm" onClick={() => setPin(null)} aria-label="Quitar ubicación"><X className="size-4" /></button>
+                    </span>
+                  </div>
+                ) : (
+                  <button type="button" className="btn-suave w-full" onClick={marcarPin} disabled={buscandoPin}>
+                    <LocateFixed className="size-4" /> {buscandoPin ? 'Buscando tu ubicación…' : 'Usar mi ubicación actual'}
+                  </button>
+                )}
+                <p className="mt-1.5 text-xs text-suave">Opcional: así el domiciliario llega directo a tu puerta.</p>
+              </div>
             </div>
           </Seccion>
 

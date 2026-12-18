@@ -8,7 +8,7 @@ import AdminPromos from './AdminPromos'
 import {
   asignarDomiciliario, cambiarEstado, cerrarSesion, guardarComercio, guardarConfig, guardarDomiciliario, intentar, restablecerClave, useDB,
 } from '../../lib/db'
-import { ACTIVOS, ESTADOS, pesos, siguienteEstado, whatsapp } from '../../lib/constants'
+import { ACTIVOS, ESTADOS, enlaceMapa, pesos, siguienteEstado, whatsapp } from '../../lib/constants'
 import { confirmar, toast } from '../../lib/avisos'
 import { useAlertaPedidos, useSonido } from '../../lib/alertas'
 import { Avatar, Interruptor, Vacio } from '../../components/ui'
@@ -151,6 +151,7 @@ function TarjetaAdmin({ db, pedido: p, ahora }) {
     `Recoger en: ${comercio?.nombre} — ${comercio?.direccion}\n` +
     `Entregar a: ${p.cliente.nombre} (${p.cliente.telefono})\n` +
     `Dirección: ${p.direccion}${p.referencia ? ` (${p.referencia})` : ''}\n` +
+    (enlaceMapa(p.ubicacion) ? `Ubicación: ${enlaceMapa(p.ubicacion)}\n` : '') +
     `Cobrar: ${pesos(p.total)} — ${p.pago}`
 
   const extra = (

@@ -41,6 +41,9 @@ export const whatsapp = (telefono, texto) => {
   return `https://wa.me/${t}?text=${encodeURIComponent(texto)}`
 }
 
+// Enlace para abrir el pin del cliente en el mapa del celular.
+export const enlaceMapa = (u) => (u?.lat != null ? `https://www.google.com/maps/search/?api=1&query=${u.lat},${u.lng}` : null)
+
 // ---------- Productos y promociones ----------
 
 // Emoji según el nombre del producto (mientras no haya fotos). El orden importa.

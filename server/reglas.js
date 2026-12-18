@@ -129,6 +129,7 @@ function pedidoApp(f) {
     id: f.id, codigo: f.codigo, comercioId: f.comercio_id,
     cliente: { nombre: f.cliente_nombre, telefono: f.cliente_telefono },
     direccion: f.direccion, referencia: f.referencia, pago: f.pago, notas: f.notas,
+    ubicacion: f.lat != null && f.lng != null ? { lat: f.lat, lng: f.lng } : null,
     items: JSON.parse(f.items), subtotal: f.subtotal, domicilio: f.domicilio, descuento: f.descuento, total: f.total,
     comisionPct: f.comision_pct, comision: f.comision, cuponCodigo: f.cupon_codigo, cuponAsume: f.cupon_asume,
     domiciliarioId: f.domiciliario_id, estado: f.estado, historial: JSON.parse(f.historial), creado: f.creado,
@@ -200,6 +201,18 @@ export function validarCupon({ codigo, comercioId, subtotal, telefono }) {
 
 // ---------- Pedidos del cliente (sin cuenta) ----------
 
+// Pin del GPS del cliente: opcional; si llega mal formado se rechaza.
+function leerUbicacion(u) {
+  if (u == null) return null
+  const lat = Number(u.lat)
+  const lng = Number(u.lng)
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+    throw new ErrorTrae('La ubicación no es válida')
+  }
+  const redondear = (n) => Math.round(n * 1e6) / 1e6
+  return { lat: redondear(lat), lng: redondear(lng) }
+}
+
 export function crearPedido(d) {
   if (!d?.acepta) throw new ErrorTrae('Debes aceptar la política de tratamiento de datos')
   const tel = normalizarCelular(d.cliente?.telefono)
@@ -207,6 +220,7 @@ export function crearPedido(d) {
   const nombre = texto(120)(d.cliente?.nombre)
   const direccion = texto(200)(d.direccion)
   if (!nombre || !direccion) throw new ErrorTrae('Faltan datos de entrega')
+  const ubicacion = leerUbicacion(d.ubicacion)
 
   return transaccion(() => {
     // Freno contra pedidos falsos: máximo 2 en curso y 5 por hora por celular
@@ -243,10 +257,10 @@ export function crearPedido(d) {
     const id = nuevoId()
     const momento = ahora()
 
-    db.prepare(`INSERT INTO pedidos (id, codigo, comercio_id, cliente_nombre, cliente_telefono, direccion, referencia, pago, notas,
+    db.prepare(`INSERT INTO pedidos (id, codigo, comercio_id, cliente_nombre, cliente_telefono, direccion, referencia, lat, lng, pago, notas,
         items, subtotal, domicilio, descuento, total, comision_pct, comision, cupon_codigo, cupon_asume, estado, historial,
-        acepto_politica, creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'realizado', ?, ?, ?)`).run(
-      id, `TR-${consecutivo}`, c.id, nombre, tel, direccion, texto(200)(d.referencia), texto(40)(d.pago) || 'Efectivo', texto(500)(d.notas),
+        acepto_politica, creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'realizado', ?, ?, ?)`).run(
+      id, `TR-${consecutivo}`, c.id, nombre, tel, direccion, texto(200)(d.referencia), ubicacion?.lat ?? null, ubicacion?.lng ?? null, texto(40)(d.pago) || 'Efectivo', texto(500)(d.notas),
       JSON.stringify(items), subtotal, cfg.tarifa_domicilio, descuento, subtotal + cfg.tarifa_domicilio - descuento,
       c.comision, Math.round((subtotal * c.comision) / 100), k?.codigo ?? null, k?.asume ?? null,
       JSON.stringify([{ estado: 'realizado', at: momento }]), momento, momento,
@@ -269,6 +283,7 @@ export function verPedidos(ids) {
     const p = pedidoApp(f)
     delete p.comision
     delete p.comisionPct
+    p.ubicacion = Boolean(p.ubicacion)
     return {
       ...p,
       cliente: { nombre: p.cliente.nombre, telefono: ocultarCelular(p.cliente.telefono) },
