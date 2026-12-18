@@ -1,5 +1,5 @@
 // Conexión con el servidor propio de TRÁE (carpeta server/).
-// Mismas funciones que la vista previa y que Supabase: las pantallas no cambian.
+// Mismas funciones que la vista previa: las pantallas no cambian.
 const API = import.meta.env.VITE_API || '/api'
 const CLAVE_TOKEN = 'trae_token'
 

@@ -16,8 +16,7 @@ import ErrorBoundary from './components/ErrorBoundary'
 import { FantasmaArrastre } from './components/arrastre'
 import PanelComercio from './pages/comercio/PanelComercio'
 import Admin from './pages/admin/Admin'
-import { configurado } from './lib/supabase'
-import { DEMO, MODO, refrescar, useDB } from './lib/db'
+import { DEMO, refrescar, useDB } from './lib/db'
 
 export default function App() {
   const { pathname } = useLocation()
@@ -49,17 +48,6 @@ export default function App() {
 function Contenido() {
   const db = useDB()
 
-  if (MODO === 'supabase' && !configurado) {
-    return (
-      <div className="card mx-auto mt-6 max-w-md p-6">
-        <h1 className="mb-2 text-lg font-black">Falta conectar Supabase</h1>
-        <p className="text-sm text-suave">
-          Crea el archivo <code>.env.local</code> con <code>VITE_SUPABASE_URL</code> y <code>VITE_SUPABASE_KEY</code> y reinicia el
-          servidor. Ver README.
-        </p>
-      </div>
-    )
-  }
   if (!db.listo) return <CargandoTrae />
   if (db.error) {
     return (

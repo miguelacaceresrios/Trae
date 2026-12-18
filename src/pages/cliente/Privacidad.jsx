@@ -66,7 +66,7 @@ export default function Privacidad() {
         <section>
           <h2>5. Dónde se guardan</h2>
           <p>
-            En servidores de nuestro proveedor tecnológico (Supabase), con acceso restringido. En tu celular guardamos tus datos de entrega,
+            En el servidor de TRÁE, con acceso restringido y copias de seguridad diarias. En tu celular guardamos tus datos de entrega,
             tus cupones y tus pedidos recientes para que no tengas que escribirlos otra vez; puedes borrarlos limpiando los datos del navegador.
           </p>
         </section>

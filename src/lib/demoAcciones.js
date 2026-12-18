@@ -1,5 +1,5 @@
 import { normalizarCelular, pesos } from './constants'
-// Acciones de la VISTA PREVIA (?demo): imitan a Supabase en memoria para poder
+// Acciones de la VISTA PREVIA (?demo): imitan al servidor en memoria para poder
 // probar todo el flujo sin base de datos. Se pierden al recargar.
 
 const NOMBRES = ['Laura Díaz', 'Pedro Castillo', 'Camila Torres', 'Andrés Ruiz', 'Sofía Herrera', 'Julián Mora']
