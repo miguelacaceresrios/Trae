@@ -355,10 +355,10 @@ describe('Administración', () => {
     await ver(tarjeta)
     await ver(tarjeta.getByRole('button', { name: 'Asigna un domiciliario' }))
     await tarjeta.getByLabel('Asignar domiciliario').selectOption({ label: 'Rosa Moto' })
-    await ver(tarjeta.getByRole('button', { name: '→ Recogido' }))
+    await ver(tarjeta.getByRole('button', { name: 'Marcar recogido' }))
     assert.equal((await pedidoAdmin(id)).estado, 'asignado')
-    await tarjeta.getByRole('button', { name: '→ Recogido' }).click()
-    await ver(tarjeta.getByRole('button', { name: '→ En camino' }))
+    await tarjeta.getByRole('button', { name: 'Marcar recogido' }).click()
+    await ver(tarjeta.getByRole('button', { name: 'Salió a entregar' }))
     assert.equal((await pedidoAdmin(id)).estado, 'recogido')
 
     const cliente = await contexto.newPage()
