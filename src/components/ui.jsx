@@ -24,7 +24,30 @@ export const ICONO_ESTADO = {
 
 // Fondo suave y estable por comercio (hasta que tengan foto).
 const TONOS = ['bg-trae-amarillo-claro', 'bg-trae-verde-claro', 'bg-trae-azul-claro', 'bg-[#fdeee6]', 'bg-[#f1eafc]']
-export const tonoDe = (id) => TONOS[[...String(id)].reduce((s, ch) => s + ch.charCodeAt(0), 0) % TONOS.length]
+const indiceTono = (id) => [...String(id)].reduce((s, ch) => s + ch.charCodeAt(0), 0) % TONOS.length
+export const tonoDe = (id) => TONOS[indiceTono(id)]
+const ACENTOS = ['#E9BF00', '#1BA548', '#1B2A7A', '#F08A5D', '#8B6CD6']
+
+// Detalles de fondo para portadas de negocio: círculos, puntos y las líneas de velocidad del logo.
+export function DetalleFondo({ id, className = '' }) {
+  const c = ACENTOS[indiceTono(id)]
+  const pid = `puntos-${String(id).replace(/[^\w-]/g, '')}`
+  return (
+    <svg aria-hidden className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} preserveAspectRatio="xMaxYMid slice" viewBox="0 0 400 200">
+      <defs>
+        <pattern id={pid} width="14" height="14" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.6" fill={c} fillOpacity=".22" />
+        </pattern>
+      </defs>
+      <circle cx="360" cy="20" r="95" fill="#fff" fillOpacity=".45" />
+      <circle cx="300" cy="175" r="48" fill="none" stroke={c} strokeOpacity=".18" strokeWidth="10" />
+      <rect x="250" y="30" width="112" height="84" fill={`url(#${pid})`} />
+      <g stroke={c} strokeOpacity=".3" strokeWidth="9" strokeLinecap="round">
+        <path d="M196 70 h74" /><path d="M214 92 h96" /><path d="M196 114 h58" />
+      </g>
+    </svg>
+  )
+}
 
 export function Avatar({ comercio, tam = 'md' }) {
   const t = { sm: 'size-11 text-2xl rounded-2xl', md: 'size-16 text-4xl rounded-2xl', lg: 'size-20 text-5xl rounded-3xl' }[tam]

@@ -10,7 +10,7 @@ import { emojiProducto, enPromo, pagosDe, pesos, tiempoTexto, vigente, whatsapp 
 import { confirmar, toast } from '../../lib/avisos'
 import { useMisCupones, usarCupon } from '../../lib/cupones'
 import { useArrastrable } from '../../lib/arrastre'
-import { Avatar, Franja, IconoCategoria, Vacio, tonoDe } from '../../components/ui'
+import { Avatar, DetalleFondo, Franja, IconoCategoria, Vacio, tonoDe } from '../../components/ui'
 import { CuponTicket, EtiquetaDescuento, FotoProducto, Precio, PromoCarrusel } from '../../components/promo'
 import { BordeOnda } from '../../components/ilustraciones'
 import ProductoDetalle from '../../components/ProductoDetalle'
@@ -45,7 +45,6 @@ export default function Comercio() {
   const cantDe = (pid) => (esEste ? cart.items[pid] || 0 : 0)
   const total = esEste ? Object.entries(cart.items).reduce((s, [pid, n]) => s + (todos.find((p) => p.id === pid)?.precio || 0) * n, 0) : 0
   const seleccionado = todos.find((p) => p.id === params.get('p'))
-  const muestras = [...new Set(todos.map((p) => emojiProducto(p.nombre, comercio.emoji)))].slice(0, 4)
   const faltaMinimo = comercio.pedidoMinimo > 0 && esEste && total < comercio.pedidoMinimo ? comercio.pedidoMinimo - total : 0
 
   // Agrega `n` unidades (o fija la cantidad exacta si `fijar`).
@@ -111,11 +110,7 @@ export default function Comercio() {
     <>
       {/* Portada */}
       <Franja className={`overflow-hidden pb-14 pt-3 ${tonoDe(comercio.id)}`}>
-        <div className="pointer-events-none absolute -right-2 top-2 flex rotate-6 gap-1 opacity-90 sm:right-6">
-          {muestras.map((e, i) => (
-            <span key={e} className="animate-flotar drop-shadow-sm" style={{ fontSize: i === 0 ? '4rem' : '2.6rem', animationDelay: `${i * 0.4}s` }}>{e}</span>
-          ))}
-        </div>
+        <DetalleFondo id={comercio.id} className="!left-auto !-right-24 !w-[30rem] opacity-90 sm:!-right-72 sm:!w-[52rem]" />
         <div className="relative flex gap-2">
           <button onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/'))} className="btn-icono bg-white shadow-suave" aria-label="Volver">
             <ArrowLeft className="size-5" />

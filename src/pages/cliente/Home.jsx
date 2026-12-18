@@ -4,7 +4,7 @@ import SelectorDireccion from '../../components/SelectorDireccion'
 import { Bike, ChevronRight, Clock, Flame, Package, Search, Store, X, Apple, Wine, Croissant, LayoutGrid, Pill, Sandwich, ShoppingBasket, UtensilsCrossed } from 'lucide-react'
 import { useDB } from '../../lib/db'
 import { emojiProducto, enPromo, pesos, tiempoTexto, vigente, whatsapp } from '../../lib/constants'
-import { Avatar, Franja, IconoCategoria, Interruptor, Vacio, tonoDe } from '../../components/ui'
+import { Avatar, DetalleFondo, Franja, IconoCategoria, Interruptor, Vacio, tonoDe } from '../../components/ui'
 import { EtiquetaDescuento, FotoProducto, Precio, ProductoMini, PromoCarrusel, VerTodo } from '../../components/promo'
 import { LupaVacia } from '../../components/ilustraciones'
 import Carrusel from '../../components/Carrusel'
@@ -54,7 +54,7 @@ export default function Home() {
 
         <div className="relative grid items-center gap-6 md:grid-cols-[1fr_auto]">
           <div>
-            <img src={`${import.meta.env.BASE_URL}logo-marca.svg`} alt="TRÁE" className="-ml-2 mb-5 h-20 w-auto drop-shadow-[0_3px_0_rgb(19_133_58/0.25)] sm:mb-7 sm:h-28 lg:h-36" />
+            <img src={`${import.meta.env.BASE_URL}logo-marca.svg`} alt="TRÁE" className="-ml-2 mb-5 h-20 w-auto sm:mb-7 sm:h-28 lg:h-36" />
             <div className="mb-5 max-w-sm md:hidden"><SelectorDireccion ciudad={db.config.ciudad} variante="portada" /></div>
             <h1 className="mt-1 max-w-2xl text-[2rem] leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">¿Qué necesitas hoy?</h1>
             <p className="mt-2 text-sm font-semibold text-trae-azul/70 sm:text-lg">Los negocios de {db.config.ciudad}, hasta tu puerta.</p>
@@ -260,7 +260,6 @@ function Categoria({ icono: Icono, label, activo, onClick }) {
 
 // Tarjeta de negocio: portada de color con sus productos, avatar superpuesto y datos clave.
 function TarjetaNegocio({ comercio: c, productos, promo, tarifa, retraso }) {
-  const muestras = [...new Set(productos.map((p) => emojiProducto(p.nombre, c.emoji)))].slice(0, 3)
   return (
     <Link
       to={`/c/${c.id}`}
@@ -268,19 +267,7 @@ function TarjetaNegocio({ comercio: c, productos, promo, tarifa, retraso }) {
       className={`card group block animate-entrar overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-elevada ${c.abierto ? '' : 'grayscale-[60%]'}`}
     >
       <div className={`relative h-28 overflow-hidden ${tonoDe(c.id)}`}>
-        <span className="pointer-events-none absolute -left-6 -top-8 size-28 rounded-full bg-white/35" />
-        <span className="pointer-events-none absolute -bottom-10 right-20 size-24 rounded-full bg-white/25" />
-        <div className="absolute bottom-2 right-3 flex items-end gap-1">
-          {muestras.map((e, i) => (
-            <span
-              key={e}
-              className="drop-shadow-sm transition duration-300 group-hover:-translate-y-1.5"
-              style={{ fontSize: i === 0 ? '3.2rem' : '2.3rem', transform: `rotate(${[-8, 10, -4][i]}deg)`, transitionDelay: `${i * 50}ms` }}
-            >
-              {e}
-            </span>
-          ))}
-        </div>
+        <DetalleFondo id={c.id} className="transition duration-500 group-hover:scale-105" />
         <div className="absolute left-3 top-3 flex gap-1.5">
           {promo && <span className="chip -rotate-3 bg-red-600 px-2.5 py-1 text-[11px] text-white shadow-suave"><Flame className="size-3" /> Promo</span>}
           {!c.abierto && <span className="chip rotate-2 bg-trae-azul px-2.5 py-1 text-[11px] text-white">Cerrado</span>}
