@@ -40,7 +40,7 @@ export const celularNuevo = () => `3${String(100000000 + ++contadorTel).slice(-9
 export async function levantarServidor() {
   const datos = mkdtempSync(join(tmpdir(), 'trae-pruebas-'))
   const puerto = await puertoLibre()
-  const env = { ...process.env, TRAE_DATOS: datos, PORT: String(puerto) }
+  const env = { ...process.env, TRAE_DATOS: datos, PORT: String(puerto), TRAE_RESPALDO_COPIA: join(datos, 'copia-externa') }
 
   herramienta(env, 'admin', ADMIN.email, ADMIN.password, 'Admin pruebas')
   herramienta(env, 'sembrar')

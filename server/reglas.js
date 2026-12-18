@@ -1,7 +1,8 @@
 // Reglas del negocio de TRÁE. Todo lo que tiene que ver con plata, permisos y
 // estados se decide aquí, en el servidor; el celular del cliente no puede alterarlo.
 import { ahora, db, nuevoId, transaccion } from './basedatos.js'
-import { ErrorTrae } from './auth.js'
+import { randomInt } from 'node:crypto'
+import { ErrorTrae, cifrar } from './auth.js'
 
 // ---------- Utilidades ----------
 
@@ -409,4 +410,22 @@ export function crearComercioPendiente(duenoId, c = {}) {
     nuevoId(), duenoId, texto(120)(c.nombre) || 'Mi negocio', texto(60)(c.categoria) || 'Otros',
     texto(30)(c.telefono), texto(200)(c.direccion), ahora(),
   )
+}
+
+// Clave temporal para el dueño de un negocio que olvidó la suya (solo el admin).
+// Cierra sus sesiones abiertas; el admin le envía la clave nueva por WhatsApp.
+export function restablecerClave(usuario, comercioId) {
+  if (usuario?.rol !== 'admin') throw new ErrorTrae('No tienes permiso', 403)
+  const c = db.prepare('SELECT dueno_id FROM comercios WHERE id = ?').get(String(comercioId || ''))
+  if (!c) throw new ErrorTrae('Negocio no encontrado', 404)
+  const u = c.dueno_id && db.prepare('SELECT id, email, rol FROM usuarios WHERE id = ?').get(c.dueno_id)
+  if (!u) throw new ErrorTrae('Este negocio no tiene una cuenta propia')
+  if (u.rol === 'admin') throw new ErrorTrae('La clave de un administrador se cambia desde el servidor')
+  const letras = 'abcdefghjkmnpqrstuvwxyz23456789'
+  const clave = Array.from({ length: 8 }, () => letras[randomInt(letras.length)]).join('')
+  transaccion(() => {
+    db.prepare('UPDATE usuarios SET hash = ? WHERE id = ?').run(cifrar(clave), u.id)
+    db.prepare('DELETE FROM sesiones WHERE usuario_id = ?').run(u.id)
+  })
+  return { email: u.email, clave }
 }

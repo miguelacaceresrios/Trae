@@ -1,14 +1,18 @@
 // Base de datos de TRÁE: un archivo SQLite (server/datos/trae.db).
 // Usa el SQLite que ya trae Node 22 (node:sqlite), sin dependencias externas.
 import { DatabaseSync } from 'node:sqlite'
-import { mkdirSync, readdirSync, rmSync, statSync } from 'node:fs'
+import { appendFileSync, copyFileSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const AQUI = dirname(fileURLToPath(import.meta.url))
 export const CARPETA_DATOS = process.env.TRAE_DATOS || join(AQUI, 'datos')
 export const CARPETA_RESPALDOS = join(CARPETA_DATOS, 'respaldos')
+export const CARPETA_REGISTROS = join(CARPETA_DATOS, 'registros')
+// Copia extra de cada respaldo fuera del disco del servidor (ej: carpeta de Google Drive o una USB).
+export const CARPETA_COPIA = process.env.TRAE_RESPALDO_COPIA || ''
 mkdirSync(CARPETA_RESPALDOS, { recursive: true })
+mkdirSync(CARPETA_REGISTROS, { recursive: true })
 
 export const db = new DatabaseSync(process.env.TRAE_DB || join(CARPETA_DATOS, 'trae.db'))
 db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;')
@@ -161,16 +165,43 @@ export function transaccion(fn) {
   }
 }
 
-// Respaldo: copia consistente del archivo. Guarda los últimos 14 días.
+// Deja solo los `n` archivos más recientes que empiezan por `prefijo` en `carpeta`.
+function podar(carpeta, prefijo, extension, n) {
+  readdirSync(carpeta)
+    .filter((f) => f.startsWith(prefijo) && f.endsWith(extension))
+    .map((f) => ({ f, t: statSync(join(carpeta, f)).mtimeMs }))
+    .sort((a, b) => b.t - a.t)
+    .slice(n)
+    .forEach(({ f }) => rmSync(join(carpeta, f), { force: true }))
+}
+
+// Respaldo: copia consistente del archivo. Guarda los últimos 14 días,
+// y si hay carpeta de copia configurada, también los deja allá.
 export function respaldar() {
   const dia = new Date().toISOString().slice(0, 10)
   const destino = join(CARPETA_RESPALDOS, `trae-${dia}.db`)
   rmSync(destino, { force: true })
   db.exec(`VACUUM INTO '${destino.replace(/'/g, "''")}'`)
-  const archivos = readdirSync(CARPETA_RESPALDOS)
-    .filter((f) => f.startsWith('trae-') && f.endsWith('.db'))
-    .map((f) => ({ f, t: statSync(join(CARPETA_RESPALDOS, f)).mtimeMs }))
-    .sort((a, b) => b.t - a.t)
-  archivos.slice(14).forEach(({ f }) => rmSync(join(CARPETA_RESPALDOS, f), { force: true }))
+  podar(CARPETA_RESPALDOS, 'trae-', '.db', 14)
+  if (CARPETA_COPIA) {
+    try {
+      mkdirSync(CARPETA_COPIA, { recursive: true })
+      copyFileSync(destino, join(CARPETA_COPIA, `trae-${dia}.db`))
+      podar(CARPETA_COPIA, 'trae-', '.db', 14)
+    } catch (e) {
+      registrarError('copia de respaldo', e)
+    }
+  }
   return destino
+}
+
+// Registro de errores: un archivo por día en datos/registros, guardando 30 días.
+export function registrarError(donde, e) {
+  const momento = new Date().toISOString()
+  console.error(momento, donde, e)
+  try {
+    const linea = `${momento} [${donde}] ${e?.stack || e}\n`
+    appendFileSync(join(CARPETA_REGISTROS, `errores-${momento.slice(0, 10)}.log`), linea)
+    podar(CARPETA_REGISTROS, 'errores-', '.log', 30)
+  } catch {}
 }

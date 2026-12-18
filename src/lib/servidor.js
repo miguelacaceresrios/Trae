@@ -92,5 +92,6 @@ export function crearAccionesServidor(set, refrescar) {
     guardarCupon: guardar('cupones'),
     eliminarCupon: eliminar('cupones'),
     guardarConfig: (c) => yRecargar(llamar('/config', c)),
+    restablecerClave: (comercioId) => llamar('/usuarios/restablecer', { comercioId }),
   }
 }

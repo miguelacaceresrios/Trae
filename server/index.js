@@ -5,7 +5,7 @@ import { createServer } from 'node:http'
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { extname, join, normalize, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { respaldar, CARPETA_RESPALDOS } from './basedatos.js'
+import { respaldar, registrarError, CARPETA_RESPALDOS } from './basedatos.js'
 import { ErrorTrae, abrirSesion, cerrarSesion, crearUsuario, iniciarSesion, limitar, usuarioDe } from './auth.js'
 import * as reglas from './reglas.js'
 
@@ -124,6 +124,9 @@ async function api(req, res, ruta) {
     avisarCambio()
     return responder(res, 200, { ok: true })
   }
+  if (M === 'POST' && ruta === '/usuarios/restablecer') {
+    return responder(res, 200, reglas.restablecerClave(usuario, cuerpo.comercioId))
+  }
   if (M === 'POST' && ruta === '/config') {
     reglas.guardarConfig(usuario, cuerpo)
     avisarCambio()
@@ -170,7 +173,7 @@ const servidor = createServer(async (req, res) => {
     servirArchivo(req, res, ruta)
   } catch (e) {
     if (e instanceof ErrorTrae) return responder(res, e.estado, { error: e.message })
-    console.error(new Date().toISOString(), req.method, ruta, e)
+    registrarError(`${req.method} ${ruta}`, e)
     responder(res, 500, { error: 'Algo salió mal en el servidor. Intenta de nuevo.' })
   }
 })
@@ -180,7 +183,7 @@ function respaldoDiario() {
   try {
     console.log('Respaldo guardado en', respaldar())
   } catch (e) {
-    console.error('No se pudo respaldar:', e.message)
+    registrarError('respaldo', e)
   }
 }
 respaldoDiario()
@@ -188,4 +191,10 @@ setInterval(respaldoDiario, 24 * 3600e3)
 
 servidor.listen(PUERTO, '0.0.0.0', () => {
   console.log(`TRÁE listo en http://localhost:${PUERTO}  (respaldos en ${CARPETA_RESPALDOS})`)
+})
+
+// Errores que no se atraparon: quedan en el registro antes de que el proceso se reinicie.
+process.on('uncaughtException', (e) => {
+  registrarError('proceso', e)
+  process.exit(1)
 })

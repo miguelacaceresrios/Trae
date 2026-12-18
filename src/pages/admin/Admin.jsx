@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Bell, Bike, ChefHat, CircleCheck, X, DollarSign, History, LayoutDashboard, LogOut, MessageCircle, Package, PackageCheck, Plus, Receipt, Search,
+  Bell, Bike, ChefHat, CircleCheck, X, DollarSign, History, KeyRound, LayoutDashboard, LogOut, MessageCircle, Package, PackageCheck, Plus, Receipt, Search,
   Megaphone, Settings, ShieldCheck, Store, TrendingUp, Truck,
 } from 'lucide-react'
 import AdminPromos from './AdminPromos'
 import {
-  asignarDomiciliario, cambiarEstado, cerrarSesion, guardarComercio, guardarConfig, guardarDomiciliario, intentar, useDB,
+  asignarDomiciliario, cambiarEstado, cerrarSesion, guardarComercio, guardarConfig, guardarDomiciliario, intentar, restablecerClave, useDB,
 } from '../../lib/db'
 import { ACTIVOS, ESTADOS, pesos, siguienteEstado, whatsapp } from '../../lib/constants'
-import { confirmar } from '../../lib/avisos'
+import { confirmar, toast } from '../../lib/avisos'
 import { useAlertaPedidos, useSonido } from '../../lib/alertas'
 import { Avatar, Interruptor, Vacio } from '../../components/ui'
 import {
@@ -369,6 +369,11 @@ function Comercios({ db }) {
                 %
               </label>
               <Link to={`/comercio?id=${c.id}`} className="btn-borde px-3 py-2 text-sm"><Package className="size-4" /> Gestionar</Link>
+              {c.duenoId && (
+                <button className="btn-borde px-3 py-2 text-sm" onClick={() => nuevaClave(c)}>
+                  <KeyRound className="size-4" /> Clave
+                </button>
+              )}
               {c.activo ? (
                 <button className="btn-rojo px-3 py-2 text-sm" onClick={async () => (await confirmar(`¿Bloquear ${c.nombre}?`, { detalle: 'Dejará de aparecer en la tienda.', aceptar: 'Bloquear', peligro: true })) && intentar(() => guardarComercio({ id: c.id, activo: false }), 'Comercio bloqueado')}>
                   Bloquear
@@ -467,4 +472,27 @@ function Ajustes({ db }) {
       </form>
     </>
   )
+}
+
+// El dueño olvidó su clave: se genera una temporal y se le envía por WhatsApp.
+async function nuevaClave(c) {
+  const ok = await confirmar(`¿Nueva clave para ${c.nombre}?`, {
+    detalle: 'Se crea una clave temporal y la anterior deja de servir. Se cierra su sesión en todos los celulares.',
+    aceptar: 'Crear clave',
+  })
+  if (!ok) return
+  try {
+    const { email, clave } = await restablecerClave(c.id)
+    const enviar = await confirmar(`Clave nueva: ${clave}`, {
+      detalle: `Correo: ${email}. Envíasela al negocio; puede entrar en /comercio con esa clave.`,
+      aceptar: 'Enviar por WhatsApp',
+      cancelar: 'Cerrar',
+    })
+    if (enviar) {
+      const texto = `Hola, te escribimos de TRÁE. Tu nueva clave para entrar al panel de ${c.nombre} es: ${clave} (correo: ${email}).`
+      window.open(whatsapp(c.telefono, texto), '_blank', 'noopener')
+    }
+  } catch (e) {
+    toast(e.message, 'error')
+  }
 }

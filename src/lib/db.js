@@ -350,6 +350,12 @@ export async function guardarConfig(cambios) {
   refrescar()
 }
 
+// Clave temporal para el dueño de un negocio (solo con el servidor propio).
+export async function restablecerClave(comercioId) {
+  if (MODO !== 'servidor') throw new Error('Disponible solo con el servidor de TRÁE.')
+  return remoto.restablecerClave(comercioId)
+}
+
 // ---------- Promociones y cupones (admin) ----------
 
 export async function guardarPromocion(datos) {

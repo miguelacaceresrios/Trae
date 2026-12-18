@@ -360,4 +360,20 @@ describe('Administración', () => {
     await tienda.goto(`${srv.base}/#/`)
     await ver(tienda.getByText('Tienda Por Aprobar'))
   })
+
+  test('el admin crea una clave nueva para un negocio', async () => {
+    const neg = await negocioNuevo('Negocio Sin Clave')
+    const page = await abrir('/admin')
+    await entrar(page, ADMIN.email, ADMIN.password)
+    await page.getByRole('button', { name: /Comercios/ }).filter({ visible: true }).first().click()
+    const fila = page.locator('div.card', { hasText: 'Negocio Sin Clave' })
+    await fila.getByRole('button', { name: 'Clave' }).click()
+    await page.getByRole('button', { name: 'Crear clave' }).click()
+    const titulo = page.getByText(/^Clave nueva: [a-z2-9]{8}$/)
+    await ver(titulo)
+    const clave = (await titulo.first().textContent()).split(': ')[1]
+    await page.getByRole('button', { name: 'Cerrar' }).click()
+    assert.equal((await api('/auth/login', { cuerpo: { email: neg.email, password: clave } })).estado, 200)
+    assert.equal((await api('/auth/login', { cuerpo: { email: neg.email, password: neg.password } })).estado, 401)
+  })
 })

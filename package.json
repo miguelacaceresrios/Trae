@@ -7,12 +7,14 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
-    "servidor": "node --no-warnings server/index.js",
+    "servidor": "node --no-warnings --env-file-if-exists=server/datos/trae.env server/index.js",
     "admin": "node --no-warnings server/herramientas.js admin",
     "sembrar": "node --no-warnings server/herramientas.js sembrar",
     "respaldo": "node --no-warnings server/herramientas.js respaldo",
     "test": "node --no-warnings --test \"tests/*.test.js\"",
-    "test:e2e": "vite build && node --no-warnings --test --test-concurrency=1 \"tests/e2e/*.test.js\""
+    "test:e2e": "vite build && node --no-warnings --test --test-concurrency=1 \"tests/e2e/*.test.js\"",
+    "arranque:instalar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/instalar-arranque.ps1",
+    "arranque:quitar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/instalar-arranque.ps1 -Quitar"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.50.0",

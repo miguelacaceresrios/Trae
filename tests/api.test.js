@@ -94,6 +94,12 @@ describe('Servidor', () => {
     assert.ok(readdirSync(carpeta).some((f) => /^trae-\d{4}-\d{2}-\d{2}\.db$/.test(f)))
   })
 
+  test('copia el respaldo a la carpeta externa configurada', () => {
+    const copia = join(srv.datos, 'copia-externa')
+    assert.ok(existsSync(copia))
+    assert.ok(readdirSync(copia).some((f) => /^trae-\d{4}-\d{2}-\d{2}\.db$/.test(f)))
+  })
+
   test('avisa cambios en tiempo real (SSE)', async () => {
     const corte = new AbortController()
     const r = await fetch(`${srv.base}/api/eventos`, { signal: corte.signal })
@@ -583,5 +589,41 @@ describe('Paneles: guardar y eliminar', () => {
     const { datos } = await pedir()
     assert.equal((await pedidoAdmin(datos.id)).domicilio, 5500)
     assert.equal((await api('/estado')).datos.config.tarifaDomicilio, 5500)
+  })
+})
+
+describe('Restablecer clave', () => {
+  test('el admin crea una clave temporal: la vieja y las sesiones dejan de servir', async () => {
+    const email = `olvido${Date.now()}@prueba.test`
+    const reg = await api('/auth/registro-comercio', { cuerpo: { email, password: 'vieja123', comercio: { nombre: 'Negocio Olvidadizo' } } })
+    const tokenViejo = reg.datos.token
+    const c = (await api('/estado', { token: admin })).datos.comercios.find((x) => x.nombre === 'Negocio Olvidadizo')
+
+    const r = await api('/usuarios/restablecer', { cuerpo: { comercioId: c.id }, token: admin })
+    assert.equal(r.estado, 200)
+    assert.equal(r.datos.email, email)
+    assert.match(r.datos.clave, /^[a-z2-9]{8}$/)
+
+    assert.equal((await api('/auth/login', { cuerpo: { email, password: 'vieja123' } })).estado, 401)
+    assert.equal((await api('/auth/login', { cuerpo: { email, password: r.datos.clave } })).estado, 200)
+    assert.equal((await api('/estado', { token: tokenViejo })).datos.sesion, null)
+  })
+
+  test('solo el admin puede restablecer', async () => {
+    const reg = await api('/auth/registro-comercio', { cuerpo: { email: `intruso${Date.now()}@prueba.test`, password: 'clave123', comercio: { nombre: 'Negocio Intruso' } } })
+    const c = (await api('/estado', { token: admin })).datos.comercios.find((x) => x.nombre === 'Negocio Intruso')
+    assert.equal((await api('/usuarios/restablecer', { cuerpo: { comercioId: c.id }, token: reg.datos.token })).estado, 403)
+    assert.equal((await api('/usuarios/restablecer', { cuerpo: { comercioId: c.id } })).estado, 403)
+  })
+
+  test('negocio sin cuenta propia o inexistente', async () => {
+    assert.match((await api('/usuarios/restablecer', { cuerpo: { comercioId: espiga.id }, token: admin })).datos.error, /no tiene una cuenta/)
+    assert.equal((await api('/usuarios/restablecer', { cuerpo: { comercioId: 'nada' }, token: admin })).estado, 404)
+  })
+})
+
+describe('Registro de errores', () => {
+  test('existe la carpeta de registros', () => {
+    assert.ok(existsSync(join(srv.datos, 'registros')))
   })
 })
