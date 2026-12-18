@@ -41,7 +41,7 @@ export default function ProductoDetalle({ producto: p, comercio, tarifa, enCarri
 
           <div className="space-y-4 p-5">
             <div>
-              <p className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-suave">
+              <p className="flex items-center gap-1.5 text-xs font-extrabold text-suave">
                 {comercio.emoji} {comercio.nombre}
               </p>
               <h2 className="mt-1 text-2xl leading-tight">{p.nombre}</h2>

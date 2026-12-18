@@ -83,7 +83,7 @@ export function PromoBanner({ promo, comercio, className = '' }) {
       <span className="pointer-events-none absolute bottom-3 right-4 rotate-12 text-6xl opacity-90 drop-shadow">{comercio?.emoji || '🛵'}</span>
 
       <div className="relative flex max-w-[72%] flex-col">
-        <p className="mb-1 flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider opacity-80">
+        <p className="mb-1 flex items-center gap-1 text-[11px] font-extrabold opacity-80">
           {comercio ? <><Store className="size-3" /> {comercio.nombre}</> : 'Promo TRÁE'}
         </p>
         {promo.etiqueta && <p className="text-3xl font-black leading-none tracking-tight">{promo.etiqueta}</p>}
@@ -119,7 +119,7 @@ export function CuponTicket({ cupon, comercio, accion, compacto, apagado }) {
         <span className="text-2xl font-black leading-none">
           {cupon.tipo === 'porcentaje' ? `${cupon.valor}%` : cupon.tipo === 'valor' ? `$${Math.round(cupon.valor / 1000)}k` : '🛵'}
         </span>
-        <span className="mt-1 text-[10px] font-extrabold uppercase tracking-wide">{cupon.tipo === 'domicilio' ? 'Envío gratis' : 'Dcto.'}</span>
+        <span className="mt-1 text-[10px] font-extrabold">{cupon.tipo === 'domicilio' ? 'Envío gratis' : 'Dcto.'}</span>
       </div>
       {/* Muescas del ticket */}
       <span className={`absolute -top-2.5 size-5 rounded-full bg-fondo ${compacto ? 'left-[4.4rem]' : 'left-[5.4rem]'}`} />

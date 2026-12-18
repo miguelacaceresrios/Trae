@@ -97,7 +97,7 @@ function CodigoPrivado() {
           setListo(true)
         }}
       >
-        <input className="input font-mono uppercase tracking-wider sm:w-48" placeholder="CÓDIGO" value={codigo} onChange={(e) => { setCodigo(e.target.value.toUpperCase()); setListo(false) }} aria-label="Código de cupón" />
+        <input className="input font-mono uppercase tracking-wider placeholder:font-sans placeholder:normal-case placeholder:tracking-normal sm:w-48" placeholder="Código" value={codigo} onChange={(e) => { setCodigo(e.target.value.toUpperCase()); setListo(false) }} aria-label="Código de cupón" />
         <button className="btn-amarillo shrink-0">{listo ? <Check className="size-5" /> : 'Guardar'}</button>
       </form>
     </section>

@@ -142,7 +142,7 @@ function MenuLateral({ abierto, onCerrar, pedidoActivo }) {
         </div>
 
         <div className="flex-1 overflow-y-auto p-3">
-          <p className="px-3 pb-1 pt-2 text-xs font-extrabold uppercase tracking-wider text-suave">Pedir</p>
+          <p className="px-3 pb-1 pt-2 text-xs font-extrabold text-suave">Pedir</p>
           <NavLink to="/" end className={item}><House className="size-5" /> Inicio</NavLink>
           <NavLink to="/promos" className={item}><Flame className="size-5" /> Promociones</NavLink>
           <NavLink to="/carrito" className={item}>
@@ -155,7 +155,7 @@ function MenuLateral({ abierto, onCerrar, pedidoActivo }) {
           </NavLink>
           <NavLink to="/perfil" className={item}><UserRound className="size-5" /> Perfil y cupones</NavLink>
 
-          <p className="px-3 pb-1 pt-5 text-xs font-extrabold uppercase tracking-wider text-suave">Trabaja con TRÁE</p>
+          <p className="px-3 pb-1 pt-5 text-xs font-extrabold text-suave">Trabaja con TRÁE</p>
           <NavLink to="/comercio" className={item}><Store className="size-5" /> {esStaff ? 'Panel del negocio' : 'Tengo un negocio'}</NavLink>
           {db.perfil?.rol === 'admin' && <NavLink to="/admin" className={item}><LayoutDashboard className="size-5" /> Administración</NavLink>}
           <a href={whatsapp(db.config.whatsappTrae, 'Hola, quiero trabajar como domiciliario con TRÁE')} target="_blank" rel="noreferrer" className={item({ isActive: false })}>

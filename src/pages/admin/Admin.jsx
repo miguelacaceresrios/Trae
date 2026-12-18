@@ -289,7 +289,7 @@ function Tabla({ titulo, cols, filas }) {
       <h3 className="mb-3 font-black">{titulo}</h3>
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-left text-xs uppercase tracking-wide text-suave">
+          <tr className="text-left text-xs text-suave">
             {cols.map((c, i) => <th key={c} className={`pb-2 font-extrabold ${i ? 'text-right' : ''}`}>{c}</th>)}
           </tr>
         </thead>

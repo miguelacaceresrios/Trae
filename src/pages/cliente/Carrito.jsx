@@ -388,7 +388,7 @@ function SeccionCupon({ db, comercio, subtotal, telefono, cupon, onCambio }) {
         <>
           <div className="flex gap-2">
             <input
-              className="input font-mono uppercase tracking-wider"
+              className="input font-mono uppercase tracking-wider placeholder:font-sans placeholder:normal-case placeholder:tracking-normal"
               placeholder="Escribe tu código"
               value={codigo}
               onChange={(e) => setCodigo(e.target.value.toUpperCase())}
@@ -407,7 +407,7 @@ function SeccionCupon({ db, comercio, subtotal, telefono, cupon, onCambio }) {
           {error && <p className="mt-2 text-sm font-bold text-red-700">{error}</p>}
           {disponibles.length > 0 && (
             <div className="mt-3">
-              <p className="mb-1.5 text-xs font-extrabold uppercase tracking-wide text-suave">Disponibles para ti</p>
+              <p className="mb-1.5 text-xs font-extrabold text-suave">Disponibles para ti</p>
               <div className="flex flex-wrap gap-2">
                 {disponibles.map((k) => (
                   <button

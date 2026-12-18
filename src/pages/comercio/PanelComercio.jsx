@@ -121,12 +121,12 @@ function Registro({ onVolver }) {
       <span className="grid size-12 place-items-center rounded-2xl bg-trae-amarillo"><Store className="size-6" /></span>
       <h1 className="text-2xl font-black">Registra tu negocio</h1>
       <p className="text-sm text-suave">Es gratis. El equipo de TRÁE revisa y aprueba cada negocio.</p>
-      <p className="pt-2 text-xs font-extrabold uppercase tracking-wide text-suave">Tu negocio</p>
+      <p className="pt-2 text-xs font-extrabold text-suave">Tu negocio</p>
       <input className="input" placeholder="Nombre del negocio" required value={f.negocio} onChange={set('negocio')} />
       <input className="input" placeholder="Tipo (Restaurante, Tienda, Droguería…)" required value={f.categoria} onChange={set('categoria')} />
       <input className="input" placeholder="Dirección del negocio" required value={f.direccion} onChange={set('direccion')} />
       <input className="input" placeholder="WhatsApp del negocio" inputMode="tel" required value={f.telefono} onChange={set('telefono')} />
-      <p className="pt-2 text-xs font-extrabold uppercase tracking-wide text-suave">Tu cuenta</p>
+      <p className="pt-2 text-xs font-extrabold text-suave">Tu cuenta</p>
       <input className="input" placeholder="Tu nombre" required value={f.nombre} onChange={set('nombre')} autoComplete="name" />
       <input className="input" type="email" placeholder="Correo" required value={f.email} onChange={set('email')} autoComplete="email" />
       <input className="input" type="password" placeholder="Contraseña (mínimo 6 caracteres)" minLength={6} required value={f.password} onChange={set('password')} autoComplete="new-password" />

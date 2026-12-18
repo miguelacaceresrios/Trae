@@ -127,7 +127,7 @@ export default function Comercio() {
         <div className="relative mt-14 flex items-end gap-4">
           <span className="rounded-[1.6rem] bg-white p-1.5 shadow-elevada"><Avatar comercio={comercio} tam="lg" /></span>
           <div className="min-w-0 pb-1">
-            <p className="flex items-center gap-1 text-xs font-extrabold uppercase tracking-wide text-suave">
+            <p className="flex items-center gap-1 text-xs font-extrabold text-suave">
               <IconoCategoria nombre={comercio.categoria} className="size-3.5" /> {comercio.categoria}
             </p>
             <h1 className="text-[1.75rem] leading-[1.05] sm:text-4xl">{comercio.nombre}</h1>

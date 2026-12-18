@@ -38,7 +38,7 @@ export default function MisPedidos() {
 
       {activos.length > 0 && (
         <section className="mb-6 space-y-3">
-          <h2 className="text-sm font-extrabold uppercase tracking-wide text-suave">En curso</h2>
+          <h2 className="text-sm font-extrabold text-suave">En curso</h2>
           {activos.map((p) => (
             <Link key={p.id} to={`/pedido/${p.id}`} className="card block animate-entrar p-4 ring-2 ring-trae-amarillo transition hover:shadow-elevada">
               <div className="mb-3 flex items-center gap-3">
@@ -57,7 +57,7 @@ export default function MisPedidos() {
 
       {anteriores.length > 0 && (
         <section className="space-y-2">
-          <h2 className="text-sm font-extrabold uppercase tracking-wide text-suave">Anteriores</h2>
+          <h2 className="text-sm font-extrabold text-suave">Anteriores</h2>
           {anteriores.map((p) => (
             <Link key={p.id} to={`/pedido/${p.id}`} className="card flex items-center gap-3 p-3 transition hover:shadow-elevada">
               <span className="text-3xl">{p.comercio.emoji}</span>

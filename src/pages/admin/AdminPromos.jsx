@@ -86,7 +86,7 @@ function Banners({ db }) {
             </div>
           </div>
           <div>
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-suave">Así se verá</p>
+            <p className="mb-2 text-xs font-extrabold text-suave">Así se verá</p>
             <PromoBanner promo={{ ...f, titulo: f.titulo || 'Título de la promoción' }} comercio={comercio(f.comercioId)} />
           </div>
         </form>
@@ -198,7 +198,7 @@ function Cupones({ db }) {
             </div>
           </div>
           <div>
-            <p className="mb-2 text-xs font-extrabold uppercase tracking-wide text-suave">Así lo verá el cliente</p>
+            <p className="mb-2 text-xs font-extrabold text-suave">Así lo verá el cliente</p>
             <CuponTicket cupon={{ ...f, codigo: f.codigo || 'CÓDIGO', valor: Number(f.valor) || 0, minimo: Number(f.minimo) || 0 }} comercio={db.comercios.find((c) => c.id === f.comercioId)} />
             <p className="mt-3 text-xs text-suave">
               {f.asume === 'trae'

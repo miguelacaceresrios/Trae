@@ -109,7 +109,7 @@ export default function Pedido() {
         {params.get('nuevo') && pedido.estado === 'realizado' && (
           <p className="mb-3 inline-block rounded-full bg-white/15 px-3 py-1 text-xs font-extrabold">🎉 ¡Pedido enviado!</p>
         )}
-        <p className={`text-xs font-extrabold uppercase tracking-wider ${cancelado ? 'text-red-700/70' : 'text-white/60'}`}>Pedido {pedido.codigo}</p>
+        <p className={`text-xs font-extrabold ${cancelado ? 'text-red-700/70' : 'text-white/60'}`}>Pedido {pedido.codigo}</p>
         <h1 className="mt-1 text-[1.9rem] font-black leading-[1.05] sm:text-4xl">{ESTADOS[pedido.estado].label}</h1>
         <p className={`mt-1.5 text-sm font-semibold ${cancelado ? '' : 'text-white/80'}`}>{MENSAJE[pedido.estado]}</p>
 
@@ -168,7 +168,7 @@ export default function Pedido() {
               <MessageCircle className="size-6" />
             </span>
             <div className="flex-1">
-              <p className="text-xs font-extrabold uppercase tracking-wide text-trae-verde-oscuro">Último paso</p>
+              <p className="text-xs font-extrabold text-trae-verde-oscuro">Último paso</p>
               <p className="font-black leading-snug">Avísale a {comercio.nombre} por WhatsApp</p>
               <p className="text-sm text-suave">Así lo confirman más rápido. El mensaje ya va escrito con tu pedido.</p>
             </div>

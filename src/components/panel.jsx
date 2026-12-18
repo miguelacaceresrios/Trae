@@ -242,7 +242,7 @@ export function Tablero({ columnas, pedidos, render, zonas = [], validar, onSolt
             <section key={c.id} className={`${movil === c.id ? '' : 'max-md:hidden'} min-w-0`}>
               <header className="mb-2 hidden items-center gap-2 px-1 md:flex">
                 <c.icono className="size-4 text-suave" />
-                <h3 className="flex-1 text-sm font-black uppercase tracking-wide text-suave">{c.titulo}</h3>
+                <h3 className="flex-1 text-sm font-black text-suave">{c.titulo}</h3>
                 <span className={`grid min-w-6 place-items-center rounded-full px-1.5 text-xs font-black ${lista.length ? 'bg-trae-azul text-white' : 'bg-linea text-suave'}`}>
                   {lista.length}
                 </span>
