@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { ChevronDown, MapPin, MessageCircle, Phone, Receipt, Smartphone } from 'lucide-react'
+import { Bike, Check, ChevronDown, MapPin, MessageCircle, Phone, Receipt, Smartphone } from 'lucide-react'
 import { cancelarPedidoCliente, intentar, useDB, usePedidosCliente } from '../../lib/db'
 import { ESTADOS, FLUJO, celularBonito, emojiProducto, pesos, whatsapp } from '../../lib/constants'
 import { BotonCopiar } from '../../components/promo'
 import { confirmar } from '../../lib/avisos'
 import { Esqueleto, Linea, Timeline, Vacio } from '../../components/ui'
-import { Confeti, MotoTrae } from '../../components/ilustraciones'
+import { Confeti } from '../../components/ilustraciones'
 
 const MENSAJE = {
   realizado: 'El negocio está revisando tu pedido y lo confirmará en breve.',
@@ -143,16 +143,20 @@ export default function Pedido() {
 
         {!cancelado && (
           <div className="mt-6" role="progressbar" aria-label="Avance del pedido" aria-valuemin={0} aria-valuemax={100} aria-valuenow={avance}>
-            <div className="relative h-12">
-              <span className="absolute bottom-0 -translate-x-[70%] transition-[left] duration-700 ease-out" style={{ left: `clamp(2.5rem, ${avance}%, calc(100% - 1.5rem))` }}>
-                <MotoTrae className="h-11 w-auto" tinta={entregado ? '#13853A' : '#FFFFFF'} animada={!entregado} />
-              </span>
-            </div>
-            <div className={`relative mt-1 h-3 rounded-full ${entregado ? 'bg-white/30' : 'bg-white/10'}`}>
+            <div className={`relative mt-3 h-3 rounded-full ${entregado ? 'bg-white/30' : 'bg-white/10'}`}>
               <div className={`h-full rounded-full transition-[width] duration-700 ease-out ${entregado ? 'bg-white' : 'bg-trae-verde'}`} style={{ width: `${Math.max(avance, 4)}%` }} />
+              {/* Marcador del avance: círculo con el icono de reparto */}
+              <span
+                className={`absolute top-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full shadow-elevada ring-4 transition-[left] duration-700 ease-out ${
+                  entregado ? 'bg-white text-trae-verde-oscuro ring-trae-verde' : 'bg-white text-trae-azul ring-trae-azul'
+                }`}
+                style={{ left: `clamp(1.125rem, ${avance}%, calc(100% - 1.125rem))` }}
+              >
+                {entregado ? <Check className="size-5" strokeWidth={3} /> : <Bike className="size-5" />}
+              </span>
               <span className="absolute right-1 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-white/50" />
             </div>
-            <div className="mt-2 flex justify-between text-mini font-bold text-white/60">
+            <div className="mt-4 flex justify-between text-mini font-bold text-white/60">
               <span>Confirmado</span><span>Preparando</span><span>En camino</span><span>Entregado</span>
             </div>
           </div>

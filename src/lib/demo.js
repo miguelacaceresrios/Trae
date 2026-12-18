@@ -42,7 +42,7 @@ const productos = [
 ]
 
 const domiciliarios = [
-  { id: 'd1', nombre: 'Carlos Pérez', telefono: '3000000101', disponible: true, activo: true },
+  { id: 'd1', nombre: 'Julián Rojas', telefono: '3000000101', disponible: true, activo: true },
   { id: 'd2', nombre: 'Andrea Gómez', telefono: '3000000102', disponible: true, activo: true },
 ]
 

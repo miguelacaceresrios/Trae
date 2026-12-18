@@ -98,7 +98,7 @@ export function EncabezadoPanel({ icono, titulo, subtitulo, children }) {
 export function Titulo({ children, extra }) {
   return (
     <div className="mb-3 flex flex-wrap items-center gap-2">
-      <h2 className="flex-1 text-xl font-black">{children}</h2>
+      <h2 className="min-w-0 flex-1 truncate text-lg font-black sm:text-xl">{children}</h2>
       {extra}
     </div>
   )
@@ -106,11 +106,11 @@ export function Titulo({ children, extra }) {
 
 export function Stat({ titulo, valor, icono: Icono, tono = 'bg-trae-amarillo-claro' }) {
   return (
-    <div className="card flex items-center gap-2.5 p-3 sm:gap-3 sm:p-4">
-      {Icono && <span className={`grid size-9 shrink-0 place-items-center rounded-2xl sm:size-11 ${tono}`}><Icono className="size-5" /></span>}
+    <div className="card flex items-center gap-3 px-3 py-2.5 sm:p-4">
+      {Icono && <span className={`hidden size-11 shrink-0 place-items-center rounded-2xl sm:grid ${tono}`}><Icono className="size-5" /></span>}
       <div className="min-w-0">
-        <p className="text-xs font-bold leading-tight text-suave">{titulo}</p>
-        <p className="truncate text-xl font-black">{valor}</p>
+        <p className="truncate text-xs font-semibold leading-tight text-suave">{titulo}</p>
+        <p className="truncate text-lg font-black sm:text-xl">{valor}</p>
       </div>
     </div>
   )
@@ -125,9 +125,10 @@ export function BotonSonido() {
       onClick={alternar}
       className={`btn-sm ${activo ? 'btn-suave !bg-trae-verde-claro !text-trae-verde-oscuro' : 'btn-borde !text-suave'}`}
       title={activo ? 'Silenciar alertas' : 'Activar alertas sonoras'}
+      aria-label={activo ? 'Sonido activo: silenciar alertas' : 'Sin sonido: activar alertas'}
     >
       {activo ? <Bell className="size-4" /> : <BellOff className="size-4" />}
-      {activo ? 'Sonido activo' : 'Sin sonido'}
+      <span className="hidden sm:inline">{activo ? 'Sonido activo' : 'Sin sonido'}</span>
     </button>
   )
 }

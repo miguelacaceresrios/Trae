@@ -8,7 +8,7 @@ import AdminPromos from './AdminPromos'
 import {
   asignarDomiciliario, cambiarEstado, cerrarSesion, guardarComercio, guardarConfig, guardarDomiciliario, intentar, restablecerClave, useDB,
 } from '../../lib/db'
-import { ACTIVOS, ESTADOS, enlaceMapa, pesos, siguienteEstado, whatsapp } from '../../lib/constants'
+import { ACCION, ACTIVOS, ESTADOS, enlaceMapa, pesos, siguienteEstado, whatsapp } from '../../lib/constants'
 import { confirmar, toast } from '../../lib/avisos'
 import { useAlertaPedidos, useSonido } from '../../lib/alertas'
 import { Avatar, Interruptor, Vacio } from '../../components/ui'
@@ -45,7 +45,7 @@ async function soltarAdmin(p, destino) {
     return
   }
   const estado = DESTINO_ADMIN[destino]
-  intentar(() => avanzarHasta(p, estado, cambiarEstado), `${p.codigo} → ${ESTADOS[estado].corto}`)
+  intentar(() => avanzarHasta(p, estado, cambiarEstado), `${p.codigo}: ${ESTADOS[estado].corto}`)
 }
 
 export default function Admin() {
@@ -112,14 +112,14 @@ function TableroAdmin({ db }) {
           <>
             <BotonSimular />
             <BotonSonido />
-            <button className="btn-borde btn-sm" onClick={cerrarSesion}><LogOut className="size-4" /> Salir</button>
+            <button className="btn-borde btn-sm" onClick={cerrarSesion} aria-label="Salir"><LogOut className="size-4" /> <span className="hidden sm:inline">Salir</span></button>
           </>
         }
       >
         Tablero de pedidos
       </Titulo>
       <AvisoActivarAlertas />
-      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
         <Stat titulo="Pedidos hoy" valor={hoy.length} icono={Receipt} />
         <Stat titulo="En curso" valor={enCurso} icono={Truck} tono="bg-trae-azul-claro" />
         <Stat titulo="Ventas entregadas hoy" valor={pesos(entregadosHoy.reduce((s, p) => s + p.subtotal, 0))} icono={DollarSign} tono="bg-trae-verde-claro" />
@@ -192,7 +192,7 @@ function TarjetaAdmin({ db, pedido: p, ahora }) {
       )}
       {activo && sig && (
         <button className="btn-verde flex-1 py-2 text-sm" disabled={bloqueado} onClick={() => intentar(() => cambiarEstado(p.id, sig))}>
-          {bloqueado ? 'Asigna un domiciliario' : `→ ${ESTADOS[sig].corto}`}
+          {bloqueado ? 'Asigna un domiciliario' : ACCION[sig]}
         </button>
       )}
       {dom && activo && (
@@ -267,7 +267,7 @@ function Resumen({ db }) {
       >
         Resumen
       </Titulo>
-      <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="mb-5 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
         <Stat titulo="Entregados" valor={entregados.length} icono={Receipt} />
         <Stat titulo="Ventas de comercios" valor={pesos(suma(entregados, 'subtotal'))} icono={DollarSign} tono="bg-trae-verde-claro" />
         <Stat titulo="Domicilios" valor={pesos(suma(entregados, 'domicilio'))} icono={Bike} tono="bg-trae-azul-claro" />

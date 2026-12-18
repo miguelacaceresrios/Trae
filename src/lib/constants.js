@@ -13,6 +13,12 @@ export const ESTADOS = {
 }
 
 // Orden normal del flujo (sin "cancelado").
+// Texto del botón que lleva un pedido a cada estado.
+export const ACCION = {
+  aceptado: 'Aceptar', preparando: 'Empezar a preparar', listo: 'Marcar como listo', asignado: 'Asignar domiciliario',
+  recogido: 'Marcar recogido', en_camino: 'Salió a entregar', entregado: 'Marcar entregado',
+}
+
 export const FLUJO = ['realizado', 'aceptado', 'preparando', 'listo', 'asignado', 'recogido', 'en_camino', 'entregado']
 
 export const ACTIVOS = FLUJO.filter((e) => e !== 'entregado')

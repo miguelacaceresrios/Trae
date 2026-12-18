@@ -219,7 +219,7 @@ function Pedidos({ db, comercio, pedidos, esAdmin }) {
           <>
             <BotonSimular comercioId={comercio.id} />
             <BotonSonido />
-            {!esAdmin && <button className="btn-borde btn-sm" onClick={cerrarSesion}><LogOut className="size-4" /> Salir</button>}
+            {!esAdmin && <button className="btn-borde btn-sm" onClick={cerrarSesion} aria-label="Salir"><LogOut className="size-4" /> <span className="hidden sm:inline">Salir</span></button>}
           </>
         }
       >
@@ -229,7 +229,7 @@ function Pedidos({ db, comercio, pedidos, esAdmin }) {
       {!comercio.abierto && (
         <p className="mb-4 rounded-2xl bg-red-50 p-3 text-sm font-bold text-red-800">Tu negocio está cerrado: los clientes no pueden hacer pedidos.</p>
       )}
-      <div className="mb-5 grid grid-cols-2 gap-3">
+      <div className="mb-5 grid grid-cols-2 gap-2 sm:gap-3">
         <Stat titulo="Pedidos hoy" valor={hoy.length} icono={Receipt} />
         <Stat titulo="Ventas hoy" valor={pesos(hoy.reduce((s, p) => s + p.subtotal, 0))} icono={DollarSign} tono="bg-trae-verde-claro" />
       </div>
@@ -244,7 +244,7 @@ function Pedidos({ db, comercio, pedidos, esAdmin }) {
             return
           }
           const destinoEstado = DESTINO_COMERCIO[destino]
-          intentar(() => avanzarHasta(p, destinoEstado, cambiarEstado), `${p.codigo} → ${ESTADOS[destinoEstado].corto}`)
+          intentar(() => avanzarHasta(p, destinoEstado, cambiarEstado), `${p.codigo}: ${ESTADOS[destinoEstado].corto}`)
         }}
         render={(p) => (
           <PedidoTarjeta pedido={p} ahora={ahora} limiteMin={5} domiciliario={db.domiciliarios.find((d) => d.id === p.domiciliarioId)}>
