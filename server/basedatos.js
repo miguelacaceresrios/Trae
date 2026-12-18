@@ -9,10 +9,12 @@ const AQUI = dirname(fileURLToPath(import.meta.url))
 export const CARPETA_DATOS = process.env.TRAE_DATOS || join(AQUI, 'datos')
 export const CARPETA_RESPALDOS = join(CARPETA_DATOS, 'respaldos')
 export const CARPETA_REGISTROS = join(CARPETA_DATOS, 'registros')
+export const CARPETA_FOTOS = join(CARPETA_DATOS, 'fotos')
 // Copia extra de cada respaldo fuera del disco del servidor (ej: carpeta de Google Drive o una USB).
 export const CARPETA_COPIA = process.env.TRAE_RESPALDO_COPIA || ''
 mkdirSync(CARPETA_RESPALDOS, { recursive: true })
 mkdirSync(CARPETA_REGISTROS, { recursive: true })
+mkdirSync(CARPETA_FOTOS, { recursive: true })
 
 export const db = new DatabaseSync(process.env.TRAE_DB || join(CARPETA_DATOS, 'trae.db'))
 db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;')
@@ -148,6 +150,8 @@ asegurarColumna('comercios', 'tiempo_max', 'INTEGER NOT NULL DEFAULT 40')
 asegurarColumna('comercios', 'pedido_minimo', 'INTEGER NOT NULL DEFAULT 0')
 asegurarColumna('comercios', 'nequi', "TEXT NOT NULL DEFAULT ''")
 asegurarColumna('comercios', 'daviplata', "TEXT NOT NULL DEFAULT ''")
+asegurarColumna('comercios', 'foto', "TEXT NOT NULL DEFAULT ''")
+asegurarColumna('productos', 'foto', "TEXT NOT NULL DEFAULT ''")
 asegurarColumna('pedidos', 'lat', 'REAL')
 asegurarColumna('pedidos', 'lng', 'REAL')
 

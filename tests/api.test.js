@@ -311,6 +311,68 @@ describe('Pin en el mapa', () => {
   })
 })
 
+describe('Fotos', () => {
+  // WebP mínimo válido (cabecera RIFF....WEBP) y un JPEG mínimo.
+  const webp = 'data:image/webp;base64,' + Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WEBPVP8 '), Buffer.alloc(20)]).toString('base64')
+  const jpeg = 'data:image/jpeg;base64,' + Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0]).toString('base64')
+  const ver = async (token) => (await api('/estado', { token })).datos
+
+  test('el dueño sube la foto de su producto y se puede descargar', async () => {
+    const n = await negocioNuevo('Negocio con fotos')
+    const r = await api(`/fotos/productos/${n.productoId}`, { cuerpo: { datos: webp }, token: n.token })
+    assert.equal(r.estado, 200)
+    assert.match(r.datos.foto, /^\/api\/fotos\/[\w-]+\.webp\?v=/)
+    assert.equal((await ver()).productos.find((p) => p.id === n.productoId).foto, r.datos.foto)
+    const img = await fetch(srv.base + r.datos.foto)
+    assert.equal(img.status, 200)
+    assert.equal(img.headers.get('content-type'), 'image/webp')
+    assert.ok(existsSync(join(srv.datos, 'fotos', `${n.productoId}.webp`)))
+  })
+
+  test('foto del negocio en JPEG y luego quitarla', async () => {
+    const n = await negocioNuevo('Negocio portada')
+    const r = await api(`/fotos/comercios/${n.comercio.id}`, { cuerpo: { datos: jpeg }, token: n.token })
+    assert.equal(r.estado, 200)
+    assert.match(r.datos.foto, /\.jpg\?v=/)
+    const q = await api(`/fotos/comercios/${n.comercio.id}`, { cuerpo: { datos: '' }, token: n.token })
+    assert.equal(q.datos.foto, '')
+    assert.equal((await ver()).comercios.find((c) => c.id === n.comercio.id).foto, '')
+    assert.ok(!existsSync(join(srv.datos, 'fotos', `${n.comercio.id}.jpg`)))
+  })
+
+  test('otro negocio o alguien sin sesión no puede cambiarla', async () => {
+    const a = await negocioNuevo('Negocio A')
+    const b = await negocioNuevo('Negocio B')
+    assert.equal((await api(`/fotos/productos/${a.productoId}`, { cuerpo: { datos: webp }, token: b.token })).estado, 403)
+    assert.equal((await api(`/fotos/comercios/${a.comercio.id}`, { cuerpo: { datos: webp }, token: b.token })).estado, 403)
+    assert.equal((await api(`/fotos/productos/${a.productoId}`, { cuerpo: { datos: webp } })).estado, 401)
+    assert.equal((await api(`/fotos/productos/${a.productoId}`, { cuerpo: { datos: webp }, token: admin })).estado, 200)
+  })
+
+  test('rechaza lo que no es imagen o es muy pesado', async () => {
+    const n = await negocioNuevo('Negocio filtros')
+    const subir = (datos) => api(`/fotos/productos/${n.productoId}`, { cuerpo: { datos }, token: n.token })
+    assert.equal((await subir('data:image/svg+xml;base64,PHN2Zz4=')).estado, 400)
+    assert.equal((await subir('data:image/webp;base64,' + Buffer.from('<script>').toString('base64'))).estado, 400)
+    assert.equal((await subir('data:image/jpeg;base64,' + Buffer.alloc(320_000, 0xff).toString('base64'))).estado, 400)
+    assert.equal((await api('/fotos/usuarios/x', { cuerpo: { datos: webp }, token: admin })).estado, 404)
+    assert.equal((await api('/fotos/..%2Ftrae.db')).estado, 404)
+  })
+
+  test('la foto no se puede cambiar por el guardado normal', async () => {
+    const n = await negocioNuevo('Negocio guardar')
+    await api('/guardar/productos', { cuerpo: { id: n.productoId, foto: 'https://otro.sitio/x.png' }, token: n.token })
+    assert.equal((await ver()).productos.find((p) => p.id === n.productoId).foto, '')
+  })
+
+  test('al eliminar el producto se borra su foto', async () => {
+    const n = await negocioNuevo('Negocio borrar')
+    await api(`/fotos/productos/${n.productoId}`, { cuerpo: { datos: webp }, token: n.token })
+    await api('/eliminar/productos', { cuerpo: { id: n.productoId }, token: n.token })
+    assert.ok(!existsSync(join(srv.datos, 'fotos', `${n.productoId}.webp`)))
+  })
+})
+
 describe('Seguimiento del cliente', () => {
   test('oculta el celular y la comisión', async () => {
     const tel = celularNuevo()

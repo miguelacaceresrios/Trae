@@ -103,7 +103,7 @@ export default function Pedido() {
       {/* Estado actual: tarjeta de seguimiento */}
       <section
         className={`relative overflow-hidden rounded-4xl p-5 shadow-elevada sm:p-6 ${
-          cancelado ? 'bg-red-50 text-red-900' : entregado ? 'bg-trae-verde text-white' : 'bg-trae-azul text-white'
+          cancelado ? 'bg-red-50 text-red-900' : entregado ? 'bg-trae-verde-oscuro text-white' : 'bg-trae-azul text-white'
         }`}
       >
         {params.get('nuevo') && pedido.estado === 'realizado' && (

@@ -156,7 +156,7 @@ function MenuLateral({ abierto, onCerrar, pedidoActivo }) {
           <NavLink to="/promos" className={item}><Flame className="size-5" /> Promociones</NavLink>
           <NavLink to="/carrito" className={item}>
             <ShoppingBag className="size-5" /> <span className="flex-1">Carrito</span>
-            {cantidad > 0 && <span className="grid min-w-6 place-items-center rounded-full bg-trae-verde px-1.5 text-xs font-black text-white">{cantidad}</span>}
+            {cantidad > 0 && <span className="grid min-w-6 place-items-center rounded-full bg-trae-verde-oscuro px-1.5 text-xs font-black text-white">{cantidad}</span>}
           </NavLink>
           <NavLink to="/mis-pedidos" className={item}>
             <Receipt className="size-5" /> <span className="flex-1">Mis pedidos</span>

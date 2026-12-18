@@ -1,12 +1,82 @@
 // Piezas compartidas de los paneles de comercio y administración.
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Bell, BellOff, ChevronDown, Clock, FlaskConical, GripVertical, MapPin, Phone, StickyNote, Bike } from 'lucide-react'
+import { Bell, BellOff, Camera, ChevronDown, Clock, FlaskConical, GripVertical, ImageOff, LoaderCircle, MapPin, Phone, StickyNote, Bike } from 'lucide-react'
 import { ESTADOS, FLUJO, emojiProducto, enlaceMapa, pesos } from '../lib/constants'
 import { toast } from '../lib/avisos'
 import { activarAudio, sonar, useAudioListo, useSonido } from '../lib/alertas'
-import { DEMO, simularPedidoDemo } from '../lib/db'
+import { DEMO, simularPedidoDemo, subirFoto } from '../lib/db'
+import { prepararFoto } from '../lib/fotos'
 import { EstadoBadge, Linea } from './ui'
+
+// ---------- Fotos ----------
+
+// Hook para elegir, reducir y subir una foto de un negocio o producto.
+function useSubirFoto(tabla, fila, tipo) {
+  const [cargando, setCargando] = useState(false)
+  const elegir = async (e) => {
+    const archivo = e.target.files?.[0]
+    e.target.value = ''
+    if (!archivo) return
+    setCargando(true)
+    try {
+      await subirFoto(tabla, fila.id, await prepararFoto(archivo, tipo))
+      toast('Foto actualizada')
+    } catch (err) {
+      toast(err.message || 'No se pudo subir la foto', 'error')
+    } finally {
+      setCargando(false)
+    }
+  }
+  const quitar = async () => {
+    try {
+      await subirFoto(tabla, fila.id, '')
+      toast('Foto quitada')
+    } catch (err) {
+      toast(err.message, 'error')
+    }
+  }
+  return { cargando, elegir, quitar }
+}
+
+// Miniatura tocable: al tocarla se elige una foto nueva para el producto.
+export function FotoEditable({ producto, children }) {
+  const { cargando, elegir } = useSubirFoto('productos', producto, 'producto')
+  return (
+    <label className="relative shrink-0 cursor-pointer rounded-2xl focus-within:ring-4 focus-within:ring-trae-verde/30" title="Cambiar foto">
+      <input type="file" accept="image/*" className="sr-only" onChange={elegir} aria-label={`Foto de ${producto.nombre}`} />
+      {children}
+      <span className="absolute -bottom-1 -right-1 grid size-6 place-items-center rounded-full bg-trae-azul text-white ring-2 ring-white">
+        {cargando ? <LoaderCircle className="size-3.5 animate-spin" /> : <Camera className="size-3.5" />}
+      </span>
+    </label>
+  )
+}
+
+// Bloque de foto de portada del negocio, con vista previa y consejos.
+export function FotoNegocio({ comercio, vista }) {
+  const { cargando, elegir, quitar } = useSubirFoto('comercios', comercio, 'negocio')
+  return (
+    <div className="grid gap-3 sm:grid-cols-[14rem_1fr] sm:items-center">
+      <div className="relative aspect-[3/2] overflow-hidden rounded-2xl bg-fondo">{vista}</div>
+      <div>
+        <p className="font-black">Foto de portada</p>
+        <p className="mb-3 text-sm text-suave">Horizontal, con buena luz y sin texto encima. Es lo primero que ve el cliente.</p>
+        <div className="flex flex-wrap gap-2">
+          <label className="btn-azul cursor-pointer focus-within:ring-4 focus-within:ring-trae-azul/30">
+            <input type="file" accept="image/*" className="sr-only" onChange={elegir} />
+            {cargando ? <LoaderCircle className="size-4 animate-spin" /> : <Camera className="size-4" />} {comercio.foto ? 'Cambiar foto' : 'Subir foto'}
+          </label>
+          {comercio.foto && (
+            <button type="button" className="btn-borde" onClick={quitar}>
+              <ImageOff className="size-4" /> Quitar
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 // ---------- Tiempo ----------
 
@@ -76,7 +146,7 @@ export function PanelLayout({ encabezado, items, actual, onChange, children }) {
 
 function Badge({ activo, children }) {
   return (
-    <span className={`grid min-w-5 place-items-center rounded-full px-1.5 text-xs font-black ${activo ? 'bg-trae-amarillo text-trae-azul' : 'bg-trae-verde text-white'}`}>
+    <span className={`grid min-w-5 place-items-center rounded-full px-1.5 text-xs font-black ${activo ? 'bg-trae-amarillo text-trae-azul' : 'bg-trae-verde-oscuro text-white'}`}>
       {children}
     </span>
   )

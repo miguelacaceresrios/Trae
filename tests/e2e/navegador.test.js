@@ -6,6 +6,9 @@ import { after, afterEach, before, beforeEach, describe, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { ADMIN, celularNuevo, levantarServidor } from '../ayuda.js'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+const RAIZ_WEB = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 
 const ESPERA = 10000
 const ESCRITORIO = { width: 1280, height: 860 }
@@ -331,6 +334,21 @@ describe('Panel del negocio', () => {
     const tienda = await contexto.newPage()
     await tienda.goto(`${srv.base}/#/c/${neg.comercio.id}`)
     await ver(tienda.getByRole('button', { name: 'Agregar Empanada de carne' }))
+  })
+
+  test('el negocio sube la foto de un producto y el cliente la ve', async () => {
+    const neg = await negocioNuevo('Negocio Fotos')
+    const page = await abrir('/comercio')
+    await entrar(page, neg.email, neg.password)
+    await page.getByRole('button', { name: /Productos/ }).filter({ visible: true }).first().click()
+    await page.getByLabel('Foto de Combo de prueba').setInputFiles(join(RAIZ_WEB, 'public', 'og.png'))
+    await ver(page.getByText('Foto actualizada'))
+
+    const tienda = await contexto.newPage()
+    await tienda.goto(`${srv.base}/#/c/${neg.comercio.id}`)
+    const foto = tienda.locator('img[src*="/api/fotos/"]')
+    await ver(foto)
+    assert.ok(await foto.first().evaluate((img) => img.complete && img.naturalWidth === 640))
   })
 })
 

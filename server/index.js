@@ -5,7 +5,7 @@ import { createServer } from 'node:http'
 import { createReadStream, existsSync, statSync } from 'node:fs'
 import { extname, join, normalize, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { respaldar, registrarError, CARPETA_RESPALDOS } from './basedatos.js'
+import { respaldar, registrarError, CARPETA_RESPALDOS, CARPETA_FOTOS } from './basedatos.js'
 import { ErrorTrae, abrirSesion, cerrarSesion, crearUsuario, iniciarSesion, limitar, usuarioDe } from './auth.js'
 import * as reglas from './reglas.js'
 
@@ -29,11 +29,11 @@ function responder(res, estado, cuerpo) {
   res.end(JSON.stringify(cuerpo))
 }
 
-async function leerCuerpo(req) {
+async function leerCuerpo(req, max = 100_000) {
   let datos = ''
   for await (const trozo of req) {
     datos += trozo
-    if (datos.length > 100_000) throw new ErrorTrae('Solicitud demasiado grande', 413)
+    if (datos.length > max) throw new ErrorTrae('Solicitud demasiado grande', 413)
   }
   if (!datos) return {}
   try {
@@ -53,6 +53,7 @@ async function api(req, res, ruta) {
   const usuario = usuarioDe(token)
   const ip = ipDe(req)
   const M = req.method
+  let m0
 
   if (M === 'GET' && ruta === '/eventos') {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' })
@@ -63,9 +64,15 @@ async function api(req, res, ruta) {
   }
 
   if (M === 'GET' && ruta === '/estado') return responder(res, 200, reglas.estado(usuario))
+  if (M === 'GET' && (m0 = ruta.match(/^\/fotos\/([\w-]+\.(?:webp|jpg))$/))) {
+    const archivo = join(CARPETA_FOTOS, m0[1])
+    if (!existsSync(archivo)) throw new ErrorTrae('No encontrado', 404)
+    res.writeHead(200, { 'Content-Type': TIPOS[extname(archivo)], 'Cache-Control': 'public, max-age=31536000, immutable' })
+    return createReadStream(archivo).pipe(res)
+  }
   if (M === 'GET' && ruta === '/salud') return responder(res, 200, { ok: true, hora: new Date().toISOString() })
 
-  const cuerpo = M === 'POST' ? await leerCuerpo(req) : {}
+  const cuerpo = M === 'POST' ? await leerCuerpo(req, ruta.startsWith('/fotos/') ? 450_000 : 100_000) : {}
   let m
 
   // Cliente (sin cuenta)
@@ -123,6 +130,12 @@ async function api(req, res, ruta) {
     reglas.eliminar(usuario, m[1], cuerpo.id)
     avisarCambio()
     return responder(res, 200, { ok: true })
+  }
+  if (M === 'POST' && (m = ruta.match(/^\/fotos\/(comercios|productos)\/([\w-]+)$/))) {
+    limitar(`foto:${usuario?.id || ip}`, 60, 3600e3)
+    const foto = reglas.guardarFoto(usuario, m[1], m[2], cuerpo.datos)
+    avisarCambio()
+    return responder(res, 200, { foto })
   }
   if (M === 'POST' && ruta === '/usuarios/restablecer') {
     return responder(res, 200, reglas.restablecerClave(usuario, cuerpo.comercioId))

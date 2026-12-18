@@ -10,9 +10,9 @@ import { ESTADOS, pesos } from '../../lib/constants'
 import { confirmar, toast } from '../../lib/avisos'
 import { EtiquetaDescuento, FotoProducto } from '../../components/promo'
 import { useAlertaPedidos, useSonido } from '../../lib/alertas'
-import { Avatar, Interruptor, Vacio } from '../../components/ui'
+import { Avatar, FondoNegocio, Interruptor, Vacio, tonoDe } from '../../components/ui'
 import {
-  AvisoActivarAlertas, BotonSimular, BotonSonido, EncabezadoPanel, avanzarHasta, PanelLayout, PedidoTarjeta, Stat, Tablero, Titulo, useAhora,
+  FotoEditable, FotoNegocio, AvisoActivarAlertas, BotonSimular, BotonSonido, EncabezadoPanel, avanzarHasta, PanelLayout, PedidoTarjeta, Stat, Tablero, Titulo, useAhora,
 } from '../../components/panel'
 import Login from '../../components/Login'
 
@@ -348,7 +348,7 @@ function Productos({ db, comercio }) {
                 etiqueta={`${p.nombre} disponible`}
                 onChange={(v) => intentar(() => guardarProducto({ id: p.id, activo: v }), v ? 'Producto visible' : 'Producto oculto')}
               />
-              <FotoProducto producto={p} comercio={comercio} className="size-12 text-2xl" />
+              <FotoEditable producto={p}><FotoProducto producto={p} comercio={comercio} className="size-14 text-2xl" /></FotoEditable>
               <div className="min-w-0 flex-1">
                 <p className={`truncate font-bold ${p.activo ? '' : 'text-suave line-through'}`}>{p.nombre}</p>
                 {p.descripcion && <p className="truncate text-xs text-suave">{p.descripcion}</p>}
@@ -472,6 +472,9 @@ function Perfil({ comercio }) {
   return (
     <>
       <Titulo>Mi negocio</Titulo>
+      <div className="card mb-4 max-w-2xl p-5">
+        <FotoNegocio comercio={comercio} vista={<div className={`absolute inset-0 ${tonoDe(comercio.id)}`}><FondoNegocio comercio={comercio} /></div>} />
+      </div>
       <form onSubmit={guardar} className="card grid max-w-2xl gap-3 p-5 sm:grid-cols-[auto_1fr]">
         <div>
           <label className="label" htmlFor="emoji">Ícono</label>

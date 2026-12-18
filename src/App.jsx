@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { WifiOff } from 'lucide-react'
 import Header, { BottomNav, esRutaPanel, usePedidoActivo } from './components/Header'
@@ -14,10 +14,12 @@ import Perfil from './pages/cliente/Perfil'
 import Privacidad from './pages/cliente/Privacidad'
 import ErrorBoundary from './components/ErrorBoundary'
 import { FantasmaArrastre } from './components/arrastre'
-import PanelComercio from './pages/comercio/PanelComercio'
-import Admin from './pages/admin/Admin'
 import { DEMO, refrescar, useDB } from './lib/db'
 import { CATEGORIAS } from './lib/constants'
+
+// Los paneles solo los usan negocios y administración: se descargan aparte.
+const PanelComercio = lazy(() => import('./pages/comercio/PanelComercio'))
+const Admin = lazy(() => import('./pages/admin/Admin'))
 
 export default function App() {
   const { pathname } = useLocation()
@@ -75,8 +77,8 @@ function Contenido() {
       <Route path="/promos" element={<Promos />} />
       <Route path="/perfil" element={<Perfil />} />
       <Route path="/privacidad" element={<Privacidad />} />
-      <Route path="/comercio" element={<PanelComercio />} />
-      <Route path="/admin" element={<Admin />} />
+      <Route path="/comercio" element={<Suspense fallback={<CargandoTrae />}><PanelComercio /></Suspense>} />
+      <Route path="/admin" element={<Suspense fallback={<CargandoTrae />}><Admin /></Suspense>} />
       <Route
         path="*"
         element={

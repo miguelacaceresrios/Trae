@@ -7,7 +7,7 @@
   --color-trae-amarillo-oscuro: #e9bf00;
   --color-trae-verde: #1ba548;
   --color-trae-verde-claro: #e7f7ec;
-  --color-trae-verde-oscuro: #13853a;
+  --color-trae-verde-oscuro: #117a35;
   --color-trae-azul: #1b2a7a;
   --color-trae-azul-claro: #eef0fa;
 
@@ -129,7 +129,7 @@ h1, h2 {
   @apply gap-1.5 rounded-xl px-3 py-1.5 text-sm;
 }
 @utility btn-verde {
-  @apply btn bg-trae-verde text-white shadow-[0_1px_2px_rgb(19_133_58/0.25),0_4px_12px_-4px_rgb(27_165_72/0.45)] hover:bg-trae-verde-oscuro;
+  @apply btn bg-trae-verde-oscuro text-white shadow-[0_1px_2px_rgb(17_122_53/0.25),0_4px_12px_-4px_rgb(27_165_72/0.45)] hover:bg-[#0d6129];
 }
 @utility btn-azul {
   @apply btn bg-trae-azul text-white shadow-[0_1px_2px_rgb(17_26_82/0.25),0_4px_12px_-4px_rgb(27_42_122/0.4)] hover:bg-[#15215f];
@@ -138,7 +138,7 @@ h1, h2 {
   @apply btn bg-trae-amarillo text-trae-azul shadow-[0_1px_2px_rgb(233_191_0/0.3),0_4px_12px_-4px_rgb(233_191_0/0.5)] hover:bg-trae-amarillo-oscuro;
 }
 @utility btn-whatsapp {
-  @apply btn bg-[#25d366] text-white shadow-[0_1px_2px_rgb(23_156_75/0.25),0_4px_12px_-4px_rgb(37_211_102/0.45)] hover:bg-[#1fbe5b];
+  @apply btn bg-[#15803d] text-white shadow-[0_1px_2px_rgb(21_128_61/0.25),0_4px_12px_-4px_rgb(37_211_102/0.45)] hover:bg-[#116b33];
 }
 /* Secundario: blanco con borde */
 @utility btn-borde {
@@ -153,7 +153,7 @@ h1, h2 {
   @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
 }
 @utility btn-icono {
-  @apply grid size-10 shrink-0 place-items-center rounded-full transition active:scale-90 disabled:opacity-40;
+  @apply grid size-11 shrink-0 place-items-center rounded-full transition active:scale-90 disabled:opacity-40;
 }
 @utility input {
   @apply w-full rounded-2xl border border-linea bg-white px-4 py-3 text-tinta outline-none transition placeholder:text-suave/60 focus:border-trae-verde focus:ring-4 focus:ring-trae-verde/15;

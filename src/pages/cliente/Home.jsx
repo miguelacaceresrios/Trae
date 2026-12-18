@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Bike, ChevronRight, Clock, Flame, Package, Search, Store, X, Apple, Wine, Croissant, LayoutGrid, Pill, Sandwich, ShoppingBasket, UtensilsCrossed } from 'lucide-react'
 import { useDB } from '../../lib/db'
 import { emojiProducto, enPromo, pesos, tiempoTexto, vigente, whatsapp } from '../../lib/constants'
-import { Avatar, DetalleFondo, Franja, IconoCategoria, Interruptor, Vacio, tonoDe } from '../../components/ui'
+import { Avatar, FondoNegocio, Franja, IconoCategoria, Interruptor, Vacio, tonoDe } from '../../components/ui'
 import { EtiquetaDescuento, FotoProducto, Precio, ProductoMini, PromoCarrusel, VerTodo } from '../../components/promo'
 import { LupaVacia } from '../../components/ilustraciones'
 import Carrusel from '../../components/Carrusel'
@@ -265,7 +265,7 @@ function TarjetaNegocio({ comercio: c, productos, promo, tarifa, retraso }) {
       className={`card group block animate-entrar overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-elevada ${c.abierto ? '' : 'grayscale-[60%]'}`}
     >
       <div className={`relative h-28 overflow-hidden ${tonoDe(c.id)}`}>
-        <DetalleFondo id={c.id} className="transition duration-500 group-hover:scale-105" />
+        <FondoNegocio comercio={c} className="transition duration-500 group-hover:scale-105" />
         <div className="absolute left-3 top-3 flex gap-1.5">
           {promo && <span className="chip -rotate-3 bg-red-600 px-2.5 py-1 text-mini text-white shadow-suave"><Flame className="size-3" /> Promo</span>}
           {!c.abierto && <span className="chip rotate-2 bg-trae-azul px-2.5 py-1 text-mini text-white">Cerrado</span>}

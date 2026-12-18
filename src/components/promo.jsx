@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ChevronRight, Copy, Flame, Plus, Scissors, Store, Bike } from 'lucide-react'
 import { beneficioCupon, descuentoPct, emojiProducto, enPromo, fechaCorta, pesos } from '../lib/constants'
 import { tonoDe } from './ui'
+import { urlFoto } from '../lib/fotos'
 import Carrusel from './Carrusel'
 
 // ---------- Producto ----------
@@ -11,8 +12,8 @@ import Carrusel from './Carrusel'
 export function FotoProducto({ producto, comercio, className = 'size-24 text-5xl' }) {
   return (
     <div className={`relative grid shrink-0 place-items-center overflow-hidden rounded-2xl ${tonoDe(producto.id)} ${className}`}>
-      {producto.imagen ? (
-        <img src={producto.imagen} alt="" className="size-full object-cover" loading="lazy" />
+      {producto.foto ? (
+        <img src={urlFoto(producto.foto)} alt="" className="size-full object-cover" loading="lazy" decoding="async" draggable={false} />
       ) : (
         <>
           <span className="pointer-events-none absolute -bottom-3 -right-3 size-16 rounded-full bg-white/40" />

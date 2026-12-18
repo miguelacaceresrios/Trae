@@ -170,6 +170,11 @@ export async function guardarProducto(datos) {
   return hacer('guardarProducto', datos)
 }
 
+// Foto de un negocio o producto. datos: imagen ya preparada con prepararFoto, o vacío para quitarla.
+export async function subirFoto(tabla, id, datos) {
+  return hacer('subirFoto', tabla, id, datos)
+}
+
 export async function eliminarProducto(id) {
   return hacer('eliminarProducto', id)
 }

@@ -138,6 +138,13 @@ export function crearAccionesDemo(get, set) {
       })
     },
 
+    subirFoto(tabla, id, datos) {
+      mutar((d) => {
+        const fila = d[tabla].find((x) => x.id === id)
+        if (fila) fila.foto = datos || ''
+      })
+    },
+
     eliminarProducto(id) {
       mutar((d) => {
         d.productos = d.productos.filter((x) => x.id !== id)

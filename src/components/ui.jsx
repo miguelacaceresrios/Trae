@@ -1,3 +1,4 @@
+import { urlFoto } from '../lib/fotos'
 import {
   Bell, Bike, ChefHat, CircleAlert, CircleCheck, Clock, Croissant, MapPin, Minus, PackageCheck, PartyPopper, Phone, Pill, Plus,
   Sandwich, ShoppingBasket, Store, UtensilsCrossed, X, StickyNote } from 'lucide-react'
@@ -46,6 +47,21 @@ export function DetalleFondo({ id, className = '' }) {
         <path d="M196 70 h74" /><path d="M214 92 h96" /><path d="M196 114 h58" />
       </g>
     </svg>
+  )
+}
+
+// Fondo del banner de un negocio: su foto si la tiene; si no, el patrón de marca.
+// arriba: la foto ocupa la parte alta y se funde hacia abajo (para banners con texto debajo).
+export function FondoNegocio({ comercio, className = '', arriba = false }) {
+  if (!comercio.foto) return <DetalleFondo id={comercio.id} className={className} />
+  return (
+    <img
+      src={urlFoto(comercio.foto)}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      className={`pointer-events-none absolute object-cover ${arriba ? 'left-1/2 top-0 h-36 w-screen max-w-none -translate-x-1/2 sm:h-32 [mask-image:linear-gradient(to_bottom,black_45%,transparent)]' : 'inset-0 size-full'} ${className}`}
+    />
   )
 }
 

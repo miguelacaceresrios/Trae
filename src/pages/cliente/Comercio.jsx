@@ -9,7 +9,7 @@ import { emojiProducto, enPromo, pagosDe, pesos, tiempoTexto, vigente, whatsapp 
 import { confirmar, toast } from '../../lib/avisos'
 import { useMisCupones, usarCupon } from '../../lib/cupones'
 import { useArrastrable } from '../../lib/arrastre'
-import { Avatar, DetalleFondo, Franja, IconoCategoria, Vacio, tonoDe } from '../../components/ui'
+import { Avatar, DetalleFondo, FondoNegocio, Franja, IconoCategoria, Vacio, tonoDe } from '../../components/ui'
 import { CuponTicket, EtiquetaDescuento, FotoProducto, Precio, PromoCarrusel } from '../../components/promo'
 import { BordeOnda } from '../../components/ilustraciones'
 import ProductoDetalle from '../../components/ProductoDetalle'
@@ -109,7 +109,7 @@ export default function Comercio() {
     <>
       {/* Portada */}
       <Franja className={`overflow-hidden pb-12 pt-3 ${tonoDe(comercio.id)}`}>
-        <DetalleFondo id={comercio.id} className="!left-auto !-right-24 !w-[30rem] opacity-90 sm:!-right-72 sm:!w-[52rem]" />
+        {comercio.foto ? <FondoNegocio comercio={comercio} arriba /> : <DetalleFondo id={comercio.id} className="!left-auto !-right-24 !w-[30rem] opacity-90 sm:!-right-72 sm:!w-[52rem]" />}
         <div className="relative flex gap-2">
           <button onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/'))} className="btn-icono bg-white shadow-suave" aria-label="Volver">
             <ArrowLeft className="size-5" />
@@ -301,7 +301,7 @@ function TarjetaProducto({ p, comercio, n, onAbrir, onMas, onMenos, onArrastrar 
               <Plus className="size-5" strokeWidth={3} />
             </button>
           ) : (
-            <div className="absolute inset-x-1 -bottom-3 flex items-center justify-between rounded-full bg-trae-verde p-1 text-white shadow-elevada ring-4 ring-white">
+            <div className="absolute inset-x-1 -bottom-3 flex items-center justify-between rounded-full bg-trae-verde-oscuro p-1 text-white shadow-elevada ring-4 ring-white">
               <button className="btn-icono size-7 bg-white/20" onClick={onMenos} aria-label="Quitar uno">
                 <Minus className="size-4" strokeWidth={3} />
               </button>

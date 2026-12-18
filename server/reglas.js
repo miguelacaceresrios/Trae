@@ -1,7 +1,9 @@
 // Reglas del negocio de TRÁE. Todo lo que tiene que ver con plata, permisos y
 // estados se decide aquí, en el servidor; el celular del cliente no puede alterarlo.
-import { ahora, db, nuevoId, transaccion } from './basedatos.js'
+import { CARPETA_FOTOS, ahora, db, nuevoId, transaccion } from './basedatos.js'
 import { randomInt } from 'node:crypto'
+import { rmSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { ErrorTrae, cifrar } from './auth.js'
 
 // ---------- Utilidades ----------
@@ -50,7 +52,7 @@ const TABLAS = {
     cols: {
       id: 'id', duenoId: 'dueno_id', nombre: 'nombre', categoria: 'categoria', emoji: 'emoji', descripcion: 'descripcion', telefono: 'telefono',
       direccion: 'direccion', abierto: 'abierto', activo: 'activo', comision: 'comision', tiempoMin: 'tiempo_min', tiempoMax: 'tiempo_max',
-      pedidoMinimo: 'pedido_minimo', nequi: 'nequi', daviplata: 'daviplata',
+      pedidoMinimo: 'pedido_minimo', nequi: 'nequi', daviplata: 'daviplata', foto: 'foto',
     },
     bool: ['abierto', 'activo'],
     validar: {
@@ -68,7 +70,7 @@ const TABLAS = {
     conCreado: true,
   },
   productos: {
-    cols: { id: 'id', comercioId: 'comercio_id', nombre: 'nombre', descripcion: 'descripcion', precio: 'precio', precioAntes: 'precio_antes', activo: 'activo' },
+    cols: { id: 'id', comercioId: 'comercio_id', nombre: 'nombre', descripcion: 'descripcion', precio: 'precio', precioAntes: 'precio_antes', activo: 'activo', foto: 'foto' },
     bool: ['activo'],
     validar: { comercioId: texto(64), nombre: texto(120), descripcion: texto(300), precio: entero(), precioAntes: entero({ nulo: true }), activo: si },
     obligatorios: ['comercioId', 'nombre', 'precio'],
@@ -406,6 +408,42 @@ export function eliminar(usuario, tabla, id) {
   const permitido = usuario.rol === 'admin' || (tabla === 'productos' && esDueno(usuario, fila.comercio_id))
   if (!permitido) throw new ErrorTrae('No tienes permiso', 403)
   db.prepare(`DELETE FROM ${tabla} WHERE id = ?`).run(String(id))
+  if (tabla === 'productos') borrarFoto(fila.id)
+}
+
+// ---------- Fotos ----------
+// Llegan ya reducidas desde el navegador (WebP o JPEG). Se guardan como archivo, no en la base.
+const MAX_FOTO = 300_000
+
+function borrarFoto(id) {
+  for (const ext of ['webp', 'jpg']) rmSync(join(CARPETA_FOTOS, `${id}.${ext}`), { force: true })
+}
+
+export function guardarFoto(usuario, tabla, id, datos) {
+  if (!usuario) throw new ErrorTrae('Inicia sesión para continuar', 401)
+  if (!['comercios', 'productos'].includes(tabla)) throw new ErrorTrae('No encontrado', 404)
+  const fila = db.prepare(`SELECT * FROM ${tabla} WHERE id = ?`).get(String(id))
+  if (!fila) throw new ErrorTrae('No encontrado', 404)
+  const dueno = tabla === 'comercios' ? fila.dueno_id === usuario.id : esDueno(usuario, fila.comercio_id)
+  if (usuario.rol !== 'admin' && !dueno) throw new ErrorTrae('No tienes permiso', 403)
+
+  borrarFoto(fila.id)
+  if (!datos) {
+    db.prepare(`UPDATE ${tabla} SET foto = '' WHERE id = ?`).run(fila.id)
+    return ''
+  }
+  const m = String(datos).match(/^data:image\/(webp|jpeg);base64,([A-Za-z0-9+/=]+)$/)
+  if (!m) throw new ErrorTrae('La foto debe ser una imagen.')
+  const bytes = Buffer.from(m[2], 'base64')
+  if (bytes.length > MAX_FOTO) throw new ErrorTrae('La foto es demasiado pesada.')
+  const esWebp = bytes.subarray(0, 4).toString('latin1') === 'RIFF' && bytes.subarray(8, 12).toString('latin1') === 'WEBP'
+  const esJpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
+  if (!(m[1] === 'webp' ? esWebp : esJpeg)) throw new ErrorTrae('La foto debe ser una imagen.')
+  const archivo = `${fila.id}.${m[1] === 'webp' ? 'webp' : 'jpg'}`
+  writeFileSync(join(CARPETA_FOTOS, archivo), bytes)
+  const ruta = `/api/fotos/${archivo}?v=${Date.now().toString(36)}`
+  db.prepare(`UPDATE ${tabla} SET foto = ? WHERE id = ?`).run(ruta, fila.id)
+  return ruta
 }
 
 export function guardarConfig(usuario, cambios = {}) {
