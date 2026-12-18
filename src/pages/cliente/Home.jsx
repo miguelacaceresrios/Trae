@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Bike, ChevronRight, Clock, Flame, Package, Search, Store, X, MapPin } from 'lucide-react'
+import SelectorDireccion from '../../components/SelectorDireccion'
+import { Bike, ChevronRight, Clock, Flame, Package, Search, Store, X, Apple, Beer, Croissant, LayoutGrid, Pill, Sandwich, ShoppingBasket, UtensilsCrossed } from 'lucide-react'
 import { useDB } from '../../lib/db'
 import { emojiProducto, enPromo, pesos, tiempoTexto, vigente, whatsapp } from '../../lib/constants'
 import { Avatar, Franja, IconoCategoria, Interruptor, Vacio, tonoDe } from '../../components/ui'
@@ -21,11 +22,12 @@ const nombreGuardado = () => {
 }
 
 // Emoji grande para cada categoría (íconos tipo app).
-const emojiCategoria = (n) => {
+// Icono de cada categoría (mismo set de iconos en toda la app).
+const iconoCategoria = (n) => {
   const t = n.toLowerCase()
-  return t.includes('restaur') ? '🍽️' : t.includes('pan') ? '🥐' : t.includes('rápid') || t.includes('rapid') ? '🍔'
-    : t.includes('merc') || t.includes('tienda') ? '🛒' : t.includes('drog') || t.includes('farm') ? '💊'
-    : t.includes('licor') ? '🍻' : t.includes('fruta') ? '🍉' : '🏪'
+  return t.includes('restaur') ? UtensilsCrossed : t.includes('pan') ? Croissant : t.includes('rápid') || t.includes('rapid') ? Sandwich
+    : t.includes('merc') || t.includes('tienda') ? ShoppingBasket : t.includes('drog') || t.includes('farm') ? Pill
+    : t.includes('licor') ? Beer : t.includes('fruta') ? Apple : Store
 }
 
 export default function Home() {
@@ -58,7 +60,8 @@ export default function Home() {
       {/* Portada */}
       {/* Portada sobria: franja plana y el buscador montado sobre su borde */}
       <Franja className="!mb-0 bg-trae-amarillo pb-14 pt-5 sm:pb-16 sm:pt-8">
-        <img src={`${import.meta.env.BASE_URL}logo-marca.svg`} alt="TRÁE" className="-ml-1 mb-5 h-16 w-auto sm:mb-7 sm:h-24" />
+        <img src={`${import.meta.env.BASE_URL}logo-marca.svg`} alt="TRÁE" className="-ml-1 mb-4 h-16 w-auto sm:mb-7 sm:h-24" />
+        <div className="mb-5 max-w-sm md:hidden"><SelectorDireccion ciudad={db.config.ciudad} variante="portada" /></div>
         <p className="text-sm font-bold text-trae-azul/65">{saludo()}{nombre ? `, ${nombre}` : ''}</p>
         <h1 className="mt-1 max-w-2xl text-[2rem] leading-[1.08] tracking-tight sm:text-5xl">¿Qué se te antoja hoy?</h1>
         <p className="mt-2 text-sm font-semibold text-trae-azul/70 sm:text-base">Los negocios de {db.config.ciudad}, hasta tu puerta.</p>
@@ -81,7 +84,6 @@ export default function Home() {
           )}
         </div>
         <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-xs font-bold text-suave">
-          <span className="flex items-center gap-1.5"><MapPin className="size-3.5 text-trae-verde" /> Entregamos en <b className="text-trae-azul">{db.config.ciudad}</b></span>
           <span className="flex items-center gap-1.5"><Bike className="size-3.5 text-trae-verde" /> Domicilio {pesos(db.config.tarifaDomicilio)}</span>
           <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-trae-verde" /> {abiertos} negocios abiertos</span>
         </p>
@@ -90,9 +92,9 @@ export default function Home() {
       {/* Categorías como íconos de app */}
       {!texto && categorias.length > 1 && (
         <Carrusel className="-mx-4 mb-6 gap-3 px-4 pb-1 pt-1.5">
-          <Categoria emoji="✨" label="Todo" activo={cat === 'Todos'} onClick={() => setCat('Todos')} />
+          <Categoria icono={LayoutGrid} label="Todo" activo={cat === 'Todos'} onClick={() => setCat('Todos')} />
           {categorias.map((c) => (
-            <Categoria key={c} emoji={emojiCategoria(c)} label={c} activo={cat === c} onClick={() => setCat(cat === c ? 'Todos' : c)} />
+            <Categoria key={c} icono={iconoCategoria(c)} label={c} activo={cat === c} onClick={() => setCat(cat === c ? 'Todos' : c)} />
           ))}
         </Carrusel>
       )}
@@ -224,17 +226,17 @@ function EncabezadoSeccion({ titulo, sub, extra }) {
   )
 }
 
-function Categoria({ emoji, label, activo, onClick }) {
+function Categoria({ icono: Icono, label, activo, onClick }) {
   return (
     <button onClick={onClick} aria-pressed={activo} className="group flex w-[4.6rem] shrink-0 flex-col items-center gap-1.5">
       <span
-        className={`grid size-[4.2rem] place-items-center rounded-[1.4rem] text-[2rem] transition duration-200 group-active:scale-90 ${
-          activo ? 'bg-trae-azul shadow-elevada ring-4 ring-trae-amarillo' : 'bg-white shadow-suave group-hover:-translate-y-0.5'
+        className={`grid size-16 place-items-center rounded-[1.25rem] border transition duration-200 group-active:scale-95 ${
+          activo ? 'border-trae-azul bg-trae-azul text-trae-amarillo shadow-elevada' : 'border-linea bg-white text-trae-azul group-hover:border-trae-azul/30'
         }`}
       >
-        <span className={activo ? 'animate-pop' : ''}>{emoji}</span>
+        <Icono className="size-7" strokeWidth={2} />
       </span>
-      <span className={`line-clamp-2 text-center text-[11px] leading-tight ${activo ? 'font-black' : 'font-bold text-suave'}`}>{label}</span>
+      <span className={`line-clamp-2 text-center text-xs leading-tight ${activo ? 'font-extrabold text-trae-azul' : 'font-semibold text-suave'}`}>{label}</span>
     </button>
   )
 }

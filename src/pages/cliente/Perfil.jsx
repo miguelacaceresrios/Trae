@@ -8,6 +8,7 @@ import { Franja } from '../../components/ui'
 import { BordeOnda } from '../../components/ilustraciones'
 import { CuponTicket } from '../../components/promo'
 import { leerMisPedidos } from './MisPedidos'
+import { guardarDatosCliente } from '../../lib/datosCliente'
 
 // Sin cuentas: el "perfil" vive en este celular (datos de entrega y cupones).
 const DATOS_KEY = 'trae_datos_cliente'
@@ -37,9 +38,7 @@ export default function Perfil() {
   }
   const guardar = (e) => {
     e.preventDefault()
-    try {
-      localStorage.setItem(DATOS_KEY, JSON.stringify({ ...leerDatos(), ...datos }))
-    } catch {}
+    guardarDatosCliente(datos)
     setGuardado(true)
   }
 

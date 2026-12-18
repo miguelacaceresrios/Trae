@@ -31,7 +31,7 @@ export default function Carrito() {
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
   const [cupon, setCupon] = useState(null)
-  const [pin, setPin] = useState(null) // { lat, lng, precision } del GPS
+  const [pin, setPin] = useState(() => datosGuardados().ubicacion || null) // { lat, lng, precision } del GPS
   const [buscandoPin, setBuscandoPin] = useState(false)
 
   const comercio = db.comercios.find((c) => c.id === cart.comercioId)
@@ -101,7 +101,7 @@ export default function Carrito() {
       if (cupon) usarCupon(null)
       const { notas, ...recordar } = form
       try {
-        localStorage.setItem(DATOS_KEY, JSON.stringify(recordar))
+        localStorage.setItem(DATOS_KEY, JSON.stringify({ ...recordar, ubicacion: pin }))
       } catch {}
       guardarMiPedido(pedidoId)
       vaciar()

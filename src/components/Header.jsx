@@ -8,6 +8,7 @@ import { ACTIVOS, ESTADOS, pesos, whatsapp } from '../lib/constants'
 import { leerMisPedidos } from '../pages/cliente/MisPedidos'
 import { useArrastre } from '../lib/arrastre'
 import { ICONO_ESTADO } from './ui'
+import SelectorDireccion from './SelectorDireccion'
 
 export const esRutaPanel = (p) => p.startsWith('/comercio') || p.startsWith('/admin')
 
@@ -68,11 +69,7 @@ export default function Header({ pedidoActivo }) {
 
         <div className="ml-auto flex items-center gap-2">
           {!panel && (
-            <span className="hidden items-center gap-1.5 rounded-full bg-fondo py-1.5 pl-2 pr-3 text-sm md:flex" title={`Entregamos en ${db.config.ciudad}`}>
-              <MapPin className="size-4 text-trae-verde-oscuro" strokeWidth={2.5} />
-              <span className="font-semibold text-suave">Entregamos en</span>
-              <span className="font-black">{db.config.ciudad}</span>
-            </span>
+            <div className="hidden md:block"><SelectorDireccion ciudad={db.config.ciudad} /></div>
           )}
           {!panel && (
             <Link to="/carrito" data-destino-carrito className={`btn-verde hidden py-2 transition md:inline-flex ${arrastrando ? 'scale-110 ring-4 ring-trae-amarillo' : ''}`}>
