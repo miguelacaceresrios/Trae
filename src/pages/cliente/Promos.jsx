@@ -3,8 +3,7 @@ import { Check, Flame, Megaphone, TicketPercent } from 'lucide-react'
 import { useDB } from '../../lib/db'
 import { enPromo, vigente } from '../../lib/constants'
 import { useMisCupones, usarCupon } from '../../lib/cupones'
-import { Franja, Vacio } from '../../components/ui'
-import { BordeOnda } from '../../components/ilustraciones'
+import { Vacio } from '../../components/ui'
 import { BotonCopiar, CuponTicket, ProductoMini, PromoBanner } from '../../components/promo'
 
 export default function Promos() {
@@ -18,12 +17,10 @@ export default function Promos() {
 
   return (
     <>
-      <Franja className="overflow-hidden bg-gradient-to-br from-red-500 to-red-700 pb-12 pt-3 text-white">
-        <p className="flex items-center gap-1.5 text-sm font-extrabold text-white/80"><Flame className="size-4" /> Solo en TRÁE</p>
-        <h1 className="text-3xl font-black leading-tight">Promociones</h1>
-        <p className="mt-1 text-sm font-semibold text-white/85">Ofertas de los negocios de {db.config.ciudad} y cupones para ahorrar en tu pedido.</p>
-        <BordeOnda className="pointer-events-none absolute -bottom-12 left-1/2 w-screen -translate-x-1/2" />
-      </Franja>
+      <header className="mb-5">
+        <h1 className="text-2xl font-black">Promociones</h1>
+        <p className="mt-1 text-sm text-suave">Ofertas de los negocios de {db.config.ciudad} y cupones para ahorrar en tu pedido.</p>
+      </header>
 
       {nada && <Vacio icono={Megaphone} titulo="Pronto habrá promociones">Pronto habrá nuevas ofertas de los negocios aliados.</Vacio>}
 

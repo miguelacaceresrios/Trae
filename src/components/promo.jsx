@@ -80,7 +80,7 @@ export function PromoBanner({ promo, comercio, className = '' }) {
       {/* Decoración */}
       <span className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-white/10" />
       <span className="pointer-events-none absolute -bottom-12 right-16 size-28 rounded-full bg-white/10" />
-      <span className="pointer-events-none absolute bottom-3 right-4 rotate-12 text-6xl opacity-90 drop-shadow">{comercio?.emoji || '🛵'}</span>
+      {comercio ? <span className="pointer-events-none absolute bottom-3 right-4 rotate-12 text-6xl opacity-90 drop-shadow">{comercio.emoji}</span> : <Bike className="pointer-events-none absolute bottom-4 right-5 size-16 opacity-25" strokeWidth={1.8} />}
 
       <div className="relative flex max-w-[72%] flex-col">
         <p className="mb-1 flex items-center gap-1 text-mini font-extrabold opacity-80">

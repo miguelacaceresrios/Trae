@@ -4,8 +4,6 @@ import { Bike, Check, ChevronRight, MapPin, Receipt, Store, TicketPercent, Trash
 import { useDB } from '../../lib/db'
 import { vigente, whatsapp } from '../../lib/constants'
 import { quitarCuponLocal, useMisCupones, usarCupon } from '../../lib/cupones'
-import { Franja } from '../../components/ui'
-import { BordeOnda } from '../../components/ilustraciones'
 import { CuponTicket } from '../../components/promo'
 import { leerMisPedidos } from './MisPedidos'
 import { guardarDatosCliente } from '../../lib/datosCliente'
@@ -44,30 +42,19 @@ export default function Perfil() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <Franja className="overflow-hidden bg-trae-azul pb-12 pt-4 text-white">
-        <div className="flex items-center gap-4">
-          <span className="grid size-16 place-items-center rounded-full bg-trae-amarillo text-2xl font-black text-trae-azul">
-            {datos.nombre ? datos.nombre.trim()[0].toUpperCase() : <UserRound className="size-8" />}
-          </span>
-          <div>
-            <p className="text-sm font-bold text-white/70">Hola,</p>
-            <h1 className="text-2xl font-black leading-tight">{datos.nombre || 'vecino de ' + db.config.ciudad}</h1>
-          </div>
+      <header className="mb-5">
+        <h1 className="text-2xl font-black">Mi perfil</h1>
+        <p className="mt-1 text-sm text-suave">Tus datos de entrega y cupones, guardados en este celular.</p>
+      </header>
+      <section className="card mb-6 flex items-center gap-4 p-4">
+        <span className="grid size-14 shrink-0 place-items-center rounded-full bg-trae-amarillo text-xl font-black text-trae-azul">
+          {datos.nombre ? datos.nombre.trim()[0].toUpperCase() : <UserRound className="size-7" />}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-lg font-extrabold">{datos.nombre || 'Sin nombre guardado'}</p>
+          <p className="text-sm text-suave">{nPedidos} {nPedidos === 1 ? 'pedido' : 'pedidos'} · {cupones.filter((c) => c.info && vigente(c.info)).length} cupones para usar</p>
         </div>
-        <div className="mt-5 grid grid-cols-2 gap-3">
-          <Link to="/mis-pedidos" className="rounded-2xl bg-white/10 p-3 transition hover:bg-white/15">
-            <Receipt className="mb-1 size-5 text-trae-amarillo" />
-            <p className="text-2xl font-black">{nPedidos}</p>
-            <p className="text-xs font-bold text-white/70">pedidos hechos</p>
-          </Link>
-          <a href="#cupones" className="rounded-2xl bg-white/10 p-3 transition hover:bg-white/15">
-            <TicketPercent className="mb-1 size-5 text-trae-amarillo" />
-            <p className="text-2xl font-black">{cupones.filter((c) => c.info && vigente(c.info)).length}</p>
-            <p className="text-xs font-bold text-white/70">cupones para usar</p>
-          </a>
-        </div>
-        <BordeOnda className="pointer-events-none absolute -bottom-12 left-1/2 w-screen -translate-x-1/2" />
-      </Franja>
+      </section>
 
       {/* Cupones */}
       <section id="cupones" className="mb-6 scroll-mt-24">
