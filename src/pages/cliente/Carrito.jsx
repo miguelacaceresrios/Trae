@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Banknote, Check, ChevronRight, Clock, LocateFixed, MapPin, NotebookPen, ShoppingBag, Smartphone, TicketPercent, Trash2, User, X } from 'lucide-react'
+import { Banknote, Check, ChevronRight, Clock, LocateFixed, NotebookPen, Smartphone, TicketPercent, Trash2, X } from 'lucide-react'
 import { crearPedido, useDB, validarCupon } from '../../lib/db'
 import { useCart } from '../../lib/cart'
 import { METODOS_PAGO, beneficioCupon, celularBonito, normalizarCelular, pagosDe, pesos, tiempoTexto, vigente } from '../../lib/constants'
@@ -123,7 +123,8 @@ export default function Carrito() {
         <div className="min-w-0 space-y-4">
           {/* Productos */}
           <Seccion
-            icono={ShoppingBag}
+            paso={1}
+            listo
             titulo="Tu pedido"
             extra={
               <button type="button" onClick={vaciarCarrito} className="flex items-center gap-1 text-sm font-bold text-red-600">
@@ -151,7 +152,7 @@ export default function Carrito() {
           </Seccion>
 
           {/* Entrega */}
-          <Seccion icono={MapPin} titulo="¿A dónde lo llevamos?">
+          <Seccion paso={2} listo={Boolean(form.direccion.trim())} titulo="¿A dónde lo llevamos?">
             <div className="grid gap-3 sm:grid-cols-2">
               <Campo id="dir" label="Dirección" className="sm:col-span-2">
                 <input id="dir" className="input" required value={form.direccion} onChange={set('direccion')} placeholder="Calle 22 # 12-40, barrio Centro" autoComplete="street-address" />
@@ -181,7 +182,7 @@ export default function Carrito() {
             </div>
           </Seccion>
 
-          <Seccion icono={User} titulo="Tus datos">
+          <Seccion paso={3} listo={Boolean(form.nombre.trim() && normalizarCelular(form.telefono) && form.acepta)} titulo="Tus datos">
             <div className="grid gap-3 sm:grid-cols-2">
               <Campo id="nombre" label="Nombre">
                 <input id="nombre" className="input" required value={form.nombre} onChange={set('nombre')} autoComplete="name" placeholder="¿Cómo te llamas?" />
@@ -205,7 +206,7 @@ export default function Carrito() {
             </label>
           </Seccion>
 
-          <Seccion icono={Banknote} titulo="¿Cómo vas a pagar?">
+          <Seccion paso={4} listo titulo="¿Cómo vas a pagar?">
             <div className={`grid gap-2 ${pagos.length === 3 ? 'sm:grid-cols-3' : pagos.length === 2 ? 'sm:grid-cols-2' : ''}`}>
               {pagos.map((m) => {
                 const Icono = ICONO_PAGO[m.id]
@@ -301,12 +302,24 @@ function Resumen({ subtotal, domicilio, descuento, cupon, total, comercio, falta
   )
 }
 
-function Seccion({ icono: Icono, titulo, opcional, extra, children }) {
+// Bloque del checkout. Con "paso" muestra el número, que cambia a check cuando está completo.
+function Seccion({ icono: Icono, paso, listo, titulo, opcional, extra, children }) {
   return (
     <section className="card p-4 sm:p-5">
-      <div className="mb-3 flex items-center gap-2">
-        <span className="grid size-8 place-items-center rounded-xl bg-trae-amarillo-claro"><Icono className="size-4" /></span>
-        <h2 className="flex-1 font-black">
+      <div className="mb-3 flex items-center gap-2.5">
+        {paso ? (
+          <span
+            className={`grid size-7 shrink-0 place-items-center rounded-full text-sm font-black transition-colors ${
+              listo ? 'bg-trae-verde text-white' : 'bg-trae-azul-claro text-trae-azul'
+            }`}
+            aria-label={listo ? `Paso ${paso} completo` : `Paso ${paso}`}
+          >
+            {listo ? <Check className="size-4" strokeWidth={3} /> : paso}
+          </span>
+        ) : (
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-fondo text-suave"><Icono className="size-4" /></span>
+        )}
+        <h2 className="flex-1 text-lg font-extrabold leading-tight">
           {titulo} {opcional && <span className="text-sm font-semibold text-suave">(opcional)</span>}
         </h2>
         {extra}

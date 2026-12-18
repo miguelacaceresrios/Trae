@@ -2,8 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft, Banknote, Bike, Check, ChevronRight, Clock, Flame, Hand, MapPin, MessageCircle, Minus, Plus, Receipt, Search, Share2,
-  ShoppingBag, Smartphone, X,
-} from 'lucide-react'
+  ShoppingBag, Smartphone, X, CircleDot, CircleOff } from 'lucide-react'
 import { useDB } from '../../lib/db'
 import { useCart } from '../../lib/cart'
 import { emojiProducto, enPromo, pagosDe, pesos, tiempoTexto, vigente, whatsapp } from '../../lib/constants'
@@ -109,7 +108,7 @@ export default function Comercio() {
   return (
     <>
       {/* Portada */}
-      <Franja className={`overflow-hidden pb-14 pt-3 ${tonoDe(comercio.id)}`}>
+      <Franja className={`overflow-hidden pb-12 pt-3 ${tonoDe(comercio.id)}`}>
         <DetalleFondo id={comercio.id} className="!left-auto !-right-24 !w-[30rem] opacity-90 sm:!-right-72 sm:!w-[52rem]" />
         <div className="relative flex gap-2">
           <button onClick={() => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/'))} className="btn-icono bg-white shadow-suave" aria-label="Volver">
@@ -118,8 +117,13 @@ export default function Comercio() {
           <button onClick={compartir} className="btn-icono bg-white shadow-suave" aria-label="Compartir negocio">
             <Share2 className="size-5" />
           </button>
+          {comercio.telefono && (
+            <a href={whatsapp(comercio.telefono, `Hola ${comercio.nombre}, te escribo desde TRÁE`)} target="_blank" rel="noreferrer" className="btn-icono bg-white text-[#1fa855] shadow-suave" aria-label={`Escribir a ${comercio.nombre} por WhatsApp`}>
+              <MessageCircle className="size-5" />
+            </a>
+          )}
         </div>
-        <div className="relative mt-14 flex items-end gap-4">
+        <div className="relative mt-6 flex items-end gap-4">
           <span className="rounded-3xl bg-white p-1.5 shadow-elevada"><Avatar comercio={comercio} tam="lg" /></span>
           <div className="min-w-0 pb-1">
             <p className="flex items-center gap-1 text-xs font-extrabold text-suave">
@@ -132,28 +136,17 @@ export default function Comercio() {
         <BordeOnda className="pointer-events-none absolute -bottom-14 left-1/2 w-screen -translate-x-1/2" />
       </Franja>
 
-      {/* Datos clave */}
-      <section className="card relative -mt-4 mb-4 grid grid-cols-2 divide-linea overflow-hidden sm:grid-cols-4 sm:divide-x">
-        <Dato icono={Clock} titulo={comercio.abierto ? 'Abierto' : 'Cerrado'} tono={comercio.abierto ? 'text-trae-verde-oscuro' : 'text-red-600'}>
-          {comercio.abierto ? 'Recibiendo pedidos' : 'Vuelve más tarde'}
-        </Dato>
-        <Dato icono={Bike} titulo={tiempoTexto(comercio) || '—'}>Tiempo de entrega</Dato>
-        <Dato icono={MapPin} titulo={pesos(db.config.tarifaDomicilio)}>Domicilio</Dato>
-        <Dato icono={Receipt} titulo={comercio.pedidoMinimo ? pesos(comercio.pedidoMinimo) : 'Sin mínimo'}>Pedido mínimo</Dato>
-      </section>
-
-      <div className="mb-5 flex flex-wrap items-center gap-2 text-xs font-bold">
-        <span className="text-suave">Aceptan:</span>
+      {/* Datos clave y medios de pago, en una fila */}
+      <section className="relative -mx-4 -mt-3 mb-5 flex gap-2 overflow-x-auto px-4 pb-1 sin-scroll" aria-label="Datos del negocio">
+        <Dato icono={comercio.abierto ? CircleDot : CircleOff} tono={comercio.abierto ? 'text-trae-verde-oscuro' : 'text-red-600'}>{comercio.abierto ? 'Abierto' : 'Cerrado'}</Dato>
+        <Dato icono={Clock}>{tiempoTexto(comercio) || '—'}</Dato>
+        <Dato icono={Bike}>Domicilio {pesos(db.config.tarifaDomicilio)}</Dato>
+        <Dato icono={Receipt}>{comercio.pedidoMinimo ? `Mínimo ${pesos(comercio.pedidoMinimo)}` : 'Sin mínimo'}</Dato>
         {pagos.map((m) => {
           const I = ICONO_PAGO[m.id]
-          return <span key={m.id} className="chip bg-white ring-1 ring-linea"><I className="size-3.5 text-trae-verde" /> {m.id === 'efectivo' ? 'Efectivo' : m.label}</span>
+          return <Dato key={m.id} icono={I}>{m.id === 'efectivo' ? 'Efectivo' : m.label}</Dato>
         })}
-        {comercio.telefono && (
-          <a href={whatsapp(comercio.telefono, `Hola ${comercio.nombre}, te escribo desde TRÁE`)} target="_blank" rel="noreferrer" className="btn-whatsapp btn-sm ml-auto">
-            <MessageCircle className="size-3.5" /> Escribir
-          </a>
-        )}
-      </div>
+      </section>
 
       {!comercio.abierto && (
         <p className="mb-4 rounded-2xl bg-red-50 p-3 text-sm font-bold text-red-800">
@@ -193,10 +186,10 @@ export default function Comercio() {
       )}
 
       {pista && comercio.abierto && todos.length > 0 && (
-        <p className="mb-4 flex items-center gap-2 rounded-2xl bg-trae-azul px-4 py-3 text-sm font-bold text-white">
-          <Hand className="size-5 shrink-0 animate-bounce text-trae-amarillo" />
+        <p className="mb-4 flex items-center gap-2 rounded-2xl bg-trae-azul-claro px-3 py-2 text-sm font-semibold text-trae-azul">
+          <Hand className="size-4 shrink-0" />
           <span className="flex-1">También puedes mantener presionado un producto y arrastrarlo al carrito.</span>
-          <button onClick={quitarPista} className="btn-icono size-8 hover:bg-white/10" aria-label="Entendido"><X className="size-4" /></button>
+          <button onClick={quitarPista} className="btn-icono size-8 hover:bg-white" aria-label="Entendido"><X className="size-4" /></button>
         </p>
       )}
 
@@ -264,21 +257,17 @@ export default function Comercio() {
 function Seccion({ titulo, children }) {
   return (
     <section className="mb-6">
-      <h2 className="mb-3 flex items-center gap-1.5 text-[1.4rem]">{titulo}</h2>
-      <div className="grid gap-4 md:grid-cols-2">{children}</div>
+      <h2 className="mb-3 flex items-center gap-1.5 text-xl">{titulo}</h2>
+      <div className="grid gap-3 md:grid-cols-2">{children}</div>
     </section>
   )
 }
 
-function Dato({ icono: Icono, titulo, tono = 'text-trae-azul', children }) {
+function Dato({ icono: Icono, tono = 'text-trae-azul', children }) {
   return (
-    <div className="flex items-center gap-2.5 border-b border-linea p-3 sm:gap-3 sm:border-b-0">
-      <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-trae-amarillo-claro sm:size-10"><Icono className="size-4 sm:size-5" /></span>
-      <div className="min-w-0">
-        <p className={`truncate font-display text-base font-extrabold leading-tight ${tono}`}>{titulo}</p>
-        <p className="text-mini font-bold leading-tight text-suave">{children}</p>
-      </div>
-    </div>
+    <span className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-linea bg-white px-3 py-2 text-sm font-bold shadow-[0_1px_2px_rgb(27_42_122/0.04)] ${tono}`}>
+      <Icono className="size-4 shrink-0 opacity-80" /> {children}
+    </span>
   )
 }
 
@@ -294,18 +283,18 @@ function TarjetaProducto({ p, comercio, n, onAbrir, onMas, onMenos, onArrastrar 
     <article className={`card group flex gap-3 p-3 transition hover:shadow-elevada ${n ? 'ring-2 ring-trae-verde' : ''}`}>
       <button onClick={onAbrir} className="flex min-w-0 flex-1 flex-col py-1 pl-1 text-left">
         <EtiquetaDescuento producto={p} className="mb-1 self-start" />
-        <h3 className="text-lg font-extrabold leading-snug">{p.nombre}</h3>
+        <h3 className="text-base font-extrabold leading-snug">{p.nombre}</h3>
         {p.descripcion && <p className="mt-0.5 line-clamp-2 text-sm text-suave">{p.descripcion}</p>}
         <Precio producto={p} className="mt-auto pt-2" />
       </button>
       <div className="relative shrink-0 self-start">
         <div {...arrastre} onClick={onAbrir} className="cursor-grab active:cursor-grabbing">
-          <FotoProducto producto={p} comercio={comercio} className="size-28 text-6xl transition duration-300 group-hover:scale-[1.03]" />
+          <FotoProducto producto={p} comercio={comercio} className="size-24 text-5xl transition duration-300 group-hover:scale-[1.03]" />
         </div>
         {comercio.abierto &&
           (n === 0 ? (
             <button
-              className="btn-icono absolute -bottom-2 -right-2 size-11 bg-trae-amarillo text-trae-azul shadow-elevada ring-4 ring-white hover:brightness-95"
+              className="btn-icono absolute -bottom-2 -right-2 size-10 bg-trae-amarillo text-trae-azul shadow-elevada ring-4 ring-white hover:brightness-95"
               onClick={onMas}
               aria-label={`Agregar ${p.nombre}`}
             >
