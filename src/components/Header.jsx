@@ -56,7 +56,7 @@ export default function Header({ pedidoActivo }) {
       {/* Alto fijo: al bajar solo gana sombra (si cambiara de alto, el contenido brincaría) */}
       <div className={`mx-auto flex h-16 items-center gap-2 px-4 ${panel ? 'max-w-[90rem]' : 'max-w-5xl'}`}>
         <Link to="/" className="shrink-0 transition active:scale-95" aria-label="TRÁE, ir al inicio">
-          <img src="/logo.svg" alt="TRÁE · Rápido y seguro, hasta tu puerta" className="h-11 w-auto" />
+          <img src="/logo-marca.svg" alt="TRÁE" className="h-12 w-auto sm:h-14" />
         </Link>
 
         <div className="ml-auto flex items-center gap-2">
