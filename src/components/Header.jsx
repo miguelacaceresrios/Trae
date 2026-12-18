@@ -60,9 +60,15 @@ export default function Header({ pedidoActivo }) {
     >
       {/* Alto fijo: al bajar solo gana sombra (si cambiara de alto, el contenido brincaría) */}
       <div className={`mx-auto flex h-16 items-center gap-2 px-4 ${panel ? 'max-w-[90rem]' : 'max-w-5xl'}`}>
+        {/* Celular, arriba del inicio: la dirección de entrega ocupa el lugar del logo */}
+        {enPortada && (
+          <div className="min-w-0 flex-1 md:hidden">
+            <SelectorDireccion ciudad={db.config.ciudad} variante="portada" />
+          </div>
+        )}
         <Link
           to="/"
-          className={`shrink-0 transition duration-300 active:scale-95 ${logoEnBarra ? 'opacity-100' : 'pointer-events-none -translate-y-1 opacity-0'}`}
+          className={`shrink-0 transition duration-300 active:scale-95 ${logoEnBarra ? 'opacity-100' : 'pointer-events-none -translate-y-1 opacity-0'} ${enPortada ? 'max-md:hidden' : ''}`}
           aria-label="TRÁE, ir al inicio"
           tabIndex={logoEnBarra ? 0 : -1}
         >

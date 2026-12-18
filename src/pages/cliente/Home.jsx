@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import SelectorDireccion from '../../components/SelectorDireccion'
 import { Bike, ChevronRight, Clock, Flame, Package, Search, Store, X, Apple, Wine, Croissant, LayoutGrid, Pill, Sandwich, ShoppingBasket, UtensilsCrossed } from 'lucide-react'
 import { useDB } from '../../lib/db'
 import { emojiProducto, enPromo, pesos, tiempoTexto, vigente, whatsapp } from '../../lib/constants'
@@ -55,7 +54,6 @@ export default function Home() {
         <div className="relative grid items-center gap-6 md:grid-cols-[1fr_auto]">
           <div>
             <img src={`${import.meta.env.BASE_URL}logo-marca.svg`} alt="TRÁE" className="-ml-2 mb-5 h-20 w-auto sm:mb-7 sm:h-28 lg:h-36" />
-            <div className="mb-5 max-w-sm md:hidden"><SelectorDireccion ciudad={db.config.ciudad} variante="portada" /></div>
             <h1 className="mt-1 max-w-2xl text-[2rem] leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">¿Qué necesitas hoy?</h1>
             <p className="mt-2 text-sm font-semibold text-trae-azul/70 sm:text-lg">Los negocios de {db.config.ciudad}, hasta tu puerta.</p>
           </div>
