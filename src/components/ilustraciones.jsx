@@ -10,7 +10,7 @@ const VERDE_OSC = '#13853A'
 const AMARILLO = '#FED40E'
 
 // Domiciliario en moto, con la caja de TRÁE y líneas de velocidad.
-export function MotoTrae({ className = '', lineas = true, animada = false, style }) {
+export function MotoTrae({ className = '', lineas = true, animada = false, style, tinta = AZUL }) {
   return (
     <svg viewBox="0 0 230 150" className={className} style={style} role="img" aria-label="Domiciliario de TRÁE en moto">
       {lineas && (
@@ -22,26 +22,26 @@ export function MotoTrae({ className = '', lineas = true, animada = false, style
       )}
       <g className={animada ? 'animate-andar' : ''} style={{ transformOrigin: '130px 120px' }}>
         {/* Caja de domicilios */}
-        <rect x="46" y="44" width="54" height="48" rx="9" fill={AMARILLO} stroke={AZUL} strokeWidth="4" />
+        <rect x="46" y="44" width="54" height="48" rx="9" fill={AMARILLO} stroke={tinta} strokeWidth="4" />
         <path d="M60 68 h26 M60 68 l8 -7 M60 68 l8 7" stroke={VERDE} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
         {/* Cuerpo de la moto */}
-        <path d="M66 114 Q68 94 92 92 L138 92 Q148 92 152 102 L158 114 Z" fill={VERDE} stroke={AZUL} strokeWidth="4" strokeLinejoin="round" />
-        <path d="M150 112 L168 62 Q171 54 179 56 L183 58 L170 104 Q166 114 156 114 Z" fill={VERDE} stroke={AZUL} strokeWidth="4" strokeLinejoin="round" />
-        <path d="M160 112 L186 124" stroke={AZUL} strokeWidth="6" strokeLinecap="round" />
-        <path d="M174 56 L190 48" stroke={AZUL} strokeWidth="6" strokeLinecap="round" />
-        <circle cx="186" cy="74" r="5" fill={AMARILLO} stroke={AZUL} strokeWidth="3" />
+        <path d="M66 114 Q68 94 92 92 L138 92 Q148 92 152 102 L158 114 Z" fill={VERDE} stroke={tinta} strokeWidth="4" strokeLinejoin="round" />
+        <path d="M150 112 L168 62 Q171 54 179 56 L183 58 L170 104 Q166 114 156 114 Z" fill={VERDE} stroke={tinta} strokeWidth="4" strokeLinejoin="round" />
+        <path d="M160 112 L186 124" stroke={tinta} strokeWidth="6" strokeLinecap="round" />
+        <path d="M174 56 L190 48" stroke={tinta} strokeWidth="6" strokeLinecap="round" />
+        <circle cx="186" cy="74" r="5" fill={AMARILLO} stroke={tinta} strokeWidth="3" />
         {/* Domiciliario */}
-        <path d="M118 90 L126 112 L150 112" stroke={AZUL} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        <path d="M106 92 L116 58 Q120 46 132 50 L150 58 Q157 62 153 69 L144 73 L132 68 L124 92 Z" fill={AZUL} />
-        <path d="M134 60 L174 56" stroke={AZUL} strokeWidth="9" strokeLinecap="round" />
-        <circle cx="130" cy="36" r="17" fill={VERDE} stroke={AZUL} strokeWidth="4" />
-        <path d="M133 30 h14 a5 5 0 0 1 0 10 h-13 z" fill={AZUL} />
+        <path d="M118 90 L126 112 L150 112" stroke={tinta} strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <path d="M106 92 L116 58 Q120 46 132 50 L150 58 Q157 62 153 69 L144 73 L132 68 L124 92 Z" fill={tinta} />
+        <path d="M134 60 L174 56" stroke={tinta} strokeWidth="9" strokeLinecap="round" />
+        <circle cx="130" cy="36" r="17" fill={VERDE} stroke={tinta} strokeWidth="4" />
+        <path d="M133 30 h14 a5 5 0 0 1 0 10 h-13 z" fill={tinta} />
         <path d="M118 28 q8 -10 20 -6" stroke="#fff" strokeOpacity=".55" strokeWidth="3" strokeLinecap="round" fill="none" />
         {/* Ruedas */}
-        <circle cx="84" cy="124" r="20" fill={AZUL} />
-        <circle cx="84" cy="124" r="8" fill="#fff" />
-        <circle cx="186" cy="124" r="20" fill={AZUL} />
-        <circle cx="186" cy="124" r="8" fill="#fff" />
+        <circle cx="84" cy="124" r="20" fill={tinta} />
+        <circle cx="84" cy="124" r="8" fill={tinta === AZUL ? '#fff' : AZUL} />
+        <circle cx="186" cy="124" r="20" fill={tinta} />
+        <circle cx="186" cy="124" r="8" fill={tinta === AZUL ? '#fff' : AZUL} />
       </g>
     </svg>
   )

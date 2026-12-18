@@ -6,7 +6,7 @@ import { ESTADOS, FLUJO, celularBonito, emojiProducto, pesos, whatsapp } from '.
 import { BotonCopiar } from '../../components/promo'
 import { confirmar } from '../../lib/avisos'
 import { Esqueleto, Linea, Timeline, Vacio } from '../../components/ui'
-import { Confeti } from '../../components/ilustraciones'
+import { Confeti, MotoTrae } from '../../components/ilustraciones'
 
 const MENSAJE = {
   realizado: 'El negocio ya lo está mirando. ¡Ahorita lo confirman!',
@@ -35,6 +35,8 @@ function useCelebracion(pedido, esNuevo) {
   }, [clave]) // eslint-disable-line react-hooks/exhaustive-deps
   return momento
 }
+
+const iniciales = (nombre = '') => nombre.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase()
 
 export default function Pedido() {
   const { id } = useParams()
@@ -118,7 +120,11 @@ export default function Pedido() {
               <p className="text-sm font-semibold leading-tight text-white/75">Tiempo<br />estimado</p>
             </div>
             <div className="flex w-full min-w-0 items-center gap-3 rounded-2xl bg-white/5 p-2.5 sm:w-auto sm:flex-1 sm:justify-end sm:bg-transparent sm:p-0">
-              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-2xl">{dom ? '🛵' : comercio.emoji}</span>
+              {dom ? (
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-trae-amarillo font-display text-lg font-extrabold text-trae-azul">{iniciales(dom.nombre)}</span>
+              ) : (
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-2xl">{comercio.emoji}</span>
+              )}
               <div className="min-w-0 flex-1 sm:flex-none sm:text-right">
                 <p className="truncate font-extrabold">{dom ? dom.nombre : comercio.nombre}</p>
                 <p className="text-xs font-semibold text-white/65">{dom ? 'Tu domiciliario' : 'Preparando tu pedido'}</p>
@@ -137,9 +143,9 @@ export default function Pedido() {
 
         {!cancelado && (
           <div className="mt-6" role="progressbar" aria-label="Avance del pedido" aria-valuemin={0} aria-valuemax={100} aria-valuenow={avance}>
-            <div className="relative h-9">
-              <span className="absolute bottom-0 -translate-x-1/2 text-3xl transition-[left] duration-700 ease-out" style={{ left: `clamp(1rem, ${avance}%, calc(100% - 1rem))` }}>
-                <span className="inline-block -scale-x-100">🛵</span>
+            <div className="relative h-12">
+              <span className="absolute bottom-0 -translate-x-[70%] transition-[left] duration-700 ease-out" style={{ left: `clamp(2.5rem, ${avance}%, calc(100% - 1.5rem))` }}>
+                <MotoTrae className="h-11 w-auto" tinta={entregado ? '#13853A' : '#FFFFFF'} animada={!entregado} />
               </span>
             </div>
             <div className={`relative mt-1 h-3 rounded-full ${entregado ? 'bg-white/30' : 'bg-white/10'}`}>
